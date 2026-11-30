@@ -1,0 +1,32 @@
+global_defs {
+    router_id payuse
+    script_user nobody
+    enable_script_security
+}
+
+vrrp_script chk_web {
+    script "/usr/local/bin/payuse-check-web"
+    interval 2
+    timeout 2
+    fall 2
+    rise 2
+}
+
+# weight를 주지 않으므로 검사가 실패하면 FAULT 상태가 되어 VIP를 내려놓는다.
+vrrp_instance VI_1 {
+    state ${state}
+    interface __IFACE__
+    virtual_router_id 51
+    priority ${priority}
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass ${auth_pass}
+    }
+    virtual_ipaddress {
+        ${vip}/24
+    }
+    track_script {
+        chk_web
+    }
+}

@@ -1,0 +1,11 @@
+# terraform.tfvars로 복사해 채운다. terraform.tfvars는 커밋하지 않는다.
+# 키는 파일 대신 TF_VAR_api_key, TF_VAR_secret_key, TF_VAR_vrrp_auth_pass 환경 변수로 줄 수 있다.
+api_key        = "REPLACE_ME"
+secret_key     = "REPLACE_ME"
+name_prefix    = "REPLACE_ME"
+ssh_public_key = "REPLACE_ME"
+vrrp_auth_pass = "REPLACE_ME"
+
+# vpn_cidr             = "10.8.0.0/24"
+# data_count           = 2
+# enable_anti_affinity = true
