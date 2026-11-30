@@ -1,0 +1,168 @@
+# ${...}는 컨테이너 시작 때 환경 변수로 바뀐다. INTERNAL_KEY가 들어가므로 결과 파일을 공유하지 않는다.
+upstream api {
+    server ${API_1};
+    server ${API_2};
+    keepalive 16;
+}
+
+proxy_cache_path /var/cache/nginx/blob levels=1:2 keys_zone=blob:10m max_size=${CACHE_MAX} inactive=10m use_temp_path=off;
+
+# S4 개선 전에는 SHARE_LIMIT=0으로 꺼 둔다. 키가 비면 제한하지 않는다.
+map "${SHARE_LIMIT}" $share_limit_key {
+    "1"     $uri;
+    default "";
+}
+limit_req_zone $share_limit_key zone=share:2m rate=${SHARE_RATE};
+limit_req_status 429;
+
+# 길이가 없는 업로드. 본문이 한 번에 도착하면 nginx가 길이를 채워 넘기므로 여기서 먼저 거른다.
+map "$request_method:$uri:$http_content_length" $no_length {
+    "POST:/api/files:" 1;
+    default            0;
+}
+
+# 공유 토큰이 들어 있는 주소는 기록하지 않는다.
+map $uri $safe_uri {
+    ~^/s/   /s/-;
+    default $uri;
+}
+map $upstream_http_x_team_id $log_team {
+    ""      $share_team;
+    default $upstream_http_x_team_id;
+}
+
+# 계량에 쓰는 접근 로그. body는 실제로 보낸 본문 바이트다.
+log_format payuse escape=json
+    '{"time":"$time_iso8601","request_id":"$request_id","method":"$request_method","uri":"$safe_uri",'
+    '"status":$status,"body":$body_bytes_sent,"team":"$log_team","link":"$share_link","file":"$share_file",'
+    '"cache":"$upstream_cache_status","seconds":$request_time}';
+
+server {
+    listen 8080;
+    server_name _;
+    server_tokens off;
+
+    # 오류 로그에는 요청 주소가 그대로 남으므로 공유 경로에서는 끈다(아래).
+    error_log /dev/stderr error;
+    access_log /dev/stdout payuse;
+
+    set $share_team "";
+    set $share_link "";
+    set $share_file "";
+
+    client_max_body_size 100000000;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_set_header X-Internal-Key "";
+    proxy_set_header Range "";
+    proxy_hide_header X-Team-Id;
+    proxy_connect_timeout 2s;
+    proxy_next_upstream error timeout;
+    proxy_next_upstream_tries 2;
+
+    location = /healthz { proxy_pass http://api; }
+    location = /readyz { proxy_pass http://api; }
+
+    location /api/ {
+        # 큰 파일을 nginx에 모으지 않고 바로 넘긴다. 이미 보낸 업로드를 다른 서버에 다시 보내지 않는다.
+        proxy_request_buffering off;
+        proxy_next_upstream off;
+        proxy_read_timeout 120s;
+        max_ranges 0;
+        if ($no_length) { return 411; }
+        proxy_pass http://api;
+    }
+
+    location ~ "^/s/(?<share_token>[A-Za-z0-9_-]{20,64})$" {
+        error_log /dev/null crit;
+        if ($request_method != GET) { return 405; }
+        limit_req zone=share burst=${SHARE_BURST} nodelay;
+
+        auth_request /_share_check;
+        auth_request_set $share_file $upstream_http_x_file_id;
+        auth_request_set $share_sha $upstream_http_x_file_sha256;
+        auth_request_set $share_team $upstream_http_x_team_id;
+        auth_request_set $share_link $upstream_http_x_link_id;
+        auth_request_set $share_rate $upstream_http_x_limit_rate;
+        auth_request_set $share_disposition $upstream_http_x_disposition;
+        auth_request_set $deny_reason $upstream_http_x_deny_reason;
+
+        proxy_cache blob;
+        proxy_cache_key "$share_file:$share_sha";
+        proxy_cache_valid 200 1h;
+        proxy_cache_lock on;
+        proxy_cache_lock_timeout 30s;
+        proxy_ignore_headers Cache-Control Expires Set-Cookie Vary X-Accel-Expires;
+        max_ranges 0;
+        limit_rate $share_rate;
+        proxy_set_header X-Internal-Key "${INTERNAL_KEY}";
+        proxy_set_header X-Request-Id $request_id;
+        proxy_set_header Authorization "";
+        proxy_set_header Range "";
+        proxy_set_header Connection "";
+        proxy_read_timeout 30s;
+        proxy_pass http://api/internal/blob/$share_file;
+
+        add_header Content-Disposition $share_disposition;
+        add_header X-Content-Type-Options nosniff;
+        add_header Cache-Control "private, no-store";
+        add_header Accept-Ranges none;
+        add_header X-Cache-Status $upstream_cache_status;
+
+        error_page 403 = @share_denied;
+        error_page 405 429 @empty;
+        recursive_error_pages on;
+        error_page 500 502 504 =503 @share_unavailable;
+        proxy_intercept_errors on;
+    }
+
+    # 형식이 다른 토큰도 기록하지 않는다.
+    location /s/ {
+        error_log /dev/null crit;
+        return 404;
+    }
+
+    location = /_share_check {
+        internal;
+        error_log /dev/null crit;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Internal-Key "${INTERNAL_KEY}";
+        proxy_set_header X-Share-Token $share_token;
+        proxy_set_header X-Request-Id $request_id;
+        proxy_set_header Connection "";
+        # API가 죽었을 때만 다른 API로 다시 보낸다. 응답 도중 죽으면 횟수가 한 번 더 줄 수 있다(다운로드가 더 허용되지는 않는다).
+        proxy_next_upstream error;
+        proxy_read_timeout 15s;
+        proxy_pass http://api/internal/share-check;
+    }
+
+    # return의 빈 문자열은 nginx 기본 HTML로 바뀌므로, 오류 코드를 유지한 채 빈 본문을 만드는 곳을 거친다.
+    location @share_denied {
+        error_log /dev/null crit;
+        recursive_error_pages on;
+        error_page 404 410 429 503 @empty;
+        if ($deny_reason = gone) { return 410; }
+        if ($deny_reason = quota) { return 429; }
+        if ($deny_reason = missing) { return 404; }
+        return 503;
+    }
+
+    location @share_unavailable {
+        error_log /dev/null crit;
+        recursive_error_pages on;
+        error_page 503 @empty;
+        return 503;
+    }
+
+    location @empty {
+        error_log /dev/null crit;
+        default_type text/plain;
+        add_header Cache-Control "no-store" always;
+        return 200 "";
+    }
+
+    location / { return 404 ""; }
+}

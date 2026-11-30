@@ -37,7 +37,7 @@ Solid Cloud(Apache CloudStack)에 Terraform으로 구축한다.
 
 ## 검사 명령
 
-아직 코드가 없다. 해당 코드가 생기면 아래를 실행한다.
+아래를 실행한다. 아직 없는 코드는 생긴 뒤에 실행한다.
 
 | 대상 | 명령 | 조건 |
 |---|---|---|
@@ -45,7 +45,9 @@ Solid Cloud(Apache CloudStack)에 Terraform으로 구축한다.
 | Terraform 문법 | `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` | 같음 |
 | 정적 분석 | tflint 또는 Trivy | 설치 승인 후 |
 | 정책 | conftest | 설치 승인 후 |
-| 앱 시험 | pytest | app 작성 후 |
+| 템플릿·VIP | `bash tests/templates/run.sh` (Docker) | templates, bootstrap 수정 후 |
+| G1 도구 | `python tests/g1/test_tools.py` | tests/g1 수정 후 |
+| 앱 시험 | `bash tests/local/run.sh` (Docker, 약 4분). 월이 바뀌는 시각에는 다시 실행 | app, config/nginx, tests 수정 후 |
 | 시크릿 | `docker run --rm --network none -v <project 절대 경로>:/path:ro zricethezav/gitleaks:v8.30.1 dir /path --redact` (이력은 `git /path`) | 커밋과 공개 전. Git Bash에서는 `MSYS_NO_PATHCONV=1` |
 
 ## 완료 기준

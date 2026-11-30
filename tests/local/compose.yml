@@ -1,0 +1,120 @@
+# 로컬 개발·시험 전용. 배포 구성이 아니다.
+# 시크릿은 tests/local/run.sh가 실행할 때마다 무작위로 만들어 환경 변수로 넘긴다.
+name: payuse-local
+
+x-api: &api
+  image: payuse-local-app # migrate 서비스가 빌드한다
+  pull_policy: never
+  environment: &apienv
+    DB_HOSTS: 172.30.77.21,172.30.77.22 # 배포와 같이 IP를 쓴다. 이름을 쓰면 멈춘 서버의 이름 조회 지연이 끼어든다
+    DB_PASSWORD: ${PG_APP_PASSWORD:?}
+    WEED_MASTERS: m1:9333,m2:9333,m3:9333
+    JWT_SECRET: ${JWT_SECRET:?}
+    INTERNAL_KEY: ${INTERNAL_KEY:?}
+    LINK_DEFAULT_DAYS: ${LINK_DEFAULT_DAYS:-0}
+    DEGRADED_RATE: ${DEGRADED_RATE:-1000000}
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    pg2: { condition: service_healthy }
+    m1: { condition: service_started }
+    m2: { condition: service_started }
+    m3: { condition: service_started }
+    v1: { condition: service_started }
+    v2: { condition: service_started }
+  mem_limit: 512m
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
+    interval: 2s
+    timeout: 5s
+    retries: 30
+
+x-pg: &pg
+  image: postgres:16.16-bookworm
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d payuse"]
+    interval: 2s
+    timeout: 3s
+    retries: 45
+
+x-weed: &weed
+  image: chrislusf/seaweedfs:4.54
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.77.0/24
+
+services:
+  pg1:
+    <<: *pg
+    networks: { default: { ipv4_address: 172.30.77.21 } }
+    environment:
+      POSTGRES_PASSWORD: ${PG_SUPER_PASSWORD:?}
+      POSTGRES_DB: payuse
+      PG_OWNER_PASSWORD: ${PG_OWNER_PASSWORD:?}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD:?}
+      PG_REPL_PASSWORD: ${PG_REPL_PASSWORD:?}
+    command: ["postgres", "-c", "wal_level=replica", "-c", "max_slot_wal_keep_size=256MB"]
+    volumes:
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-payuse.sh:ro
+
+  pg2:
+    <<: *pg
+    networks: { default: { ipv4_address: 172.30.77.22 } }
+    environment:
+      PGPASSWORD: ${PG_REPL_PASSWORD:?}
+    user: postgres
+    entrypoint: ["bash", "/standby.sh"]
+    volumes:
+      - ./standby.sh:/standby.sh:ro
+    depends_on:
+      pg1: { condition: service_healthy }
+
+  migrate:
+    build: ../../app
+    image: payuse-local-app
+    environment:
+      MIGRATE_DSN: host=pg1 dbname=payuse user=payuse_owner password=${PG_OWNER_PASSWORD:?}
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      pg1: { condition: service_healthy }
+
+  m1: { <<: *weed, command: "master -ip=m1 -port=9333 -peers=m1:9333,m2:9333,m3:9333 -defaultReplication=001 -volumeSizeLimitMB=256 -mdir=/tmp" }
+  m2: { <<: *weed, command: "master -ip=m2 -port=9333 -peers=m1:9333,m2:9333,m3:9333 -defaultReplication=001 -volumeSizeLimitMB=256 -mdir=/tmp" }
+  m3: { <<: *weed, command: "master -ip=m3 -port=9333 -peers=m1:9333,m2:9333,m3:9333 -defaultReplication=001 -volumeSizeLimitMB=256 -mdir=/tmp" }
+  v1: { <<: *weed, mem_limit: 1g, command: "volume -ip=v1 -port=8080 -master=m1:9333,m2:9333,m3:9333 -max=20 -dir=/data -concurrentUploadLimitMB=128" }
+  v2: { <<: *weed, mem_limit: 1g, command: "volume -ip=v2 -port=8080 -master=m1:9333,m2:9333,m3:9333 -max=20 -dir=/data -concurrentUploadLimitMB=128" }
+
+  api1: { <<: *api }
+  api2: { <<: *api }
+
+  nginx:
+    image: nginx:1.30.8
+    environment:
+      API_1: api1:8000
+      API_2: api2:8000
+      INTERNAL_KEY: ${INTERNAL_KEY:?}
+      CACHE_MAX: 1g
+      SHARE_LIMIT: ${SHARE_LIMIT:-0}
+      SHARE_RATE: 5r/s
+      SHARE_BURST: "5"
+    volumes:
+      - ../../config/nginx/payuse.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      api1: { condition: service_healthy }
+      api2: { condition: service_healthy }
+
+  tests:
+    profiles: [tests]
+    build: ../app
+    image: payuse-local-tests
+    environment:
+      BASE: http://nginx:8080
+      APIS: http://api1:8000,http://api2:8000
+      SUPER_DSN: host=172.30.77.21,172.30.77.22 target_session_attrs=read-write connect_timeout=3 dbname=payuse user=postgres password=${PG_SUPER_PASSWORD:?}
+      APP_DSN: host=172.30.77.21,172.30.77.22 target_session_attrs=read-write connect_timeout=3 dbname=payuse user=payuse_app password=${PG_APP_PASSWORD:?}
+      WEED_MASTERS: m1:9333,m2:9333,m3:9333
+    volumes:
+      - ../app:/tests:ro
+      - ${STATE_DIR:?}:/state
