@@ -1,0 +1,39 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+tfplan*
+*.tfplan
+crash.log
+crash.*.log
+
+# 시크릿
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ovpn
+id_rsa*
+id_ed25519*
+kubeconfig*
+credentials*
+
+# 실행 부산물
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+~$*
+
+# 수업 자료와 제출 압축본은 커밋하지 않는다
+*.pptx
+*.zip
