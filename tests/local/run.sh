@@ -6,18 +6,19 @@ export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")"
 host() { if command -v cygpath >/dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
 rnd() { python -c 'import secrets; print(secrets.token_hex(24))'; }
-for v in PG_SUPER_PASSWORD PG_OWNER_PASSWORD PG_APP_PASSWORD PG_REPL_PASSWORD JWT_SECRET INTERNAL_KEY; do
+for v in PG_SUPER_PASSWORD PG_OWNER_PASSWORD PG_APP_PASSWORD PG_REPL_PASSWORD PG_MONITOR_PASSWORD JWT_SECRET INTERNAL_KEY; do
   export "$v=$(rnd)"
 done
 state="$(mktemp -d)"
 chmod 777 "$state"
 export STATE_DIR="$(host "$state")"
 dc() { docker compose -f compose.yml "$@"; }
-cleanup() { docker rm -f payuse-local-watch >/dev/null 2>&1; [ "${KEEP:-0}" = 1 ] || dc --profile tests down -v --remove-orphans >/dev/null 2>&1; }
+cleanup() { docker rm -f payuse-local-watch >/dev/null 2>&1; [ "${KEEP:-0}" = 1 ] || dc --profile tests --profile meter down -v --remove-orphans >/dev/null 2>&1; }
 trap cleanup EXIT
 fail=0
 token_scan() { # 설명
   dc logs --no-color >"$state/all.log" 2>&1
+  dc exec -T nginx cat /var/log/payuse/access.log >>"$state/all.log" 2>/dev/null
   if [ -s "$state/tokens.txt" ] && ! grep -qFf "$state/tokens.txt" "$state/all.log" && ! dc exec -T nginx grep -rqaFf - /var/cache/nginx <"$state/tokens.txt"; then
     echo "ok: $1: $(wc -l <"$state/tokens.txt") tokens, 0 found in logs and cache"
   else
@@ -39,7 +40,7 @@ phase() { # 표식, 설명
 }
 start() { dc up -d --wait --wait-timeout 240 "$@" || { dc ps -a; dc logs --tail 40 migrate api1 pg2 nginx; exit 1; }; }
 
-dc --profile tests down -v --remove-orphans >/dev/null 2>&1
+dc --profile tests --profile meter down -v --remove-orphans >/dev/null 2>&1
 dc --profile tests build -q || exit 1
 start api1 api2 nginx
 
@@ -65,6 +66,20 @@ done
 echo "== 토큰이 로그와 캐시에 남는지"
 token_scan "평상시"
 grep -q '"uri":"/s/-"' "$state/all.log" && grep -q '"cache":"HIT"' "$state/all.log" || { echo "FAIL: access log format"; fail=1; }
+
+echo "== 계량 수집기 2개"
+dc --profile meter up -d meter1 meter2 >/dev/null 2>&1 || fail=1
+phase meter "계량 (수집기 2개가 같은 로그를 읽음)"
+echo "== 로그 순환, 수집기 강제 종료, 읽은 위치 유실 뒤에도 합계가 같은지"
+total() { dc exec -T pg1 psql -U postgres -d payuse -Atqc "select count(*), sum(bytes) from usage_download"; }
+sleep 5; a="$(total)"
+dc exec -T nginx sh -c 'mv /var/log/payuse/access.log /var/log/payuse/access.log.1'
+dc kill -s USR1 nginx >/dev/null 2>&1
+dc --profile meter kill meter1 meter2 >/dev/null 2>&1
+dc exec -T pg1 psql -U postgres -d payuse -qc "delete from meter_positions"
+dc --profile meter up -d meter1 meter2 >/dev/null 2>&1; sleep 10
+b="$(total)"
+[ "$a" = "$b" ] && echo "ok: totals unchanged $b" || { echo "FAIL: totals $a -> $b"; fail=1; }
 
 echo "== volume 서버 1대 정지"; dc stop -t 2 v2 >/dev/null 2>&1
 phase volume_down "volume 1대 정지 상태"

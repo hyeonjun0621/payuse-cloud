@@ -14,17 +14,17 @@ vrrp_script chk_web {
 
 # weight를 주지 않으므로 검사가 실패하면 FAULT 상태가 되어 VIP를 내려놓는다.
 vrrp_instance VI_1 {
-    state ${state}
-    interface __IFACE__
+    state @STATE@
+    interface @IFACE@
     virtual_router_id 51
-    priority ${priority}
+    priority @PRIORITY@
     advert_int 1
     authentication {
         auth_type PASS
-        auth_pass ${auth_pass}
+        auth_pass @VRRP_AUTH_PASS@
     }
     virtual_ipaddress {
-        ${vip}/24
+        @VIP@/24
     }
     track_script {
         chk_web

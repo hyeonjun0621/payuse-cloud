@@ -43,12 +43,15 @@ Solid Cloud(Apache CloudStack)에 Terraform으로 구축한다.
 |---|---|---|
 | Terraform 형식 | `terraform -chdir=terraform fmt -check -recursive` | Terraform 코드 작성 후 |
 | Terraform 문법 | `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` | 같음 |
-| 정적 분석 | tflint 또는 Trivy | 설치 승인 후 |
-| 정책 | conftest | 설치 승인 후 |
+| 정적 분석 | Trivy 0.76.2 (Docker). 결과와 조치는 docs/security-scan.md | 이미지·Dockerfile 수정 후 |
+| 정책 | `bash policy/run.sh` (Docker) | policy 수정 후 |
+| 계량 단위 | `python tests/unit/test_metering.py` | accesslog, billing 수정 후 |
+| 배포 통합 | `bash tests/deploy/run.sh` (Docker, 약 9분) | deploy, app 수정 후 |
+| 알림 규칙 | promtool test rules (`.github/workflows/check.yml` 참고) | deploy/monitor 수정 후 |
 | 템플릿·VIP | `bash tests/templates/run.sh` (Docker) | templates, bootstrap 수정 후 |
 | G1 도구 | `python tests/g1/test_tools.py` | tests/g1 수정 후 |
 | 앱 시험 | `bash tests/local/run.sh` (Docker, 약 4분). 월이 바뀌는 시각에는 다시 실행 | app, config/nginx, tests 수정 후 |
-| 시크릿 | `docker run --rm --network none -v <project 절대 경로>:/path:ro zricethezav/gitleaks:v8.30.1 dir /path --redact` (이력은 `git /path`) | 커밋과 공개 전. Git Bash에서는 `MSYS_NO_PATHCONV=1` |
+| 시크릿 | `bash tests/secret-scan.sh` (Docker). 커밋 대상 파일과 이력 전체 | 커밋과 공개 전 |
 
 ## 완료 기준
 

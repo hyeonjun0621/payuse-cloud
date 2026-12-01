@@ -19,11 +19,16 @@
 | python (Docker 이미지) | API·시험 실행 | 3.12.16-slim-bookworm (다이제스트 미확인) | 미확인 | Docker Hub 공식 이미지 | 일부 |
 | nginx (Docker 이미지) | W6 캐시·프록시 | 1.30.8 (sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9) | 미확인 | Docker Hub 공식 이미지 | 일부 |
 | nginx | 캐시·프록시, G1 시험 응답 | 1.24.0-2ubuntu7.21 (Ubuntu 24.04 저장소, Docker 시험 때 버전. VM은 설치 시점의 저장소 버전을 받으므로 G1에서 다시 확인) | 미확인 | Ubuntu 패키지 | 일부 |
-| HAProxy | 부하 분산 | 미정 | 미확인 | 미확인 | 미확인 |
+| HAProxy | 부하 분산 | 2.8.30-0ubuntu0.24.04.2 (Ubuntu 24.04 저장소, Docker 시험 때 버전. 설치된 버전은 /var/lib/payuse/versions.txt) | 미확인 | Ubuntu 패키지 | 일부 |
+| docker.io, docker-compose-v2 | 컨테이너 실행 | 29.1.3-0ubuntu3~24.04.2, 2.40.3+ds1-0ubuntu1~24.04.1 (같음) | 미확인 | Ubuntu 패키지 | 일부 |
 | keepalived | VIP | 1:2.2.8-1build2 (Ubuntu 24.04 저장소, Docker 시험 때 버전. VM은 설치 시점의 저장소 버전을 받으므로 G1에서 다시 확인) | 미확인 | Ubuntu 패키지 | 일부 |
 | ufw | VM 방화벽 | 0.36.2-6 (Ubuntu 24.04 저장소, Docker 시험 때 버전. VM은 설치 시점의 저장소 버전을 받으므로 G1에서 다시 확인) | 미확인 | Ubuntu 패키지 | 일부 |
 | ubuntu (Docker 이미지) | 템플릿 시험 전용 | 24.04 태그 (다이제스트 고정 안 함) | 미확인 | Docker Hub 공식 이미지 | 일부 |
-| Prometheus, Grafana, exporter | 모니터링 | 미정 | 미확인 | 미확인 | 미확인 |
+| Prometheus | 지표, 알림 | v3.16.0 (compose.ops.yml에 다이제스트) | Apache-2.0 (GitHub 표기) | https://github.com/prometheus/prometheus | 확인 |
+| Grafana | 대시보드 | 13.3.2 (같음) | AGPL-3.0 (GitHub 표기). 고치지 않고 사용 | https://github.com/grafana/grafana | 확인 |
+| blackbox_exporter | VIP HTTPS 검사 | v0.29.1 (같음) | Apache-2.0 (GitHub 표기) | https://github.com/prometheus/blackbox_exporter | 확인 |
+| node_exporter | VM 지표 | v1.13.1 (같음) | Apache-2.0 (GitHub 표기) | https://github.com/prometheus/node_exporter | 확인 |
 | k6 | 부하 시험 | 미정 | 미확인 | 미확인 | 미확인 |
-| Conftest, tflint, Trivy | 검사 | 미정 | 미확인 | 미확인 | 미확인 |
+| Conftest | 정책 시험 | v0.71.1 (Docker openpolicyagent/conftest) | 미확인 (GitHub API가 판별하지 못함) | https://github.com/open-policy-agent/conftest | 일부 |
+| Trivy | 이미지·Dockerfile 검사 | 0.76.2 (Docker aquasec/trivy) | Apache-2.0 (GitHub 표기) | https://github.com/aquasecurity/trivy | 확인 |
 | gitleaks | 시크릿 검사 | 8.30.1 (Docker zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f) | MIT (GitHub 표기) | https://github.com/gitleaks/gitleaks | 확인 |

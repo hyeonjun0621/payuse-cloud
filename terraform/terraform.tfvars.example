@@ -5,7 +5,11 @@ secret_key     = "REPLACE_ME"
 name_prefix    = "REPLACE_ME"
 ssh_public_key = "REPLACE_ME"
 vrrp_auth_pass = "REPLACE_ME"
+db_password    = "REPLACE_ME"
+jwt_secret     = "REPLACE_ME"
+repo_url       = "REPLACE_ME"
+repo_ref       = "REPLACE_ME"
 
-# vpn_cidr             = "10.8.0.0/24"
+# vpn_cidr             = "10.0.0.10/32"
 # data_count           = 2
 # enable_anti_affinity = true

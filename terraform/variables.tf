@@ -61,9 +61,9 @@ variable "network_cidr" {
 }
 
 variable "vpn_cidr" {
-  description = "외부 접속을 허용할 VPN 대역"
+  description = "외부 접속을 허용할 출발지. VPN 사용자는 OpenVPN의 SNAT로 모두 10.0.0.10으로 보인다 (ISSUES F1)"
   type        = string
-  default     = "10.8.0.0/24"
+  default     = "10.0.0.10/32"
 
   validation {
     condition     = can(cidrhost(var.vpn_cidr, 0)) && try(tonumber(split("/", var.vpn_cidr)[1]) >= 16, false)
@@ -107,5 +107,47 @@ variable "vrrp_auth_pass" {
   validation {
     condition     = can(regex("^[A-Za-z0-9]{8}$", var.vrrp_auth_pass))
     error_message = "vrrp_auth_pass는 영문과 숫자 8자여야 한다 (VRRP는 8자까지만 사용)."
+  }
+}
+
+variable "db_password" {
+  description = "DB 비밀번호들을 계산하는 값. 무작위 16진수 64자 이상 (openssl rand -hex 32)"
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[0-9a-f]{64,}$", var.db_password))
+    error_message = "db_password는 openssl rand -hex 32로 만든 값이어야 한다."
+  }
+}
+
+variable "jwt_secret" {
+  description = "로그인 서명값과 내부 키를 계산하는 값. 무작위 16진수 64자 이상 (openssl rand -hex 32)"
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[0-9a-f]{64,}$", var.jwt_secret))
+    error_message = "jwt_secret은 openssl rand -hex 32로 만든 값이어야 한다."
+  }
+}
+
+variable "repo_url" {
+  description = "VM이 받을 공개 저장소 주소. 인증 정보를 넣지 않는다"
+  type        = string
+
+  validation {
+    condition     = can(regex("^https://github\\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$", var.repo_url))
+    error_message = "repo_url은 https://github.com/<계정>/<저장소> 형식이어야 한다."
+  }
+}
+
+variable "repo_ref" {
+  description = "VM이 받을 태그. 브랜치 이름은 쓰지 않는다"
+  type        = string
+
+  validation {
+    condition     = can(regex("^v[0-9]+\\.[0-9]+\\.[0-9]+$", var.repo_ref))
+    error_message = "repo_ref는 v0.1.0 형식의 태그여야 한다."
   }
 }

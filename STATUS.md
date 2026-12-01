@@ -1,6 +1,6 @@
 # 진행 상태
 
-갱신: 2026-11-30
+갱신: 2026-12-01
 
 ## 결정값
 
@@ -11,17 +11,17 @@
 | 하루 작업 시간 | 4~5시간 |
 | 설계 문제 | A1~A10, B1~B10 추천안 모두 적용, A11은 예약 없이 허용 (2026-11-30) |
 | 서비스 이름 | 페이유즈 클라우드 (PayUse Cloud). 웹 검색 2회에서 같은 이름을 찾지 못함. 상표 DB 조회는 하지 않음 |
-| 남은 한도 | **미확인**: VM, vCPU, 메모리, 볼륨, 주 스토리지, 네트워크, 공용 IP |
+| 남은 한도 | 사용자 확인(2026-12-01): G1 필요량(VM 5, vCPU 7, 14 GiB, 볼륨 5, 100 GiB, 네트워크 1, 공용 IP 2)에 충분. 정확한 값은 전달받지 않음. S1 개선(VM 6, vCPU 8, 16 GiB, 120 GiB)은 **미확인** |
 
 ## 단계
 
 | 단계 | 상태 | 근거 |
 |---|---|---|
 | 0. 준비 (W1) | 진행 중 | 아래 표 |
-| 1. Terraform, VIP (W2, W3, G1) | **코드 작성, G1 대기** | 오프라인·Docker 시험 통과. 실제 배포 안 함 |
-| 2. 파일 API (W6) | **로컬 시험 통과** (48 통과, 1 건너뜀) | evidence/W6, `bash tests/local/run.sh` |
-| 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | 시작 전 | - |
-| 4. 계량, 모니터링, 정책 (W8, W9, W13, G4) | 시작 전 | - |
+| 1. Terraform, VIP (W2, W3, G1) | **G1 통과** (2026-12-01) | evidence/G1 |
+| 2. 파일 API (W6) | **로컬 시험 통과** (계량 포함 61개, 건너뜀 없음) | evidence/W8/local-test.txt, `bash tests/local/run.sh` |
+| 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | **로컬 통합 시험 통과.** 클라우드 배포 안 함. G2·G3 미확인 | evidence/W4-W7/deploy-test.txt, docs/runbooks/G2-G3.md |
+| 4. 계량, 모니터링, 정책 (W8, W9, W13, G4) | **로컬 시험 통과** (계량, 알림 규칙, 알림 1건, 정책 11개). G4 미확인 | evidence/W8, W13, docs/runbooks/G4.md, docs/security-scan.md |
 | 5. 측정 (W11, W12, W17, G5) | 시작 전 | - |
 | 6. 시나리오 (W14, W15, G6) | 시작 전 | - |
 | 7. 리포트, 제출 (W16, G7) | 시작 전 | - |
@@ -33,7 +33,7 @@
 | 문서 변환 | 완료 | docs/PLAN.md, docs/DESIGN.md, docs/diagrams |
 | 모순 검토 | 완료. A1~A11, B1~B10 문서 반영 | docs/ISSUES.md |
 | 저장소 구조, CLAUDE.md, .gitignore | 완료 | 파일 |
-| 한도 캡처 | 미완료 | 사용자 확인 필요 |
+| 한도 캡처 | 확인함, 캡처는 미제출 | 사용자 답변 |
 | gitleaks | 완료 | 8.30.1 Docker 실행, 21개 파일과 커밋 이력 탐지 0건, 더미 시험 1건 탐지 |
 | 첫 커밋 | 완료 | GitHub noreply 주소 사용 (이 저장소에만 설정), push 안 함 |
 
@@ -44,8 +44,22 @@
 | fmt, init, validate | 통과 | provider 0.5.0 |
 | 템플릿, ufw, setup.sh, VIP 전환 | Docker에서 통과 | `bash tests/templates/run.sh` |
 | 측정 도구 | 통과 | `python tests/g1/test_tools.py` |
-| apply로 5대 Running (W2) | 미확인 | docs/runbooks/G1.md |
-| G1 (W3) | 미확인 | docs/runbooks/G1.md. CloudStack 라우터와 포트포워딩은 Docker로 시험할 수 없음 |
+| plan 검사 | 통과 (13 create, VM 5, 100 GB, OK) | evidence/G1/plan_check.txt |
+| apply 1차 (2026-12-01 12:47) | **실패.** 네트워크와 egress 방화벽만 생성 확인. 안티 어피니티 그룹은 만든 뒤 조회(listAffinityGroups)가 계정에 허용되지 않아 중단. VM은 만들어지지 않음 | 사용자가 준 출력 |
+| 안티 어피니티 | 이 계정에서 provider로 관리할 수 없음. 그룹이 남았는지 **미확인** | 같음 |
+| apply 2차 (2026-12-01) | 13:07 시작. 안티 어피니티를 끄고 실행. `Apply complete! 9 added, 0 changed, 0 destroyed`, 55.8초, state 자원 11개. 콘솔에 남은 그룹이 있는지는 받지 못함 | 사용자가 준 출력 |
+| 재생성 (2026-12-01) | 허용 출발지를 10.0.0.10/32로 바꾸고 web-1, web-2, ops, 포트포워딩, VIP를 다시 만듦. 1차 431 오류(F4), 포트포워딩을 함께 재생성해 `5 added, 1 changed, 5 destroyed`, 38.4초 | evidence/G1/plan_replace.txt, 사용자가 준 출력 |
+| SSH 2201 접속 | **통과** (10.0.0.10/32로 바꾼 뒤). ops cloud-init done, ready | 사용자가 준 출력 |
+| 443 접속 | **통과.** 안(ops→VIP)과 밖(VPN→공용 IP) 모두 node=web-1. 부팅 직후의 124는 설치 중으로 보이나 원인은 확인하지 않음 | 사용자가 준 출력 |
+| VIP 위치 | 통과. web-1에만 있음. 두 web의 nginx, keepalived active | 같음 |
+| SSH 비밀번호 로그인 | 거부됨 (ops) | 같음 |
+| 5대 접속, cloud-init (W2) | 통과. 5대 모두 done, ready. 콘솔의 Running 표시는 받지 않음 | 사용자가 준 출력 |
+| VIP 전환 측정 (2026-12-01) | 2차 측정: web-1 → web-2 중단 0.630초(실패 3건), web-2 → web-1 실패 0건. 968건에서 중단, 중간에 멈춤. 1차 측정(전환 중단 0.638초)의 CSV는 2차가 덮어써 남아 있지 않음 | evidence/G1/probe.csv, probe-summary.txt |
+| 전환과 무관한 실패 | PC에서 잰 2차에 5구간 6건(약 0.6%). ops에서 잰 300회는 실패 0. VPN·PC 구간이 의심되지만 횟수가 적어 **확정하지 않음** | evidence/G1/probe-summary.txt, inside-probe.txt |
+| 출발지 IP | 10.0.0.x 보존 (443, 2201). ufw의 게이트웨이 허용을 코드에서 제거. **VM에는 다음 재생성 때 적용** | 사용자가 준 출력 |
+| 포트 검사 | 통과. 밖에서 443, 2201만 열림. ops 60, web-2 48, data-1 60개 모두 mismatch=0 | 같음 |
+| 정지 확인 | web-1 로그가 14:10:14에 끊기고 14:11:18에 부팅. web-2는 14:10:13 MASTER, 14:11:31 BACKUP. 응답 서버가 바뀐 시각과 일치 | evidence/G1/web1-boot.txt, web2-keepalived.txt (UTC) |
+| G1 (W3) | **통과.** web-1 정상 정지 중 같은 외부 주소로 web-2가 응답. VIP 방식 유지, LB로 바꾸지 않음. 강제 종료는 S1에서 시험 | 위 항목, probe.csv |
 
 결정(2026-11-30): 서비스용 공용 IP 별도 사용(총 2개), SSH 공개키만 허용, ufw는 G1 전까지 VPN 대역과 게이트웨이 함께 허용, 안티 어피니티 기본 켬, web-1 재생성은 선택 절차.
 
@@ -65,8 +79,11 @@
 
 ## 내가 결정할 것
 
-1. 남은 한도(공용 IP 2개 포함)와 정확한 마감일
+1. 정확한 마감일, S1 개선까지의 한도
+2. 안티 어피니티 기본값(현재 켬, 실행할 때 환경 변수로 끔)
 
 ## 다음 할 일
 
-사용자가 docs/runbooks/G1.md를 실행하고 결과를 전달한다. apply 전에는 남은 한도 확인이 필요하다.
+1. 커밋 → 이력 전체 시크릿 검사 → 공개 여부 결정(사용자) → push와 태그(사용자)
+2. 사용자가 docs/runbooks/G2-G3.md, G4.md를 실행하고 결과를 전달
+3. 이미지 검사의 나머지(nginx, seaweedfs, grafana, prometheus 등)는 GitHub Actions에서 실행

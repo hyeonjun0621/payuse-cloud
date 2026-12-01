@@ -1,0 +1,78 @@
+# web-1, web-2: nginx와 파일 API. HAProxy와 keepalived는 VM에 설치한다. 실행: deploy/dc.sh up -d
+name: payuse-web
+
+x-common: &common
+  network_mode: ${PAYUSE_NET:-host}
+  restart: always
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  # 127.0.0.1에만 연다. 다른 서버는 nginx를 거쳐야 한다 (ISSUES H9).
+  api:
+    <<: *common
+    build: ../app
+    image: payuse-app
+    command: ["uvicorn", "payuse.main:app", "--host", "127.0.0.1", "--port", "8000", "--no-access-log", "--no-server-header"]
+    environment:
+      DB_HOSTS: ${DATA_DB_CSV}
+      DB_PASSWORD: ${PG_APP_PASSWORD}
+      WEED_MASTERS: ${MASTERS}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      LINK_DEFAULT_DAYS: ${LINK_DEFAULT_DAYS:-0}
+      DEFAULT_STORAGE_LIMIT: ${DEFAULT_STORAGE_LIMIT:-0}
+      DEFAULT_DOWNLOAD_LIMIT: ${DEFAULT_DOWNLOAD_LIMIT:-0}
+    mem_limit: 1g
+
+  # 계량 수집기 (W8). nginx 로그를 읽기만 한다.
+  meter:
+    <<: *common
+    image: payuse-app
+    pull_policy: never
+    command: ["python", "-m", "payuse.meter"]
+    environment:
+      DB_HOSTS: ${DATA_DB_CSV}
+      DB_PASSWORD: ${PG_APP_PASSWORD}
+      WEED_MASTERS: ${MASTERS}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      METER_NODE: ${NODE}
+      METER_LISTEN: ${NODE_IP}:9102
+    volumes: ["log:/var/log/payuse:ro"]
+    depends_on: [api, nginx]
+    mem_limit: 256m
+
+  nginx:
+    <<: *common
+    image: nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+    environment:
+      LISTEN: ${NODE_IP}:8080
+      API_SERVERS: server 127.0.0.1:8000;
+      ACCESS_LOG: /var/log/payuse/access.log
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      CACHE_MAX: 1g
+      SHARE_LIMIT: ${SHARE_LIMIT:-0}
+      SHARE_RATE: 5r/s
+      SHARE_BURST: "5"
+    volumes:
+      - ../config/nginx/payuse.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - log:/var/log/payuse
+      - cache:/var/cache/nginx
+    mem_limit: 512m
+
+  # CPU, 메모리, 디스크와 ufw 차단 건수. 로컬 시험에서는 켜지 않는다 (COMPOSE_PROFILES).
+  node:
+    <<: *common
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    profiles: [node]
+    restart: always
+    pid: host
+    command: ["--path.rootfs=/host", "--web.listen-address=${NODE_IP}:9100", "--collector.textfile.directory=/textfile"]
+    volumes:
+      - /:/host:ro
+      - /var/lib/payuse/textfile:/textfile:ro
+    mem_limit: 64m
+
+volumes:
+  log:
+  cache:

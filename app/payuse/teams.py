@@ -1,14 +1,12 @@
 """가입, 로그인, 팀, API 키, 사용량과 청구"""
-import datetime
 import uuid
-from decimal import Decimal
 
 import psycopg
 import psycopg.sql
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from . import config, quota
+from . import billing, config, quota
 from .auth import Principal, admin, digest, hash_password, issue, member, new_token, user, verify_password
 from .db import Unavailable, db
 from .files import audit, clean_name
@@ -149,21 +147,17 @@ async def usage(p: Principal = Depends(member)):
 
 
 @router.get("/bill")
-async def bill(p: Principal = Depends(member)):
-    """이번 달 현재까지의 예상 청구액[B4]. 빠진 시간 보정과 다운로드 수집은 W8에서 한다."""
-    start = quota.month_start()
-    end = (start + datetime.timedelta(days=32)).replace(day=1)
-    hours = Decimal(int((end - start).total_seconds() // 3600))
-    sql = """
-        SELECT coalesce(sum(u.bytes * (SELECT r.{price} FROM rates r WHERE r.effective_from <= u.{at} ORDER BY r.effective_from DESC LIMIT 1)), 0) AS cost,
-               coalesce(sum(u.bytes), 0) AS bytes
-          FROM {table} u WHERE u.team_id = %s AND u.{at} >= %s AND u.{at} < %s"""
-    s = (await db.fetch_strict(sql.format(price="storage_price", at="hour", table="usage_storage"), (p.team_id, start, end)))[0]
-    d = (await db.fetch_strict(sql.format(price="download_price", at="at", table="usage_download"), (p.team_id, start, end)))[0]
-    gb = Decimal(10) ** 9
-    storage_cost, download_cost = Decimal(s["cost"]) / gb / hours, Decimal(d["cost"]) / gb
+async def bill(month: str | None = None, p: Principal = Depends(member)):
+    """이번 달 현재까지 또는 지난 달의 청구액[B4]. 단가는 원가 조사(W16) 전까지 예시값이다[B9]."""
+    try:
+        start, end = billing.month_range(month)
+    except ValueError:
+        raise HTTPException(422, "month must be YYYY-MM") from None
+    arg = (p.team_id, start, end)
+    storage = await db.fetch_strict(billing.STORAGE, arg)
+    download = await db.fetch_strict(billing.DOWNLOAD, arg)
+    corrected = (await db.fetch_strict(billing.CORRECTED, arg))[0]["n"]
     return {
-        "month": start.strftime("%Y-%m"), "rates_are_examples": True,
-        "storage_gb_month": str(round(Decimal(s["bytes"]) / gb / hours, 6)), "download_gb": str(round(Decimal(d["bytes"]) / gb, 6)),
-        "storage_cost": str(round(storage_cost, 4)), "download_cost": str(round(download_cost, 4)), "total": str(round(storage_cost + download_cost, 4)),
+        "month": start.strftime("%Y-%m"), "rates_are_examples": True, "corrected_hours": corrected,
+        **billing.compute(storage, download, billing.hours(start, end)),
     }

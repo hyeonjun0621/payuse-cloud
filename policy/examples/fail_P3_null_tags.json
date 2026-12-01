@@ -1,0 +1,75 @@
+{
+ "prior_state": {
+  "values": {
+   "root_module": {
+    "resources": [
+     {
+      "mode": "data",
+      "type": "cloudstack_service_offering",
+      "values": {
+       "name": "Small",
+       "id": "id-small"
+      }
+     },
+     {
+      "mode": "data",
+      "type": "cloudstack_service_offering",
+      "values": {
+       "name": "Medium",
+       "id": "id-medium"
+      }
+     },
+     {
+      "mode": "data",
+      "type": "cloudstack_service_offering",
+      "values": {
+       "name": "Large",
+       "id": "id-large"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "module.compute.cloudstack_instance.node[\"ops\"]",
+   "mode": "managed",
+   "type": "cloudstack_instance",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "ops",
+     "service_offering": "id-small",
+     "tags": null
+    }
+   }
+  },
+  {
+   "address": "module.access.cloudstack_firewall.ingress",
+   "mode": "managed",
+   "type": "cloudstack_firewall",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "rule": [
+      {
+       "cidr_list": [
+        "10.0.0.10/32"
+       ],
+       "ports": [
+        "443",
+        "2201"
+       ],
+       "protocol": "tcp"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

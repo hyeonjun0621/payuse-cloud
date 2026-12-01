@@ -1,0 +1,12 @@
+ok   fail_P1_empty_source blocked: P1 module.access.cloudstack_firewall.ingress: source is empty or unknown
+ok   fail_P1_ipv6_open blocked: P1 module.access.cloudstack_firewall.ingress: source ::/0 is not allowed
+ok   fail_P1_open_source blocked: P1 module.access.cloudstack_firewall.ingress: source 0.0.0.0/0 is not allowed
+ok   fail_P1_unknown_source blocked: P1 module.access.cloudstack_firewall.ingress: source is empty or unknown
+ok   fail_P2_large blocked: P2 module.compute.cloudstack_instance.node["ops"]: offering is not Small or Medium
+ok   fail_P2_unknown blocked: P2 module.compute.cloudstack_instance.node["ops"]: offering is not Small or Medium
+ok   fail_P3_empty_tag blocked: P3 module.compute.cloudstack_instance.node["ops"]: tag "role" is required
+ok   fail_P3_no_role blocked: P3 module.compute.cloudstack_instance.node["ops"]: tag "role" is required
+ok   fail_P3_null_tags blocked: P3 module.compute.cloudstack_instance.node["ops"]: tags are missing
+ok   pass passed
+ok   pass_delete_only passed
+POLICY TESTS PASSED

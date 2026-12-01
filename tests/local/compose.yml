@@ -28,6 +28,15 @@ x-api: &api
     timeout: 5s
     retries: 30
 
+# 두 수집기가 같은 로그를 동시에 읽어도 한 번만 기록되는지 본다.
+x-meter: &meter
+  image: payuse-local-app
+  pull_policy: never
+  profiles: [meter]
+  command: ["python", "-m", "payuse.meter"]
+  volumes: ["nginxlog:/var/log/payuse:ro"]
+  mem_limit: 256m
+
 x-pg: &pg
   image: postgres:16.16-bookworm
   healthcheck:
@@ -55,6 +64,7 @@ services:
       PG_OWNER_PASSWORD: ${PG_OWNER_PASSWORD:?}
       PG_APP_PASSWORD: ${PG_APP_PASSWORD:?}
       PG_REPL_PASSWORD: ${PG_REPL_PASSWORD:?}
+      PG_MONITOR_PASSWORD: ${PG_MONITOR_PASSWORD:?}
     command: ["postgres", "-c", "wal_level=replica", "-c", "max_slot_wal_keep_size=256MB"]
     volumes:
       - ./init-db.sh:/docker-entrypoint-initdb.d/10-payuse.sh:ro
@@ -92,8 +102,9 @@ services:
   nginx:
     image: nginx:1.30.8
     environment:
-      API_1: api1:8000
-      API_2: api2:8000
+      API_SERVERS: server api1:8000; server api2:8000;
+      LISTEN: "8080"
+      ACCESS_LOG: /var/log/payuse/access.log
       INTERNAL_KEY: ${INTERNAL_KEY:?}
       CACHE_MAX: 1g
       SHARE_LIMIT: ${SHARE_LIMIT:-0}
@@ -101,9 +112,13 @@ services:
       SHARE_BURST: "5"
     volumes:
       - ../../config/nginx/payuse.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - nginxlog:/var/log/payuse
     depends_on:
       api1: { condition: service_healthy }
       api2: { condition: service_healthy }
+
+  meter1: { <<: *meter, environment: { <<: *apienv, METER_NODE: w1, METER_INTERVAL: "2", METER_LISTEN: "0.0.0.0:9102" } }
+  meter2: { <<: *meter, environment: { <<: *apienv, METER_NODE: w2, METER_INTERVAL: "2", METER_LISTEN: "0.0.0.0:9102" } }
 
   tests:
     profiles: [tests]
@@ -111,6 +126,7 @@ services:
     image: payuse-local-tests
     environment:
       BASE: http://nginx:8080
+      METER: http://meter1:9102
       APIS: http://api1:8000,http://api2:8000
       SUPER_DSN: host=172.30.77.21,172.30.77.22 target_session_attrs=read-write connect_timeout=3 dbname=payuse user=postgres password=${PG_SUPER_PASSWORD:?}
       APP_DSN: host=172.30.77.21,172.30.77.22 target_session_attrs=read-write connect_timeout=3 dbname=payuse user=payuse_app password=${PG_APP_PASSWORD:?}
@@ -118,3 +134,6 @@ services:
     volumes:
       - ../app:/tests:ro
       - ${STATE_DIR:?}:/state
+
+volumes:
+  nginxlog:

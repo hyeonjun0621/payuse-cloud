@@ -1,0 +1,86 @@
+# data-1, data-2, data-3. 포트를 공개하지 않고 host 네트워크를 쓴다 (Docker가 연 포트는 ufw를 우회할 수 있음).
+# PAYUSE_NET은 시험에서만 바꾼다. 실행: deploy/dc.sh up -d
+name: payuse-data
+
+x-common: &common
+  network_mode: ${PAYUSE_NET:-host}
+  restart: always
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  # data-3에는 DB와 master를 두지 않는다 (COMPOSE_PROFILES).
+  pg:
+    <<: *common
+    image: postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+    profiles: [db]
+    entrypoint: ["bash", "/payuse/entry.sh"]
+    environment:
+      NODE: ${NODE}
+      NODE_IP: ${NODE_IP}
+      PEER_IP: ${PEER_IP:-}
+      PG_ROLE: ${PG_ROLE:-}
+      WEB_IPS: ${WEB_IPS}
+      DATA_IPS: ${DATA_IPS}
+      OPS_IP: ${OPS_IP}
+      PG_OWNER_PASSWORD: ${PG_OWNER_PASSWORD:-}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD:-}
+      PG_REPL_PASSWORD: ${PG_REPL_PASSWORD:-}
+      PG_MONITOR_PASSWORD: ${PG_MONITOR_PASSWORD:-}
+    volumes:
+      - ./pg:/payuse:ro
+      - pg:/var/lib/postgresql/data
+    mem_limit: 600m
+    shm_size: 128m
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+  # 스키마 생성. data-1에서만 실행한다 (ISSUES H4). Primary가 준비될 때까지 다시 시도하고 끝나면 멈춘다.
+  migrate:
+    <<: *common
+    restart: on-failure
+    build: ../app
+    image: payuse-app
+    profiles: [migrate]
+    environment:
+      MIGRATE_DSN: host=${DATA_DB_CSV} user=payuse_owner password=${PG_OWNER_PASSWORD:-} dbname=payuse target_session_attrs=read-write connect_timeout=3
+    command: ["alembic", "upgrade", "head"]
+
+  master:
+    <<: *common
+    image: chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+    profiles: [db]
+    command: "master -ip=${NODE_IP} -ip.bind=${NODE_IP} -port=9333 -peers=${MASTERS} -defaultReplication=001 -volumeSizeLimitMB=256 -mdir=/data"
+    environment: { GOMEMLIMIT: 100MiB }
+    volumes: ["master:/data"]
+    mem_limit: 200m
+
+  volume:
+    <<: *common
+    image: chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+    command: "volume -ip=${NODE_IP} -ip.bind=${NODE_IP} -port=8080 -master=${MASTERS} -max=24 -minFreeSpace=2GiB -dir=/data -concurrentUploadLimitMB=128"
+    environment: { GOMEMLIMIT: 500MiB }
+    volumes: ["volume:/data"]
+    mem_limit: 900m
+
+  # CPU, 메모리, 디스크와 ufw 차단 건수. 로컬 시험에서는 켜지 않는다 (COMPOSE_PROFILES).
+  node:
+    <<: *common
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    profiles: [node]
+    restart: always
+    pid: host
+    command: ["--path.rootfs=/host", "--web.listen-address=${NODE_IP}:9100", "--collector.textfile.directory=/textfile"]
+    volumes:
+      - /:/host:ro
+      - /var/lib/payuse/textfile:/textfile:ro
+    mem_limit: 64m
+
+volumes:
+  pg:
+  master:
+  volume:

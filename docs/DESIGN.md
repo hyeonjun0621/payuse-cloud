@@ -89,8 +89,8 @@
 
 | 공용 포트 | 대상 | 허용 출발지 | 용도 |
 | --- | --- | --- | --- |
-| 443 | VIP:443 | 10.8.0.0/24 (VPN) | 서비스 HTTPS |
-| 2201 | ops:22 | 10.8.0.0/24 (VPN) | 관리 SSH |
+| 443 | VIP:443 | 10.0.0.10/32 (VPN SNAT 주소) [F1] | 서비스 HTTPS |
+| 2201 | ops:22 | 10.0.0.10/32 (VPN SNAT 주소) [F1] | 관리 SSH |
 
 web과 data의 SSH는 ops를 거친다. Grafana와 DB는 공용 포트를 열지 않고 SSH 터널로만 본다. HTTPS는 자체 서명 인증서를 쓰고 그 한계를 리포트에 적는다.
 
@@ -108,10 +108,11 @@ web과 data의 SSH는 ops를 거친다. Grafana와 DB는 공용 포트를 열지
 | 전체 | 9100 (node exporter) | ops |
 | web·data | 22 | ops |
 | ops | 22 | 라우터에서 들어온 VPN 요청 |
-| web·data·ops | 모니터링 포트 (PostgreSQL, HAProxy, nginx, SeaweedFS, 앱). 번호는 구현 때 확정 [B5] | ops |
+| web | 9102 (계량 수집기 지표) [B5][K6] | ops |
+| ops | Prometheus 9090, Grafana 3000, blackbox 9115, exporter 9103은 127.0.0.1에만 엶 [K7] | - |
 | ops | 계량 로그 수신. 방법과 포트는 S1 개선 때 설계 [B6] | web |
 
-포워딩 후 출발지 IP가 보존되는지는 첫날 확인한다. 보존되지 않으면 VPN 제한은 라우터 방화벽이 맡고 ufw는 라우터 주소를 허용한다. Docker가 공개한 포트는 ufw를 우회할 수 있으므로 host 네트워크나 내부 IP 바인딩을 쓰고, 다른 VM에서 포트 검사로 확인한다.
+PC는 10.8.0.x를 받지만 Solid Cloud에는 VPN 사용자가 모두 10.0.0.10으로 보인다고 안내받았다. VPN 사용자끼리는 IP로 구분할 수 없다 [F1]. 포워딩 후 출발지 IP는 보존된다(G1에서 443과 2201 확인). 따라서 라우터 방화벽과 ufw가 모두 이 주소만 허용한다. Docker가 공개한 포트는 ufw를 우회할 수 있으므로 host 네트워크나 내부 IP 바인딩을 쓰고, 다른 VM에서 포트 검사로 확인한다.
 
 ### 3.3 나가는 경로
 
@@ -278,7 +279,7 @@ Terraform 변수에 `sensitive`를 붙여도 값은 state와 user_data에 남는
 | --- | --- | --- |
 | `api_key`, `secret_key` | 없음 (sensitive) | CloudStack API |
 | `name_prefix` | 학번 | 자원 이름 |
-| `vpn_cidr` | 10.8.0.0/24 | 허용 출발지 |
+| `vpn_cidr` | 10.0.0.10/32 | 허용 출발지 [F1] |
 | `network_cidr` | 192.168.10.0/24 | 격리망 |
 | `data_count` | 2 | S1 개선 때 3 |
 | `repo_ref` | 태그 | 배포 버전 고정 |

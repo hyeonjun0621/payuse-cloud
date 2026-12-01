@@ -3,6 +3,9 @@
 *.tf text eol=lf
 *.tftpl text eol=lf
 *.tpl text eol=lf
+*.template text eol=lf
+*.example text eol=lf
+logrotate text eol=lf
 *.hcl text eol=lf
 *.rego text eol=lf
 *.yml text eol=lf

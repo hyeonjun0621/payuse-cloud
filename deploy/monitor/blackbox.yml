@@ -1,0 +1,10 @@
+modules:
+  vip:
+    prober: http
+    timeout: 3s
+    http:
+      valid_status_codes: [200]
+      follow_redirects: false
+      fail_if_not_ssl: true
+      preferred_ip_protocol: ip4
+      tls_config: { insecure_skip_verify: true } # 자체 서명 인증서

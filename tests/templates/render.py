@@ -4,6 +4,7 @@
 terraform console만 쓰며 plan/apply와 자격증명이 필요 없다.
 """
 import base64
+import hashlib
 import json
 import pathlib
 import re
@@ -11,7 +12,7 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-LIMIT = 32768  # CloudStack 기본 user_data 한도로 알려진 값. 실제 한도는 G1에서 확인한다.
+LIMIT = 32768  # provider 0.5.0과 CloudStack 4.19 기본값 (base64 기준)
 
 
 def main():
@@ -33,9 +34,19 @@ def main():
         (out / f"{name}.yaml").write_text(body, encoding="utf-8", newline="\n")
         print(f"{name}: {size} bytes")
     decoded = {n: "".join(base64.b64decode(c).decode() for c in re.findall(r'"?content"?: "([A-Za-z0-9+/=]+)"', b)) for n, b in data.items()}
-    assert "priority 110" in decoded["web-1"] and "state MASTER" in decoded["web-1"]
-    assert "priority 100" in decoded["web-2"] and "state BACKUP" in decoded["web-2"]
-    assert all("TESTonly" not in decoded[n] for n in ("data-1", "data-2", "data-3", "ops")), "VRRP secret outside web"
+    def secret(kind, base="TEST-db-not-real"):
+        return hashlib.sha256(f"{base}:{kind}".encode()).hexdigest()
+
+    # 값이 필요한 VM에만 있어야 하고, 계산의 원래 값은 어디에도 없어야 한다.
+    web, db = {"web-1", "web-2"}, {"data-1", "data-2"}
+    where = {"TESTonly": web, secret("owner"): {"data-1"}, secret("app"): web | {"data-1"}, secret("repl"): db | {"ops"}, secret("monitor"): {"data-1", "ops"},
+             secret("jwt", "TEST-jwt-not-real"): web, secret("internal", "TEST-jwt-not-real"): web,
+             "TEST-db-not-real": set(), "TEST-jwt-not-real": set()}
+    for value, expected in where.items():
+        assert {n for n in data if value in decoded[n]} == expected, expected
+    assert 'PG_ROLE="primary"' in decoded["data-1"] and 'PG_ROLE="standby"' in decoded["data-2"]
+    assert 'COMPOSE_PROFILES="node"' in decoded["data-3"] and "PG_ROLE" not in decoded["data-3"]
+    assert 'COMPOSE_PROFILES="db,migrate,node"' in decoded["data-1"]
     assert all("\r" not in d for d in decoded.values()), "CRLF in embedded file"
     print("render checks passed")
 

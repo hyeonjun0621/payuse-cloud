@@ -1,0 +1,37 @@
+# @이름@은 deploy/ops.sh가 node.env 값으로 바꾼다.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+
+rule_files: [/etc/prometheus/rules.yml]
+
+scrape_configs:
+  # 서비스가 이용되는 경로(VIP의 HTTPS)를 5초마다 검사한다. 타임아웃과 연결 실패도 probe_success=0이다.
+  - job_name: vip
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    metrics_path: /probe
+    params: { module: [vip] }
+    static_configs:
+      - targets: ["https://@VIP@/readyz"]
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { target_label: instance, replacement: vip }
+      - { target_label: __address__, replacement: "127.0.0.1:9115" }
+  - job_name: app
+    static_configs:
+      - targets: ["@WEB_1_IP@:9102", "@WEB_2_IP@:9102"]
+  - job_name: payuse
+    static_configs:
+      - targets: ["127.0.0.1:9103"]
+  - job_name: node
+    static_configs:
+      - { targets: ["@WEB_1_IP@:9100"], labels: { node: web-1 } }
+      - { targets: ["@WEB_2_IP@:9100"], labels: { node: web-2 } }
+      - { targets: ["@DATA_1_IP@:9100"], labels: { node: data-1 } }
+      - { targets: ["@DATA_2_IP@:9100"], labels: { node: data-2 } }
+      - { targets: ["@OPS_IP@:9100"], labels: { node: ops } }
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]

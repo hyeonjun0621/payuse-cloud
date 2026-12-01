@@ -1,0 +1,214 @@
+ Network payuse-local_default  Creating
+ Network payuse-local_default  Created
+ Volume payuse-local_nginxlog  Creating
+ Volume payuse-local_nginxlog  Created
+ Container payuse-local-m2-1  Creating
+ Container payuse-local-v2-1  Creating
+ Container payuse-local-pg1-1  Creating
+ Container payuse-local-v1-1  Creating
+ Container payuse-local-m3-1  Creating
+ Container payuse-local-m1-1  Creating
+ Container payuse-local-v2-1  Created
+ Container payuse-local-v1-1  Created
+ Container payuse-local-m3-1  Created
+ Container payuse-local-m1-1  Created
+ Container payuse-local-pg1-1  Created
+ Container payuse-local-migrate-1  Creating
+ Container payuse-local-pg2-1  Creating
+ Container payuse-local-m2-1  Created
+ Container payuse-local-migrate-1  Created
+ Container payuse-local-pg2-1  Created
+ Container payuse-local-api2-1  Creating
+ Container payuse-local-api1-1  Creating
+ Container payuse-local-api1-1  Created
+ Container payuse-local-api2-1  Created
+ Container payuse-local-nginx-1  Creating
+ Container payuse-local-nginx-1  Created
+ Container payuse-local-v1-1  Starting
+ Container payuse-local-m2-1  Starting
+ Container payuse-local-m3-1  Starting
+ Container payuse-local-v2-1  Starting
+ Container payuse-local-m1-1  Starting
+ Container payuse-local-pg1-1  Starting
+ Container payuse-local-v1-1  Started
+ Container payuse-local-m1-1  Started
+ Container payuse-local-m3-1  Started
+ Container payuse-local-m2-1  Started
+ Container payuse-local-v2-1  Started
+ Container payuse-local-pg1-1  Started
+ Container payuse-local-pg1-1  Waiting
+ Container payuse-local-pg1-1  Waiting
+ Container payuse-local-pg1-1  Healthy
+ Container payuse-local-pg2-1  Starting
+ Container payuse-local-pg1-1  Healthy
+ Container payuse-local-migrate-1  Starting
+ Container payuse-local-migrate-1  Started
+ Container payuse-local-pg2-1  Started
+ Container payuse-local-migrate-1  Waiting
+ Container payuse-local-pg2-1  Waiting
+ Container payuse-local-pg2-1  Waiting
+ Container payuse-local-migrate-1  Waiting
+ Container payuse-local-migrate-1  Exited
+ Container payuse-local-migrate-1  Exited
+ Container payuse-local-pg2-1  Healthy
+ Container payuse-local-api1-1  Starting
+ Container payuse-local-pg2-1  Healthy
+ Container payuse-local-api2-1  Starting
+ Container payuse-local-api2-1  Started
+ Container payuse-local-api1-1  Started
+ Container payuse-local-api1-1  Waiting
+ Container payuse-local-api2-1  Waiting
+ Container payuse-local-api2-1  Healthy
+ Container payuse-local-api1-1  Healthy
+ Container payuse-local-nginx-1  Starting
+ Container payuse-local-nginx-1  Started
+ Container payuse-local-api1-1  Waiting
+ Container payuse-local-v2-1  Waiting
+ Container payuse-local-nginx-1  Waiting
+ Container payuse-local-pg1-1  Waiting
+ Container payuse-local-m1-1  Waiting
+ Container payuse-local-pg2-1  Waiting
+ Container payuse-local-migrate-1  Waiting
+ Container payuse-local-m2-1  Waiting
+ Container payuse-local-m3-1  Waiting
+ Container payuse-local-v1-1  Waiting
+ Container payuse-local-api2-1  Waiting
+ Container payuse-local-v1-1  Healthy
+ Container payuse-local-api2-1  Healthy
+ Container payuse-local-m2-1  Healthy
+ Container payuse-local-pg2-1  Healthy
+ Container payuse-local-m1-1  Healthy
+ Container payuse-local-nginx-1  Healthy
+ Container payuse-local-v2-1  Healthy
+ Container payuse-local-api1-1  Healthy
+ Container payuse-local-migrate-1  Exited
+ Container payuse-local-m3-1  Healthy
+ Container payuse-local-pg1-1  Healthy
+== 저장소 준비 대기
+== 평상시
+......................................                                   [100%]
+38 passed, 23 deselected in 63.90s (0:01:03)
+== 체크섬 불일치
+WARNING payuse.db db status {'172.30.77.21': 'primary', '172.30.77.22': 'standby'}
+ok: checksum mismatch -> 503, reservation and content removed
+== 정리 작업
+db status {'172.30.77.21': 'primary', '172.30.77.22': 'standby'}
+{'removed': 2, 'failed': 0}
+== 프로세스 최대 메모리 VmHWM (MiB)
+api1 130
+api2 131
+v1 451
+v2 590
+== 토큰이 로그와 캐시에 남는지
+ok: 평상시: 20 tokens, 0 found in logs and cache
+== 계량 수집기 2개
+== 계량 (수집기 2개가 같은 로그를 읽음)
+............                                                             [100%]
+12 passed, 49 deselected in 39.10s
+== 로그 순환, 수집기 강제 종료, 읽은 위치 유실 뒤에도 합계가 같은지
+ok: totals unchanged 44|11130818035
+== volume 서버 1대 정지
+== volume 1대 정지 상태
+..                                                                       [100%]
+2 passed, 59 deselected in 11.79s
+== volume 다시 시작
+.                                                                        [100%]
+1 passed, 60 deselected in 0.75s
+== Primary가 멈추고 돌아오는 순간을 포함해 요청 (일시 정지)
+OBSERVED watch_pause_resume {'requests': 170, 'not_200': 0, 'statuses': [], 'slower_than_1s': 7, 'max_seconds': 2.38, 'failed_span_seconds': 0}
+== Primary 응답 없음 (일시 정지)
+== Primary가 응답하지 않는 상태
+.                                                                        [100%]
+1 passed, 60 deselected in 6.01s
+== Primary가 다시 응답
+.                                                                        [100%]
+1 passed, 60 deselected in 0.60s
+== Primary 강제 종료 순간을 포함해 요청
+OBSERVED watch_kill {'requests': 110, 'not_200': 0, 'statuses': [], 'slower_than_1s': 4, 'max_seconds': 1.77, 'failed_span_seconds': 0}
+== Primary가 멈춘 상태
+.                                                                        [100%]
+1 passed, 60 deselected in 6.58s
+== 승격 순간을 포함해 요청
+OBSERVED watch_promote {'requests': 80, 'not_200': 0, 'statuses': [], 'slower_than_1s': 0, 'max_seconds': 0.12, 'failed_span_seconds': 0}
+== Standby 승격 후
+..                                                                       [100%]
+2 passed, 59 deselected in 4.66s
+ok: 장애 시험 후: 25 tokens, 0 found in logs and cache
+== 공유 속도 제한과 기본 만료를 켬
+== S4 개선 설정
+...                                                                      [100%]
+3 passed, 58 deselected in 10.05s
+ok: S4 개선 설정 후: 27 tokens, 0 found in logs and cache
+== 관찰한 값
+{
+ "upload_100MB_seconds_local": 21.0,
+ "volume_down_first_read": {
+  "status": 200,
+  "seconds": 0.26
+ },
+ "volume_down_writes": {
+  "status": {
+   "503": 6
+  },
+  "seconds": [
+   0.77,
+   0.74,
+   0.67,
+   0.66,
+   0.7,
+   0.67
+  ]
+ },
+ "volume_up_write_recovered_seconds": 0.2,
+ "watch_pause_resume": {
+  "requests": 170,
+  "not_200": 0,
+  "statuses": [],
+  "slower_than_1s": 7,
+  "max_seconds": 2.38,
+  "failed_span_seconds": 0
+ },
+ "paused_first_share": {
+  "status": 200,
+  "seconds": 0.06
+ },
+ "paused_detected_seconds": 0.1,
+ "paused_share_seconds": {
+  "median": 0.035,
+  "max": 0.055
+ },
+ "paused_capped_2MB_seconds_at_1MBps": 2.08,
+ "resumed_writable_seconds": 0.1,
+ "watch_kill": {
+  "requests": 110,
+  "not_200": 0,
+  "statuses": [],
+  "slower_than_1s": 4,
+  "max_seconds": 1.77,
+  "failed_span_seconds": 0
+ },
+ "stopped_first_share": {
+  "status": 200,
+  "seconds": 0.05
+ },
+ "stopped_detected_seconds": 0.1,
+ "stopped_share_seconds": {
+  "median": 0.058,
+  "max": 0.083
+ },
+ "stopped_capped_2MB_seconds_at_1MBps": 2.05,
+ "watch_promote": {
+  "requests": 80,
+  "not_200": 0,
+  "statuses": [],
+  "slower_than_1s": 0,
+  "max_seconds": 0.12,
+  "failed_span_seconds": 0
+ },
+ "promoted_writable_seconds": 0.3,
+ "share_limit_30_parallel": {
+  "200": 9,
+  "429": 21
+ }
+}
+ALL PHASES PASSED

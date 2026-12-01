@@ -24,13 +24,16 @@ module "bootstrap" {
   source = "./modules/bootstrap"
 
   vpn_cidr       = var.vpn_cidr
-  gateway        = local.gateway
   vip            = local.vip
   web_ips        = local.web_ips
   data_ips       = local.data_ips # data-3을 추가해도 기존 VM의 user_data가 바뀌지 않도록 3개를 모두 넘긴다
   ops_ip         = local.ops_ip
   ssh_public_key = var.ssh_public_key
   vrrp_auth_pass = var.vrrp_auth_pass
+  db_password    = var.db_password
+  jwt_secret     = var.jwt_secret
+  repo_url       = var.repo_url
+  repo_ref       = var.repo_ref
 }
 
 module "compute" {

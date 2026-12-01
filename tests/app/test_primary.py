@@ -122,6 +122,11 @@ def test_after_promotion():
 
 
 @pytest.mark.promoted
-@pytest.mark.skip(reason="계량 수집기(W8)가 없어 승격 후 전송량 반영을 확인할 수 없음")
 def test_bytes_during_outage_are_metered():
-    pass
+    """Primary가 없던 동안 상한 팀이 받은 전송량[A11]. 일시 정지와 중단에서 각각 공유 1회, 다운로드 1회(2 MB)"""
+    d = load("primary")
+    q = "SELECT coalesce(sum(u.bytes), 0)::bigint, count(*) FROM usage_download u JOIN files f ON f.team_id = u.team_id WHERE f.id = %s"
+    end = time.monotonic() + 40
+    while time.monotonic() < end and sql(q, d["under_file"])[0] != (8_000_000, 4):
+        time.sleep(1)
+    assert sql(q, d["under_file"])[0] == (8_000_000, 4)

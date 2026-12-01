@@ -1,0 +1,126 @@
+# ops: SeaweedFS master, WAL 수신, 백업. 실행: deploy/dc.sh up -d
+name: payuse-ops
+
+x-common: &common
+  network_mode: ${PAYUSE_NET:-host}
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+x-backup: &backup
+  <<: *common
+  image: postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+  environment:
+    DATA_DB_CSV: ${DATA_DB_CSV}
+    PGPASSWORD: ${PG_REPL_PASSWORD}
+    WAL_LIMIT_MB: ${WAL_LIMIT_MB:-3072}
+    BASE_KEEP: ${BASE_KEEP:-3}
+  volumes:
+    - ./backup:/payuse:ro
+    - backup:/backup
+
+services:
+  master:
+    <<: *common
+    restart: always
+    image: chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+    command: "master -ip=${NODE_IP} -ip.bind=${NODE_IP} -port=9333 -peers=${MASTERS} -defaultReplication=001 -volumeSizeLimitMB=256 -mdir=/data"
+    environment: { GOMEMLIMIT: 100MiB }
+    volumes: ["master:/data"]
+    mem_limit: 200m
+
+  wal:
+    <<: *backup
+    restart: always
+    entrypoint: ["bash", "/payuse/wal.sh"]
+    mem_limit: 128m
+
+  # 매일 03:00(Asia/Seoul)에 systemd 타이머가 실행한다.
+  base:
+    <<: *backup
+    profiles: [manual]
+    entrypoint: ["bash", "/payuse/base.sh"]
+    mem_limit: 256m
+
+  # 시점 복구 시험. 네트워크를 쓰지 않는 별도 인스턴스다.
+  pitr:
+    <<: *backup
+    network_mode: none
+    profiles: [manual]
+    environment:
+      BASE: ${BASE:-}
+      TARGET: ${TARGET:-}
+    entrypoint: ["bash", "/payuse/pitr.sh"]
+    mem_limit: 512m
+
+  exporter:
+    <<: *common
+    restart: always
+    build: ../app
+    image: payuse-app
+    command: ["python", "-m", "payuse.exporter"]
+    environment:
+      DATA_DB_CSV: ${DATA_DB_CSV}
+      MASTERS: ${MASTERS}
+      PG_MONITOR_PASSWORD: ${PG_MONITOR_PASSWORD}
+    mem_limit: 96m
+
+  blackbox:
+    <<: *common
+    restart: always
+    image: prom/blackbox-exporter:v0.29.1@sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13
+    command: ["--config.file=/etc/blackbox.yml", "--web.listen-address=127.0.0.1:9115"]
+    volumes: ["./monitor/blackbox.yml:/etc/blackbox.yml:ro"]
+    mem_limit: 64m
+
+  # Prometheus와 Grafana는 127.0.0.1에만 열고 SSH 터널로 접속한다.
+  prometheus:
+    <<: *common
+    restart: always
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.listen-address=127.0.0.1:9090", "--storage.tsdb.retention.time=15d", "--storage.tsdb.retention.size=2GB"]
+    volumes:
+      - ${PAYUSE_ETC:-/etc/payuse}/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitor/rules.yml:/etc/prometheus/rules.yml:ro
+      - prometheus:/prometheus
+    mem_limit: 400m
+
+  # 로그인 없이 보기만 된다. 접속은 ops에 SSH로 들어올 수 있는 사람뿐이다.
+  grafana:
+    <<: *common
+    restart: always
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/payuse.json
+    volumes:
+      - ./monitor/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitor/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - grafana:/var/lib/grafana
+    mem_limit: 400m
+
+  # CPU, 메모리, 디스크와 ufw 차단 건수. 로컬 시험에서는 켜지 않는다 (COMPOSE_PROFILES).
+  node:
+    <<: *common
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    profiles: [node]
+    restart: always
+    pid: host
+    command: ["--path.rootfs=/host", "--web.listen-address=${NODE_IP}:9100", "--collector.textfile.directory=/textfile"]
+    volumes:
+      - /:/host:ro
+      - /var/lib/payuse/textfile:/textfile:ro
+    mem_limit: 64m
+
+volumes:
+  master:
+  backup:
+  prometheus:
+  grafana:

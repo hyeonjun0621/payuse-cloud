@@ -1,0 +1,11 @@
+requests=968 failed=9
+interval avg=0.200s max=0.210s
+outage 1: start=2026-12-01T14:10:02.038+09:00 end=2026-12-01T14:10:02.263+09:00 duration=0.226s failed=1 web-1 -> web-1
+outage 2: start=2026-12-01T14:10:12.638+09:00 end=2026-12-01T14:10:13.268+09:00 duration=0.630s failed=3 web-1 -> web-2
+outage 3: start=2026-12-01T14:11:56.639+09:00 end=2026-12-01T14:11:56.907+09:00 duration=0.268s failed=1 web-1 -> web-1
+outage 4: start=2026-12-01T14:12:01.438+09:00 end=2026-12-01T14:12:02.566+09:00 duration=1.129s failed=2 web-1 -> web-1
+outage 5: start=2026-12-01T14:12:30.039+09:00 end=2026-12-01T14:12:30.300+09:00 duration=0.261s failed=1 web-1 -> web-1
+outage 6: start=2026-12-01T14:12:40.839+09:00 end=2026-12-01T14:12:41.094+09:00 duration=0.255s failed=1 web-1 -> web-1
+served by web-1 from 2026-12-01T14:09:29.850+09:00
+served by web-2 from 2026-12-01T14:10:13.239+09:00
+served by web-1 from 2026-12-01T14:11:31.639+09:00

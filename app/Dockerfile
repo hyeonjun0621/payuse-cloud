@@ -1,6 +1,8 @@
 FROM python:3.12.16-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# 기반 이미지가 만들어진 뒤 나온 보안 수정을 받는다. 빌드 시점에 따라 OS 패키지 버전이 달라진다.
+RUN apt-get update -q -o APT::Update::Error-Mode=any && apt-get upgrade -y -q && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY requirements.txt constraints.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt

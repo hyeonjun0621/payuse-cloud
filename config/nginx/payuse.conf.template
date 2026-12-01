@@ -1,7 +1,6 @@
 # ${...}는 컨테이너 시작 때 환경 변수로 바뀐다. INTERNAL_KEY가 들어가므로 결과 파일을 공유하지 않는다.
 upstream api {
-    server ${API_1};
-    server ${API_2};
+    ${API_SERVERS}
     keepalive 16;
 }
 
@@ -38,13 +37,13 @@ log_format payuse escape=json
     '"cache":"$upstream_cache_status","seconds":$request_time}';
 
 server {
-    listen 8080;
+    listen ${LISTEN};
     server_name _;
     server_tokens off;
 
     # 오류 로그에는 요청 주소가 그대로 남으므로 공유 경로에서는 끈다(아래).
     error_log /dev/stderr error;
-    access_log /dev/stdout payuse;
+    access_log ${ACCESS_LOG} payuse;
 
     set $share_team "";
     set $share_link "";

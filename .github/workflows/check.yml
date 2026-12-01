@@ -1,0 +1,35 @@
+# 검사만 한다. plan과 apply는 자격증명이 필요해 넣지 않는다.
+name: check
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: checkout
+        run: |
+          git clone -q "https://github.com/$GITHUB_REPOSITORY" src
+          git -C src checkout -q "$GITHUB_SHA"
+      - name: unit tests
+        run: python3 src/tests/unit/test_metering.py
+      - name: policy examples
+        run: bash src/policy/run.sh
+      - name: alert rules
+        run: docker run --rm --network none -v "$PWD/src/deploy/monitor:/m:ro" -w /m --entrypoint promtool prom/prometheus:v3.16.0 test rules rules_test.yml
+      - name: terraform fmt and validate
+        run: |
+          cd src/terraform
+          docker run --rm -v "$PWD:/t" -w /t hashicorp/terraform:1.17.1 fmt -check -recursive
+          docker run --rm -v "$PWD:/t" -w /t hashicorp/terraform:1.17.1 init -backend=false -input=false
+          docker run --rm -v "$PWD:/t" -w /t hashicorp/terraform:1.17.1 validate
+      - name: image scan (report only)
+        run: |
+          for i in $(grep -hoE '(postgres|nginx|chrislusf/seaweedfs|grafana/grafana|prom/[a-z-]+):[^ ]+' src/deploy/compose.*.yml | sort -u); do
+            echo "== $i"
+            docker run --rm aquasec/trivy:0.76.2 image --quiet --scanners vuln --severity HIGH,CRITICAL "$i" || true
+          done
+          docker build -q -t payuse-app src/app
+          docker save payuse-app | docker run --rm -i --entrypoint sh aquasec/trivy:0.76.2 -c 'cat > /tmp/i.tar && trivy image --quiet --scanners vuln --severity HIGH,CRITICAL --input /tmp/i.tar' || true
+      - name: gitleaks (full history)
+        run: docker run --rm --network none -v "$PWD/src:/path:ro" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/path zricethezav/gitleaks:v8.30.1 git /path --redact

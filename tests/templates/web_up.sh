@@ -3,7 +3,8 @@
 set -euo pipefail
 python3 /tests/extract.py "/rendered/$1.yaml"
 /opt/payuse/firewall.sh >/dev/null
-/opt/payuse/web.sh
-nginx
+git clone -q --branch v0.0.1 file:///src.git /opt/payuse/src 2>/dev/null
+bash /opt/payuse/src/deploy/web.sh
+haproxy -D -f /etc/haproxy/haproxy.cfg
 keepalived --dont-fork --log-console --vrrp &
 sleep infinity

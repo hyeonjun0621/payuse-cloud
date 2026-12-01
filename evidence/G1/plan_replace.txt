@@ -1,0 +1,7 @@
+  # module.access.cloudstack_firewall.ingress will be updated in-place
+  # module.access.cloudstack_port_forward.this will be replaced, as requested
+  # module.compute.cloudstack_instance.node["ops"] will be replaced, as requested
+  # module.compute.cloudstack_instance.node["web-1"] will be replaced, as requested
+  # module.compute.cloudstack_instance.node["web-2"] will be replaced, as requested
+  # module.compute.cloudstack_secondary_ipaddress.vip must be replaced
+Plan: 5 to add, 1 to change, 5 to destroy.

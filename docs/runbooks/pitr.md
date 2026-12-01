@@ -1,0 +1,72 @@
+# 시점 복구 (PITR)
+
+운영 DB를 되돌리지 않고, ops에 **별도 인스턴스**를 만들어 필요한 행만 되살린다. 네트워크가 없는 컨테이너라 운영에 영향을 주지 않는다.
+
+```bash
+. tests/cloud/env.sh
+P=data-1   # 승격했다면 data-2
+```
+
+## 시험 절차
+
+시각은 초까지 적는다.
+
+| 순서 | 할 일 | 시각 |
+|---|---|---|
+| 1 | basebackup | |
+| 2 | 기준 행 입력과 시각 기록 | |
+| 3 | 테이블 훼손 | |
+| 4 | 별도 인스턴스로 복구 | |
+| 5 | 운영에 되살리고 쓰기 확인 | |
+
+**1. basebackup**
+
+```bash
+vm ops 'sudo bash /opt/payuse/src/deploy/dc.sh run --rm -T base'
+BASE="$(vm ops 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base | tail -n1"')"; echo "$BASE"
+```
+
+**2. 기준 행**
+
+```bash
+pgq $P "insert into rates values (now(), 111, 55)"
+TARGET="$(pgq $P 'select clock_timestamp()')"; echo "$TARGET"
+```
+
+**3. 훼손.** 단가 표를 지운다. 되돌리기는 4~5번이다. **시험 데이터만 있을 때 실행한다.**
+
+```bash
+sleep 5; date; pgq $P 'drop table rates'
+sleep 10
+```
+
+**4. 별도 인스턴스로 복구**
+
+```bash
+vm ops "cd /opt/payuse/src/deploy && sudo BASE='$BASE' TARGET='$TARGET' bash dc.sh run -d --name payuse-pitr pitr"
+sleep 20; vm ops 'sudo docker logs --tail 5 payuse-pitr; sudo docker exec -u postgres payuse-pitr psql -d payuse -Atc "select pg_get_wal_replay_pause_state()" -c "select count(*) from rates"'
+```
+
+`paused`와 행 수가 나와야 한다. `recovery ended before configured recovery target was reached`면 목표 시각까지의 WAL이 없는 것이다.
+
+**5. 되살리기**
+
+```bash
+vm ops 'sudo docker exec -u postgres payuse-pitr pg_dump -d payuse -t rates' | vm $P 'sudo docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction'
+pgq $P 'select count(*) from rates'; date
+python tests/cloud/smoke.py "$PUB" write; date
+```
+
+**RPO** = 마지막으로 복구된 쓰기와 훼손 시각의 차이, **RTO** = 훼손 시각부터 쓰기 성공까지.
+
+**정리**
+
+```bash
+vm ops 'sudo docker rm -f payuse-pitr'
+```
+
+## 한계
+
+- 파일 내용은 복구하지 않는다(휴지통 30일로만 되돌림).
+- 보관한 basebackup 3개, WAL 3 GB 안의 시점만 된다. `/backup/status/wal_pruned`가 있으면 그 앞 시점은 안 된다.
+- 백업이 같은 클라우드 안에 있다.

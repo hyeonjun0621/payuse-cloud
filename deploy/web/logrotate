@@ -1,0 +1,13 @@
+# nginx 접근 로그. 계량 수집기(W8)가 읽기 전에 지워지지 않도록 7개를 남긴다.
+/var/lib/docker/volumes/payuse-web_log/_data/access.log {
+    daily
+    maxsize 100M
+    rotate 7
+    missingok
+    notifempty
+    nodateext
+    sharedscripts
+    postrotate
+        bash /opt/payuse/src/deploy/dc.sh kill -s USR1 nginx >/dev/null 2>&1 || true
+    endscript
+}
