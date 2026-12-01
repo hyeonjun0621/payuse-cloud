@@ -1,0 +1,51 @@
+GitHub Actions run 46701672737 (v0.1.3, 2026-12-01T17:18:53Z), Trivy 0.76.2, HIGH/CRITICAL.
+아래는 로그에서 이미지, 대상, 합계 줄만 추린 것이다. 전체 로그: https://github.com/hyeonjun0621/payuse-cloud/actions/runs/46701672737
+
+== chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+│ c7e12701871222d15 (alpine 3.24.4)                                                │          │                 │
+chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 (alpine 3.24.4)
+Total: 2 (HIGH: 2, CRITICAL: 0)
+== grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+│ fa6149a2d815101 (alpine 3.24.4)                                                  │          │                 │
+grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101 (alpine 3.24.4)
+Total: 2 (HIGH: 2, CRITICAL: 0)
+usr/share/grafana/bin/grafana (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64 (gobinary)
+Total: 6 (HIGH: 6, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64 (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64 (gobinary)
+Total: 3 (HIGH: 3, CRITICAL: 0)
+== nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+│ 8cfc9 (debian 13.8)                                                              │        │                 │
+nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 (debian 13.8)
+Total: 72 (HIGH: 71, CRITICAL: 1)
+== postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+│ d97ce57437e8ef37 (debian 12.15)                                                  │          │                 │
+postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37 (debian 12.15)
+Total: 119 (HIGH: 116, CRITICAL: 3)
+usr/local/bin/gosu (gobinary)
+Total: 26 (HIGH: 25, CRITICAL: 1)
+== prom/blackbox-exporter:v0.29.1@sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13
+bin/blackbox_exporter (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+== prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+== prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+bin/prometheus (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+bin/promtool (gobinary)
+Total: 1 (HIGH: 1, CRITICAL: 0)
+│ /tmp/i.tar (debian 12.15)                                                        │   debian   │       96        │
+/tmp/i.tar (debian 12.15)
+Total: 96 (HIGH: 94, CRITICAL: 2)

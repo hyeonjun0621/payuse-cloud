@@ -15,6 +15,8 @@ done
 [ "${TF_VAR_enable_anti_affinity:-}" = false ] || stop "TF_VAR_enable_anti_affinity must be false"
 [ "${#TF_VAR_db_password}" = 64 ] && [ "${#TF_VAR_jwt_secret}" = 64 ] && [ "${#TF_VAR_vrrp_auth_pass}" = 8 ] || stop "secret length"
 git ls-remote --exit-code --tags "$TF_VAR_repo_url" "refs/tags/$TF_VAR_repo_ref" >/dev/null || stop "tag $TF_VAR_repo_ref not found"
+[ "$(git ls-remote "$TF_VAR_repo_url" "refs/tags/$TF_VAR_repo_ref" | cut -f1)" = "$(git rev-parse HEAD)" ] || stop "tag $TF_VAR_repo_ref is not the current commit"
+[ -z "$(git status --porcelain -uno)" ] || stop "uncommitted changes"
 ssh-add -l >/dev/null 2>&1 || stop "ssh key is not loaded (ssh-agent, ssh-add)"
 mkdir -p "$out"
 
