@@ -6,6 +6,7 @@ ok: standby streaming (1s)
 ok: ops receives WAL (1s)
 ok: migration done (1s)
 ok: slots = ops_wal,standby_data_2
+ok: WAL receiver flushes promptly = t
 ok: slot limit = 1GB
 ok: app has no DDL = f
 ok: app is superuser or replication = f
@@ -38,10 +39,11 @@ passed=21 failed=0
 ok   saved
 ok: replicas = 3
 ok: volume 2 copies = 2
+ok: volume 5 copies = 2
 ok: access log masks tokens
 ok: no token in nginx log
 ok: no token in HAProxy output
-ok: both collectors metered downloads (6s)
+ok: both collectors metered downloads (8s)
 ok: collector nodes = web-1,web-2
 ok: meter metrics from ops
 == monitoring
@@ -61,15 +63,15 @@ ok: monitoring ports are local only
 == log rotation signal
 ok: nginx reopened log
 == 2 parallel 100 MB uploads
-codes {'201': 2} seconds=16.5
+codes {'201': 2} seconds=27.3
 ok   big uploads accepted or refused cleanly 
 passed=1 failed=0
 ok: pd-data-1-volume-1 restarts = 0 false
-pd-data-1-volume-1 VmHWM MiB 688
+pd-data-1-volume-1 VmHWM MiB 638
 ok: pd-data-2-volume-1 restarts = 0 false
-pd-data-2-volume-1 VmHWM MiB 568
+pd-data-2-volume-1 VmHWM MiB 584
 ok: pd-web-1-api-1 restarts = 0 false
-pd-web-1-api-1 VmHWM MiB 127
+pd-web-1-api-1 VmHWM MiB 129
 ok: pd-web-2-api-1 restarts = 0 false
 pd-web-2-api-1 VmHWM MiB 130
 == backends removed and restored
@@ -81,16 +83,16 @@ passed=1 failed=0
 ok   saved file readable 
 passed=1 failed=0
 upload while one volume is down: write 503
-ok: VolumeServers alert fires (21s)
+ok: VolumeServers alert fires (23s)
 ok: upload works again (1s)
 == replica lost, fix.replication
 ok: copies after loss = 1
 ok: fix.replication restored 2 copies (1s)
 == base backup and restart safety
-payuse-backup: 2026-12-01T12:58:36+00:00 base backup 20261201T125834Z done, size 4.3M, oldest WAL 000000010000000000000004
+payuse-backup: 2026-12-01T14:26:22+00:00 base backup 20261201T142618Z done, size 4.3M, oldest WAL 000000010000000000000004
 ok: base backup stored
 ok: both restart (1s)
-ok: same database after restart = 7714317996543561770
+ok: same database after restart = 7714340589487063082
 == point-in-time recovery
 ok: recovery reached target (6s)
 ok: row kept = 1
@@ -104,7 +106,7 @@ passed=1 failed=0
 upload without primary: write register 503
 ok: upload after promotion (1s)
 ok: WAL receiver follows new primary (1s)
-ok: PrimaryCount alert fired during outage or cleared (3s)
+ok: PrimaryCount alert fired during outage or cleared (1s)
 == old primary comes back
 ok: old primary is fenced (1s)
 ok: old primary does not accept connections
@@ -112,7 +114,7 @@ ok: old primary does not accept connections
 ok: data-1 rejoined as standby (2s)
 ok: data matches
 ok: old data kept
-payuse-backup: 2026-12-01T13:01:01+00:00 base backup 20261201T130058Z done, size 4.3M, oldest WAL 000000010000000000000004
+payuse-backup: 2026-12-01T14:28:50+00:00 base backup 20261201T142848Z done, size 4.3M, oldest WAL 000000010000000000000004
 == data-1 rebuilt from empty disk
 ok: empty data-1 clones instead of initializing (2s)
 == data-1 empty while only a standby is reachable
@@ -123,8 +125,8 @@ ok: nothing initialized
 ok: pruned under limit
 ok: prune marker left
 == memory (VmHWM MiB)
-pd-data-1-volume-1 688
-pd-data-2-volume-1 148
-pd-data-1-master-1 135
+pd-data-1-volume-1 638
+pd-data-2-volume-1 146
+pd-data-1-master-1 137
 pd-ops-master-1 134
 ALL DEPLOY TESTS PASSED

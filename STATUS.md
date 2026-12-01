@@ -20,7 +20,7 @@
 | 0. 준비 (W1) | 진행 중 | 아래 표 |
 | 1. Terraform, VIP (W2, W3, G1) | **G1 통과** (2026-12-01) | evidence/G1 |
 | 2. 파일 API (W6) | **로컬 시험 통과** (계량 포함 61개, 건너뜀 없음) | evidence/W8/local-test.txt, `bash tests/local/run.sh` |
-| 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | **로컬 통합 시험 통과.** 클라우드 배포 안 함. G2·G3 미확인 | evidence/W4-W7/deploy-test.txt, docs/runbooks/G2-G3.md |
+| 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | **G2 통과.** G3 미확인 | evidence/G2, evidence/W4-W7 |
 | 4. 계량, 모니터링, 정책 (W8, W9, W13, G4) | **로컬 시험 통과** (계량, 알림 규칙, 알림 1건, 정책 11개). G4 미확인 | evidence/W8, W13, docs/runbooks/G4.md, docs/security-scan.md |
 | 5. 측정 (W11, W12, W17, G5) | 시작 전 | - |
 | 6. 시나리오 (W14, W15, G6) | 시작 전 | - |
@@ -63,6 +63,20 @@
 
 결정(2026-11-30): 서비스용 공용 IP 별도 사용(총 2개), SSH 공개키만 허용, ufw는 G1 전까지 VPN 대역과 게이트웨이 함께 허용, 안티 어피니티 기본 켬, web-1 재생성은 선택 절차.
 
+### G2, G3 세부
+
+| 항목 | 결과 | 근거 |
+|---|---|---|
+| G1 자원 삭제 (2026-12-01) | 11 destroyed, 35.5초, state 비어 있음 | 사용자가 준 출력 |
+| 배포 v0.1.0 (2026-12-01 23:01) | 11 added, 67.9초. plan_check OK. 설치에 걸린 시간은 재지 않음 | 같음 |
+| 5대 설치, 컨테이너, VIP, 복제 | HEALTH OK. Primary data-1, Standby와 WAL 수신 streaming, 스키마 0002, 외부 readyz 성공 | evidence/G2/health.txt |
+| 업로드·다운로드·링크 폐기, 2중 저장 | 통과. smoke 21개, volume 1·5 모두 2벌 | evidence/G2/smoke.txt, health-with-files.txt |
+| 한쪽 정지, 재부팅, 포트 검사, 백업 | 통과. volume 1대 정지 중 읽기 성공·업로드 503(예상), data-2 재부팅 뒤 HEALTH OK, 외부 443·2201만 열림, 5대 mismatch=0, basebackup 4.3 MB와 타이머 active | evidence/G2 |
+| 자원 여유 | ops 사용 가능 1,181 MB, data 1,398~1,455 MB, web 약 3,290 MB, 디스크 16~36% (부하 없음) | evidence/G2/versions.txt |
+| WAL 수신 확정 지연 | 25초 → 3분 13초 → 9분 31초로 늘어남. ops가 16 MB 조각이 찰 때까지 확정하지 않음. `--synchronous`를 추가, 클라우드 확인 전 | evidence/G2/health*.txt |
+| **G2** | **통과** (2026-12-01): DB 복제와 파일 2중 복제 확인 | 위 항목 |
+| G3 | 미확인 | 7번 |
+
 ### W6 세부
 
 | 설계서 13장 시험 | 결과 |
@@ -84,6 +98,6 @@
 
 ## 다음 할 일
 
-1. 커밋 → 이력 전체 시크릿 검사 → 공개 여부 결정(사용자) → push와 태그(사용자)
+1. 완료(2026-12-01): 공개 저장소 https://github.com/hyeonjun0621/payuse-cloud, 태그 v0.1.0(089caff). 로그인 없이 태그를 받을 수 있고 GitHub Actions `check`가 main과 태그에서 성공
 2. 사용자가 docs/runbooks/G2-G3.md, G4.md를 실행하고 결과를 전달
-3. 이미지 검사의 나머지(nginx, seaweedfs, grafana, prometheus 등)는 GitHub Actions에서 실행
+3. 이미지 검사의 나머지는 GitHub Actions에서 실행됨(보고 전용). 결과를 docs/security-scan.md에 옮겨야 함

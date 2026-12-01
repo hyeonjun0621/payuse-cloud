@@ -1,0 +1,3 @@
+ok   saved file readable 
+passed=1 failed=0
+write 503

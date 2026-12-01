@@ -62,6 +62,8 @@ try 60 "ops receives WAL" wal_ready
 migrated() { [ "$(pg data-1 "select version_num from alembic_version")" = 0002 ]; }
 try 90 "migration done" migrated
 eq "slots" "$(pg data-1 "select string_agg(slot_name,',' order by slot_name) from pg_replication_slots where active")" "ops_wal,standby_data_2"
+pg data-1 "create table t_wal (a int); drop table t_wal"; sleep 12
+eq "WAL receiver flushes promptly" "$(pg data-1 "select pg_wal_lsn_diff(pg_current_wal_lsn(), flush_lsn) < 8192 from pg_stat_replication where application_name='pg_receivewal'")" t
 eq "slot limit" "$(pg data-1 "show max_slot_wal_keep_size")" "1GB"
 eq "app has no DDL" "$(pg data-1 "select has_schema_privilege('payuse_app','public','CREATE')")" "f"
 eq "app is superuser or replication" "$(pg data-1 "select rolsuper or rolreplication from pg_roles where rolname='payuse_app'")" "f"
