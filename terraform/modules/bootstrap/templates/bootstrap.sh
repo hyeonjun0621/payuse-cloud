@@ -27,7 +27,7 @@ src=/opt/payuse/src
 if [ "$(git -C "$src" describe --tags --exact-match 2>/dev/null || true)" != "$REPO_REF" ]; then
   rm -rf "$src.new"
   for attempt in $(seq 1 20); do
-    if git -c advice.detachedHead=false clone -q --depth 1 --branch "$REPO_REF" "$REPO_URL" "$src.new"; then
+    if timeout 120 git -c advice.detachedHead=false clone -q --depth 1 --branch "$REPO_REF" "$REPO_URL" "$src.new"; then
       break
     fi
     rm -rf "$src.new"

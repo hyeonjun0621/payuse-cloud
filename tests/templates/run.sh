@@ -15,6 +15,7 @@ trap cleanup EXIT
 mkdir -p "$out/work"
 cp -r "$here/../../deploy" "$here/../../app" "$here/../../config" "$out/work/"
 g() { git -C "$(host "$out/work")" -c user.name=test -c user.email=test@example.invalid -c core.autocrlf=false "$@"; }
+sed -i 's/attempt 420 pull/attempt 5 pull/' "$out/work/deploy/setup.sh" # 멈춤 시험을 짧게
 g init -q -b main && g add -A && g commit -q -m test && g tag v0.0.1
 git clone -q --bare "$(host "$out/work")" "$(host "$out/src.git")"
 

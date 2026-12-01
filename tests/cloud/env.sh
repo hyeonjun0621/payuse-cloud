@@ -3,7 +3,7 @@
 PUB="$(terraform -chdir=terraform output -raw public_ip)"
 KEY="${KEY:-$HOME/.ssh/payuse_ed25519}"
 KH="$HOME/.ssh/payuse_known_hosts"
-SSHO=(-i "$KEY" -o UserKnownHostsFile="$KH" -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=15)
+SSHO=(-i "$KEY" -o UserKnownHostsFile="$KH" -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
 ops() { ssh "${SSHO[@]}" -p 2201 "ubuntu@$PUB" "$@"; }
 declare -A VMIP=([web-1]=11 [web-2]=12 [data-1]=21 [data-2]=22 [data-3]=23 [ops]=31)
 vm() { # 이름, 명령

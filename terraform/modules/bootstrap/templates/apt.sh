@@ -3,7 +3,9 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 for attempt in $(seq 1 30); do
-  if apt-get -o DPkg::Lock::Timeout=60 update -q && apt-get -o DPkg::Lock::Timeout=60 install -y -q "$@"; then
+  opts=(-o DPkg::Lock::Timeout=60 -o Acquire::http::Timeout=20 -o Acquire::Retries=3)
+  # 설치 도중에 끊으면 dpkg가 깨질 수 있으므로, 내려받기까지만 시간을 제한한다.
+  if timeout 180 apt-get "${opts[@]}" update -q && timeout 400 apt-get "${opts[@]}" install -y -q --download-only "$@" && apt-get "${opts[@]}" install -y -q "$@"; then
     exit 0
   fi
   echo "package install retry $attempt"

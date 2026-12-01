@@ -8,9 +8,15 @@ ok() { echo "ok   $*"; }
 bad() { echo "FAIL $*"; fail=1; }
 declare -A WANT=([web-1]=4 [web-2]=4 [data-1]=4 [data-2]=4 [ops]=7)
 for n in ops data-1 data-2 web-1 web-2; do
-  # 설치가 끝날 때까지 기다린다.
-  st="$(vm "$n" 'cloud-init status --wait >/dev/null 2>&1; ls /var/lib/payuse | tr "\n" " "; cut -c1-20 /var/lib/payuse/version' 2>/dev/null | tr '\n' ' ')"
-  case "$st" in *failed* | "") bad "$n setup: ${st:-no answer}" ;; *ready*) ok "$n setup: $st" ;; *) bad "$n setup: $st" ;; esac
+  # 설치가 끝날 때까지 30초마다 짧게 확인한다. 오래 조용히 기다리는 연결을 만들지 않는다.
+  st=""
+  for i in $(seq 1 "${WAIT_TRIES:-60}"); do
+    st="$(vm "$n" 'ls /var/lib/payuse | tr "\n" " "; cut -c1-20 /var/lib/payuse/version 2>/dev/null' 2>/dev/null </dev/null | tr '\n' ' ')"
+    case "$st" in *failed* | *ready*) break ;; esac
+    echo "     $(date +%T) $n: ${st:-no answer yet}" >&2
+    sleep 30
+  done
+  case "$st" in *failed* | "") bad "$n setup: ${st:-no answer}" ;; *ready*) ok "$n setup: $st" ;; *) bad "$n setup not finished: $st" ;; esac
   run="$(vm "$n" 'sudo docker ps --format "{{.Names}} {{.Status}}"' 2>/dev/null)"
   cnt="$(echo "$run" | grep -c ' Up ')"
   # 다시 시작되는 컨테이너는 Up으로 보이지 않는다.

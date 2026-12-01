@@ -2,10 +2,12 @@ FROM python:3.12.16-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 # 기반 이미지가 만들어진 뒤 나온 보안 수정을 받는다. 빌드 시점에 따라 OS 패키지 버전이 달라진다.
-RUN apt-get update -q -o APT::Update::Error-Mode=any && apt-get upgrade -y -q && rm -rf /var/lib/apt/lists/*
+# 응답이 끊긴 연결에서 끝없이 기다리지 않게 시간을 제한한다. 다시 시도는 deploy/setup.sh가 한다.
+RUN printf 'Acquire::http::Timeout "20";\nAcquire::Retries "3";\n' >/etc/apt/apt.conf.d/90payuse \
+    && timeout 180 apt-get update -q -o APT::Update::Error-Mode=any && timeout 300 apt-get upgrade -y -q && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY requirements.txt constraints.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+RUN timeout 400 pip install --no-cache-dir --timeout 20 --retries 5 -r requirements.txt -c constraints.txt
 COPY alembic.ini .
 COPY migrations migrations
 COPY payuse payuse

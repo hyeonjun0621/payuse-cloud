@@ -1,0 +1,8 @@
+ok   ops setup: ready textfile version versions.txt v0.1.1 4f78721d77533 
+ok   ops containers: 7
+ok   data-1 setup: ready textfile version versions.txt v0.1.1 4f78721d77533 
+ok   data-1 containers: 4
+ok   data-2 setup: ready textfile version versions.txt v0.1.1 4f78721d77533 
+ok   data-2 containers: 4
+ok   web-1 setup: ready textfile version versions.txt v0.1.1 4f78721d77533 
+ok   web-1 containers: 4
