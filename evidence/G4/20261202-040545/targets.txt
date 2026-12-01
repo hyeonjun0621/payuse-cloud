@@ -1,0 +1,11 @@
+up app 
+up app 
+up node data-1
+up node data-2
+up node ops
+up node web-1
+up node web-2
+up payuse 
+up prometheus 
+up vip 
+up=10 total=10

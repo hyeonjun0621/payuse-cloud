@@ -1,0 +1,12 @@
+{
+ "month": "2026-12",
+ "rates_are_examples": true,
+ "corrected_hours": 0,
+ "storage_gb_month": "0.000013",
+ "download_gb": "0.050000",
+ "storage_cost": "0.0013",
+ "download_cost": "2.5000",
+ "total": "2.5013"
+}
+waited=36s expected download_gb=0.050000
+OK

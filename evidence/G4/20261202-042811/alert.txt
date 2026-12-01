@@ -1,0 +1,10 @@
+04:34:56 volume stopped
+04:34:57 pending
+04:35:07 pending
+04:35:18 pending
+04:35:29 firing
+detect_seconds=47 (정지 명령 시작부터, 확인 간격 10초)
+04:37:04 volume started
+04:37:05 firing
+04:37:16 none
+clear_seconds=14

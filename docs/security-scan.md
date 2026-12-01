@@ -8,7 +8,7 @@
 |---|---|
 | Trivy config (terraform) | 0건. **CloudStack 자원은 검사하지 못함** |
 | Conftest P1~P3 | 정상 예제 2개 통과, 위반 예제 9개 차단 (evidence/W13/policy-test.txt) |
-| 실제 plan에 Conftest | **미실행** (docs/runbooks/G4.md 4번) |
+| 실제 plan에 Conftest | 5개 규칙 모두 통과, 실패 0 (evidence/G4/20261202-042811/policy-real-plan.txt). 이때 plan은 변경 없음 |
 
 **Trivy의 범위 확인**: 같은 `0.0.0.0/0` 규칙을 `aws_security_group`과 `cloudstack_firewall`에 넣은 시험 파일에서 AWS는 AWS-0107(HIGH)로 잡고 CloudStack은 잡지 못했다. 그래서 방화벽 출발지, 사양, 태그는 Conftest 규칙으로 검사한다. tflint에는 CloudStack 규칙이 없어 실행하지 않았다(공식 규칙 목록은 확인하지 않음).
 

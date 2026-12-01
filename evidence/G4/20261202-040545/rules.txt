@@ -1,0 +1,13 @@
+Availability inactive
+AvailabilityUnknown inactive
+ListLatency inactive
+ReplicationLag inactive
+ReplicaMissing inactive
+PrimaryCount inactive
+VolumeServers inactive
+MeterDelay inactive
+LinkAbuse inactive
+UfwBlocks inactive
+DiskUsage inactive
+TargetDown inactive
+alerts=12
