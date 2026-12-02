@@ -1,0 +1,94 @@
+{
+ "start": "2026-12-02T23:39:30+09:00",
+ "end": "2026-12-02T23:45:36+09:00",
+ "start_epoch": 1796222370,
+ "end_epoch": 1796222736,
+ "tool_commit": "7bef7ea19b3d67406eb718e41a09460df44d344c",
+ "settings": {
+  "case": "web-1",
+  "interval_seconds": 0.2,
+  "timeout_seconds": 5,
+  "kinds": [
+   "ready",
+   "list",
+   "share",
+   "link",
+   "upload"
+  ],
+  "stop": "console stop (not forced)",
+  "primary_before": "data-1"
+ },
+ "nodes": {
+  "web-1": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "vip": true,
+   "clock_minus_pc_ms": 852,
+   "clock_error_ms": 908
+  },
+  "web-2": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "clock_minus_pc_ms": 880,
+   "clock_error_ms": 896
+  },
+  "data-1": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "primary",
+   "clock_minus_pc_ms": 738,
+   "clock_error_ms": 1059
+  },
+  "data-2": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "standby",
+   "clock_minus_pc_ms": 812,
+   "clock_error_ms": 996
+  },
+  "ops": {
+   "containers": [
+    "payuse-ops-blackbox-1",
+    "payuse-ops-exporter-1",
+    "payuse-ops-grafana-1",
+    "payuse-ops-master-1",
+    "payuse-ops-node-1",
+    "payuse-ops-prometheus-1",
+    "payuse-ops-wal-1"
+   ],
+   "version": "v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "clock_minus_pc_ms": 312,
+   "clock_error_ms": 508
+  }
+ }
+}

@@ -36,7 +36,7 @@ begin T4 "$CASE"
 prep --files 20 --links 10
 echo "python3 probe.py $BASE target.json out/probe.csv --cycle 'ready list share link upload' --rps 25 --seconds $MAX --stop-file out/stop" | rrun t4
 if [ "$CASE" = web-1 ]; then # PC(VPN) 비교는 이때 한 번만
-  python tests/measure/ops/probe.py "https://$PUB" - "$RUN/probe-pc.csv" --cycle ready --rps 5 --seconds "$MAX" --stop-file "$RUN/pc.stop" >"$RUN/probe-pc.log" 2>&1 &
+  python tests/measure/ops/probe.py "https://$PUB" - "$RUN/probe-pc.csv" --cycle ready --rps 5 --seconds "$MAX" --stop-file "$RUN/pc.stop" --max-disk 100 >"$RUN/probe-pc.log" 2>&1 &
   pc=$!
 fi
 say "정상 상태를 60초 기록합니다"
