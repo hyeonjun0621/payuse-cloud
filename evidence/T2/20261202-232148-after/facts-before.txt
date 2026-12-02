@@ -1,0 +1,94 @@
+== web-1 pc_before=1796221309.422398200
+node web-1 role web
+epoch 1796221310.802838344
+version v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71
+kernel 6.8.0-71-generic
+cpu 2 mem_kb 4008968
+ntp yes
+disk 3112558592 16553222144  16%
+uptime 2026-12-02 14:08:20
+net ens3 rx 318732898 tx 18063520
+diskio vda read 367508480 write 2677508096 busy_ms 124819
+container payuse-web-meter-1 image payuse-app started 2026-12-02T14:13:48.415866223Z cpu_usec 6303986
+container payuse-web-nginx-1 image nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 started 2026-12-02T14:13:48.134775133Z cpu_usec 339900
+container payuse-web-node-1 image prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe started 2026-12-02T14:13:48.147194612Z cpu_usec 452948
+container payuse-web-api-1 image payuse-app started 2026-12-02T14:13:48.152792582Z cpu_usec 10213712
+service haproxy cpu_usec 1441404
+service keepalived cpu_usec 4162651
+vip yes
+== web-1 pc_after=1796221310.783799800
+== web-2 pc_before=1796221310.847654300
+node web-2 role web
+epoch 1796221312.415608565
+version v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71
+kernel 6.8.0-71-generic
+cpu 2 mem_kb 4008968
+ntp yes
+disk 3112534016 16553246720  16%
+uptime 2026-12-02 14:08:23
+net ens3 rx 312953036 tx 10465146
+diskio vda read 367343616 write 2684549120 busy_ms 82012
+container payuse-web-meter-1 image payuse-app started 2026-12-02T14:18:39.160981129Z cpu_usec 2969735
+container payuse-web-nginx-1 image nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 started 2026-12-02T14:18:38.877315029Z cpu_usec 199863
+container payuse-web-api-1 image payuse-app started 2026-12-02T14:18:38.900827487Z cpu_usec 5477563
+container payuse-web-node-1 image prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe started 2026-12-02T14:18:38.89496416Z cpu_usec 216650
+service haproxy cpu_usec 399828
+service keepalived cpu_usec 1597211
+== web-2 pc_after=1796221312.352475600
+== data-1 pc_before=1796221312.409642500
+node data-1 role data
+epoch 1796221313.774877005
+version v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71
+kernel 6.8.0-71-generic
+cpu 1 mem_kb 2014320
+ntp yes
+disk 4541636608 15124144128  24%
+uptime 2026-12-02 14:08:18
+net ens3 rx 667780992 tx 45523921
+diskio vda read 960236544 write 4162537472 busy_ms 140651
+container payuse-data-master-1 image chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 started 2026-12-02T14:13:08.854917135Z cpu_usec 3033676
+container payuse-data-pg-1 image postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37 started 2026-12-02T14:13:08.794055278Z cpu_usec 20116326
+container payuse-data-volume-1 image chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 started 2026-12-02T14:13:08.86628288Z cpu_usec 1403030
+container payuse-data-node-1 image prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe started 2026-12-02T14:13:08.817295661Z cpu_usec 437868
+pg recovery f
+pg stat commit 3394 rollback 12 blks_read 350 blks_hit 127648 inserted 874 updated 134
+pg files 1 bytes 1000000
+== data-1 pc_after=1796221313.860274300
+== data-2 pc_before=1796221313.924678200
+node data-2 role data
+epoch 1796221315.598634649
+version v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71
+kernel 6.8.0-71-generic
+cpu 1 mem_kb 2014320
+ntp yes
+disk 4279873536 15385907200  22%
+uptime 2026-12-02 14:08:21
+net ens3 rx 656411402 tx 12642569
+diskio vda read 958622720 write 3750434816 busy_ms 123671
+container payuse-data-master-1 image chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 started 2026-12-02T14:12:19.10008296Z cpu_usec 3397729
+container payuse-data-pg-1 image postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37 started 2026-12-02T14:12:19.02449915Z cpu_usec 18140302
+container payuse-data-volume-1 image chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 started 2026-12-02T14:12:19.134618457Z cpu_usec 1331193
+container payuse-data-node-1 image prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe started 2026-12-02T14:12:19.140919562Z cpu_usec 458419
+pg recovery t
+pg stat commit 2739 rollback 0 blks_read 78 blks_hit 70421 inserted 0 updated 0
+pg files 1 bytes 1000000
+== data-2 pc_after=1796221315.672775000
+== ops pc_before=1796221315.729485200
+node ops role ops
+epoch 1796221316.703695554
+version v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71
+kernel 6.8.0-71-generic
+cpu 1 mem_kb 2014320
+ntp yes
+disk 6934179840 12731600896  36%
+uptime 2026-12-02 14:08:25
+net ens3 rx 1313725600 tx 6653397
+diskio vda read 2632207360 write 6669469696 busy_ms 179295
+container payuse-ops-master-1 image chrislusf/seaweedfs:4.54@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15 started 2026-12-02T14:14:04.09733267Z cpu_usec 2610747
+container payuse-ops-wal-1 image postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37 started 2026-12-02T14:14:04.087693911Z cpu_usec 202854
+container payuse-ops-prometheus-1 image prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06 started 2026-12-02T14:14:04.103026254Z cpu_usec 2946791
+container payuse-ops-node-1 image prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe started 2026-12-02T14:14:04.012871753Z cpu_usec 433631
+container payuse-ops-exporter-1 image payuse-app started 2026-12-02T14:14:04.10879405Z cpu_usec 1701036
+container payuse-ops-grafana-1 image grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101 started 2026-12-02T14:14:04.092788994Z cpu_usec 12752947
+container payuse-ops-blackbox-1 image prom/blackbox-exporter:v0.29.1@sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13 started 2026-12-02T14:14:04.024925426Z cpu_usec 437259
+== ops pc_after=1796221319.722535900
