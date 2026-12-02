@@ -1,0 +1,156 @@
+== web-1 api (201 응답 줄 제외)
+== web-2 api (201 응답 줄 제외)
+== data-1 master
+I1202 12:54:05.760163 volume_growth.go:408 Registered Volume 8 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.816137 volume_growth.go:395 Created Volume 9 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.838878 volume_growth.go:395 Created Volume 9 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.839202 volume_growth.go:408 Registered Volume 9 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.839587 volume_growth.go:408 Registered Volume 9 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.897098 volume_growth.go:395 Created Volume 10 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.916593 volume_growth.go:395 Created Volume 10 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.917305 volume_growth.go:408 Registered Volume 10 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.917557 volume_growth.go:408 Registered Volume 10 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.964348 volume_growth.go:395 Created Volume 11 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.983795 volume_growth.go:395 Created Volume 11 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:05.983811 volume_growth.go:408 Registered Volume 11 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:05.983819 volume_growth.go:408 Registered Volume 11 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:06.040411 volume_growth.go:395 Created Volume 12 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:06.061264 volume_growth.go:395 Created Volume 12 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:06.061422 volume_growth.go:408 Registered Volume 12 on topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080
+I1202 12:54:06.061446 volume_growth.go:408 Registered Volume 12 on topo:DefaultDataCenter:DefaultRack:192.168.10.22:8080
+I1202 12:54:28.309204 topology_vacuum.go:110 1 Start vacuuming 5 on 192.168.10.22:8080
+I1202 12:54:28.309434 topology_vacuum.go:110 0 Start vacuuming 5 on 192.168.10.21:8080
+I1202 12:54:28.425654 topology_vacuum.go:138 Complete vacuuming 5 on 192.168.10.22:8080
+I1202 12:54:28.455091 topology_vacuum.go:138 Complete vacuuming 5 on 192.168.10.21:8080
+I1202 12:54:28.455246 topology_vacuum.go:162 Start Committing vacuum 5 on 192.168.10.21:8080
+I1202 12:54:28.484375 topology_vacuum.go:184 Complete Committing vacuum 5 on 192.168.10.21:8080
+I1202 12:54:28.484516 topology_vacuum.go:162 Start Committing vacuum 5 on 192.168.10.22:8080
+I1202 12:54:28.518552 topology_vacuum.go:184 Complete Committing vacuum 5 on 192.168.10.22:8080
+I1202 12:54:28.521143 topology_vacuum.go:110 1 Start vacuuming 6 on 192.168.10.22:8080
+I1202 12:54:28.521323 topology_vacuum.go:110 0 Start vacuuming 6 on 192.168.10.21:8080
+I1202 12:54:28.547995 topology_vacuum.go:138 Complete vacuuming 6 on 192.168.10.21:8080
+I1202 12:54:28.552276 topology_vacuum.go:138 Complete vacuuming 6 on 192.168.10.22:8080
+I1202 12:54:28.552295 topology_vacuum.go:162 Start Committing vacuum 6 on 192.168.10.21:8080
+I1202 12:54:28.577611 topology_vacuum.go:184 Complete Committing vacuum 6 on 192.168.10.21:8080
+I1202 12:54:28.577756 topology_vacuum.go:162 Start Committing vacuum 6 on 192.168.10.22:8080
+I1202 12:54:28.609153 volume_layout.go:1340 Volume 6 becomes uncrowded
+I1202 12:54:28.609363 volume_layout.go:1340 Volume 5 becomes uncrowded
+I1202 12:54:28.609681 topology_vacuum.go:184 Complete Committing vacuum 6 on 192.168.10.22:8080
+I1202 12:54:28.611478 topology_vacuum.go:110 1 Start vacuuming 2 on 192.168.10.22:8080
+I1202 12:54:28.611626 topology_vacuum.go:110 0 Start vacuuming 2 on 192.168.10.21:8080
+I1202 12:54:28.637151 topology_vacuum.go:138 Complete vacuuming 2 on 192.168.10.22:8080
+I1202 12:54:28.638464 topology_vacuum.go:138 Complete vacuuming 2 on 192.168.10.21:8080
+I1202 12:54:28.638555 topology_vacuum.go:162 Start Committing vacuum 2 on 192.168.10.21:8080
+I1202 12:54:28.665751 topology_vacuum.go:184 Complete Committing vacuum 2 on 192.168.10.21:8080
+I1202 12:54:28.665765 topology_vacuum.go:162 Start Committing vacuum 2 on 192.168.10.22:8080
+I1202 12:54:28.695765 topology_vacuum.go:184 Complete Committing vacuum 2 on 192.168.10.22:8080
+I1202 12:54:28.700555 volume_layout.go:1149 Volume 7 becomes unwritable
+I1202 12:54:28.700725 topology_vacuum.go:110 1 Start vacuuming 7 on 192.168.10.22:8080
+I1202 12:54:28.700881 topology_vacuum.go:110 0 Start vacuuming 7 on 192.168.10.21:8080
+I1202 12:54:28.781122 topology_vacuum.go:138 Complete vacuuming 7 on 192.168.10.22:8080
+I1202 12:54:28.837969 topology_vacuum.go:138 Complete vacuuming 7 on 192.168.10.21:8080
+I1202 12:54:28.838034 topology_vacuum.go:162 Start Committing vacuum 7 on 192.168.10.21:8080
+I1202 12:54:28.854338 topology_vacuum.go:184 Complete Committing vacuum 7 on 192.168.10.21:8080
+I1202 12:54:28.854355 topology_vacuum.go:162 Start Committing vacuum 7 on 192.168.10.22:8080
+I1202 12:54:28.872994 topology_vacuum.go:184 Complete Committing vacuum 7 on 192.168.10.22:8080
+I1202 12:54:28.877392 topology_vacuum.go:110 1 Start vacuuming 1 on 192.168.10.22:8080
+I1202 12:54:28.877486 topology_vacuum.go:110 0 Start vacuuming 1 on 192.168.10.21:8080
+I1202 12:54:28.969922 topology_vacuum.go:138 Complete vacuuming 1 on 192.168.10.21:8080
+I1202 12:54:28.972519 topology_vacuum.go:138 Complete vacuuming 1 on 192.168.10.22:8080
+I1202 12:54:28.972599 topology_vacuum.go:162 Start Committing vacuum 1 on 192.168.10.21:8080
+I1202 12:54:29.007983 topology_vacuum.go:184 Complete Committing vacuum 1 on 192.168.10.21:8080
+I1202 12:54:29.007998 topology_vacuum.go:162 Start Committing vacuum 1 on 192.168.10.22:8080
+I1202 12:54:29.048118 topology_vacuum.go:184 Complete Committing vacuum 1 on 192.168.10.22:8080
+I1202 12:54:29.049966 topology_vacuum.go:110 1 Start vacuuming 4 on 192.168.10.22:8080
+I1202 12:54:29.050314 topology_vacuum.go:110 0 Start vacuuming 4 on 192.168.10.21:8080
+I1202 12:54:29.075014 topology_vacuum.go:138 Complete vacuuming 4 on 192.168.10.21:8080
+I1202 12:54:29.076470 topology_vacuum.go:138 Complete vacuuming 4 on 192.168.10.22:8080
+I1202 12:54:29.076481 topology_vacuum.go:162 Start Committing vacuum 4 on 192.168.10.21:8080
+I1202 12:54:29.100423 topology_vacuum.go:184 Complete Committing vacuum 4 on 192.168.10.21:8080
+I1202 12:54:29.100438 topology_vacuum.go:162 Start Committing vacuum 4 on 192.168.10.22:8080
+I1202 12:54:29.130396 topology_vacuum.go:184 Complete Committing vacuum 4 on 192.168.10.22:8080
+I1202 12:54:29.132719 topology_vacuum.go:110 1 Start vacuuming 3 on 192.168.10.22:8080
+I1202 12:54:29.133311 topology_vacuum.go:110 0 Start vacuuming 3 on 192.168.10.21:8080
+I1202 12:54:29.159290 topology_vacuum.go:138 Complete vacuuming 3 on 192.168.10.21:8080
+I1202 12:54:29.166841 topology_vacuum.go:138 Complete vacuuming 3 on 192.168.10.22:8080
+I1202 12:54:29.166872 topology_vacuum.go:162 Start Committing vacuum 3 on 192.168.10.21:8080
+I1202 12:54:29.187471 topology_vacuum.go:184 Complete Committing vacuum 3 on 192.168.10.21:8080
+I1202 12:54:29.187486 topology_vacuum.go:162 Start Committing vacuum 3 on 192.168.10.22:8080
+I1202 12:54:29.212421 topology_vacuum.go:184 Complete Committing vacuum 3 on 192.168.10.22:8080
+I1202 12:54:33.585318 volume_layout.go:1340 Volume 2 becomes uncrowded
+I1202 12:54:33.585369 volume_layout.go:1340 Volume 3 becomes uncrowded
+I1202 12:54:33.585381 volume_layout.go:1340 Volume 4 becomes uncrowded
+I1202 12:54:33.585408 volume_layout.go:1340 Volume 1 becomes uncrowded
+== data-1 volume
+I1202 12:54:05.503203 store.go:431 In dir /data (disk ID 0) adds volume:7 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.571767 store.go:436 add volume 7 on disk ID 0
+I1202 12:54:05.572517 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 7
+I1202 12:54:05.746817 store.go:431 In dir /data (disk ID 0) adds volume:8 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.759529 store.go:436 add volume 8 on disk ID 0
+I1202 12:54:05.759808 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 8
+I1202 12:54:05.804237 store.go:431 In dir /data (disk ID 0) adds volume:9 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.815019 store.go:436 add volume 9 on disk ID 0
+I1202 12:54:05.815680 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 9
+I1202 12:54:05.885172 store.go:431 In dir /data (disk ID 0) adds volume:10 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.896205 store.go:436 add volume 10 on disk ID 0
+I1202 12:54:05.896482 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 10
+I1202 12:54:05.973871 store.go:431 In dir /data (disk ID 0) adds volume:11 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.983236 store.go:436 add volume 11 on disk ID 0
+I1202 12:54:05.983452 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 11
+I1202 12:54:06.026999 store.go:431 In dir /data (disk ID 0) adds volume:12 collection: replicaPlacement:001 ttl:
+I1202 12:54:06.039599 store.go:436 add volume 12 on disk ID 0
+I1202 12:54:06.039846 volume_grpc_client_to_master.go:437 volume server 192.168.10.21:8080 adds volume 12
+I1202 12:54:28.443301 needle_map_memory.go:122 loading idx from offset 0 for file: /data/5.cpx
+I1202 12:54:28.455565 volume_vacuum.go:184 Committing volume 5 vacuuming...
+I1202 12:54:28.537681 needle_map_memory.go:122 loading idx from offset 0 for file: /data/6.cpx
+I1202 12:54:28.552564 volume_vacuum.go:184 Committing volume 6 vacuuming...
+I1202 12:54:28.627499 needle_map_memory.go:122 loading idx from offset 0 for file: /data/2.cpx
+I1202 12:54:28.638857 volume_vacuum.go:184 Committing volume 2 vacuuming...
+I1202 12:54:28.828686 needle_map_memory.go:122 loading idx from offset 0 for file: /data/7.cpx
+I1202 12:54:28.838408 volume_vacuum.go:184 Committing volume 7 vacuuming...
+I1202 12:54:28.941434 needle_map_memory.go:122 loading idx from offset 0 for file: /data/1.cpx
+I1202 12:54:28.972855 volume_vacuum.go:184 Committing volume 1 vacuuming...
+I1202 12:54:29.066817 needle_map_memory.go:122 loading idx from offset 0 for file: /data/4.cpx
+I1202 12:54:29.076694 volume_vacuum.go:184 Committing volume 4 vacuuming...
+I1202 12:54:29.148351 needle_map_memory.go:122 loading idx from offset 0 for file: /data/3.cpx
+I1202 12:54:29.167389 volume_vacuum.go:184 Committing volume 3 vacuuming...
+== data-2 master
+== data-2 volume
+I1202 12:54:04.913680 store.go:431 In dir /data (disk ID 0) adds volume:7 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.473150 store.go:436 add volume 7 on disk ID 0
+I1202 12:54:05.475042 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 7
+I1202 12:54:05.729593 store.go:431 In dir /data (disk ID 0) adds volume:8 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.740880 store.go:436 add volume 8 on disk ID 0
+I1202 12:54:05.741201 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 8
+I1202 12:54:05.845864 store.go:431 In dir /data (disk ID 0) adds volume:9 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.855700 store.go:436 add volume 9 on disk ID 0
+I1202 12:54:05.855985 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 9
+I1202 12:54:05.924824 store.go:431 In dir /data (disk ID 0) adds volume:10 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.933376 store.go:436 add volume 10 on disk ID 0
+I1202 12:54:05.933705 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 10
+I1202 12:54:05.972102 store.go:431 In dir /data (disk ID 0) adds volume:11 collection: replicaPlacement:001 ttl:
+I1202 12:54:05.981274 store.go:436 add volume 11 on disk ID 0
+I1202 12:54:05.981516 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 11
+I1202 12:54:06.069415 store.go:431 In dir /data (disk ID 0) adds volume:12 collection: replicaPlacement:001 ttl:
+I1202 12:54:06.077997 store.go:436 add volume 12 on disk ID 0
+I1202 12:54:06.078233 volume_grpc_client_to_master.go:437 volume server 192.168.10.22:8080 adds volume 12
+I1202 12:54:28.418792 needle_map_memory.go:122 loading idx from offset 0 for file: /data/5.cpx
+I1202 12:54:28.503790 volume_vacuum.go:184 Committing volume 5 vacuuming...
+I1202 12:54:28.559129 needle_map_memory.go:122 loading idx from offset 0 for file: /data/6.cpx
+I1202 12:54:28.596917 volume_vacuum.go:184 Committing volume 6 vacuuming...
+I1202 12:54:28.645024 needle_map_memory.go:122 loading idx from offset 0 for file: /data/2.cpx
+I1202 12:54:28.684992 volume_vacuum.go:184 Committing volume 2 vacuuming...
+I1202 12:54:28.769279 needle_map_memory.go:122 loading idx from offset 0 for file: /data/7.cpx
+I1202 12:54:28.873734 volume_vacuum.go:184 Committing volume 7 vacuuming...
+I1202 12:54:28.962217 needle_map_memory.go:122 loading idx from offset 0 for file: /data/1.cpx
+I1202 12:54:29.027395 volume_vacuum.go:184 Committing volume 1 vacuuming...
+I1202 12:54:29.084757 needle_map_memory.go:122 loading idx from offset 0 for file: /data/4.cpx
+I1202 12:54:29.119597 volume_vacuum.go:184 Committing volume 4 vacuuming...
+I1202 12:54:29.172002 needle_map_memory.go:122 loading idx from offset 0 for file: /data/3.cpx
+I1202 12:54:29.206830 volume_vacuum.go:184 Committing volume 3 vacuuming...
+== ops master
+== volume status now
+{"Topology":{"Max":48,"Free":24,"DataCenters":[{"Id":"DefaultDataCenter","Racks":[{"Id":"DefaultRack","DataNodes":[{"Url":"192.168.10.21:8080","PublicUrl":"192.168.10.21:8080","Volumes":12,"EcShards":0,"Max":24,"VolumeIds":" 1-12"},{"Url":"192.168.10.22:8080","PublicUrl":"192.168.10.22:8080","Volumes":12,"EcShards":0,"Max":24,"VolumeIds":" 1-12"}]}]}],"Layouts":[{"replication":"001","ttl":"","writables":[8,9,11,12,5,6,7,1,4,2,3,10],"collection":"","diskType":"hdd"}]},"TopologyId":"52fdd9eb-ecd4-4af4-8a21-cb95c60c07c5","Version":"30GB 4.54 5ef99c1d8"}
+== volume server limits now
+{"DiskStatuses":[{"dir":"/data","all":19682557952,"used":4572942336,"free":15109615616,"percent_free":76.766525,"percent_used":23.233477}],"Version":"30GB 4.54 5ef99c1d8","Volumes":[{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":1010176,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":1,"DiskId":0,"CompactRevision":7,"FileCount":11,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":9144,"DeletedByteCount":0,"ModifiedAtSecond":1796216401,"Id":2,"DiskId":0,"CompactRevision":9,"FileCount":9,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":10160,"DeletedByteCount":0,"ModifiedAtSecond":1796216498,"Id":3,"DiskId":0,"CompactRevision":9,"FileCount":10,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":5080,"DeletedByteCount":0,"ModifiedAtSecond":1796216069,"Id":4,"DiskId":0,"CompactRevision":8,"FileCount":5,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":7112,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":5,"DiskId":0,"CompactRevision":7,"FileCount":7,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":9144,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":6,"DiskId":0,"CompactRevision":7,"FileCount":9,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":7,"DiskId":0,"CompactRevision":1,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":8,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":9,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216593,"Id":10,"DiskId":0,"CompactRevision":2,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":11,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216046,"Id":12,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false}]}
+{"DiskStatuses":[{"dir":"/data","all":19682557952,"used":4311089152,"free":15371468800,"percent_free":78.09691,"percent_used":21.903093}],"Version":"30GB 4.54 5ef99c1d8","Volumes":[{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":1010176,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":1,"DiskId":0,"CompactRevision":7,"FileCount":11,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":9144,"DeletedByteCount":0,"ModifiedAtSecond":1796216401,"Id":2,"DiskId":0,"CompactRevision":9,"FileCount":9,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":10160,"DeletedByteCount":0,"ModifiedAtSecond":1796216498,"Id":3,"DiskId":0,"CompactRevision":9,"FileCount":10,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":5080,"DeletedByteCount":0,"ModifiedAtSecond":1796216069,"Id":4,"DiskId":0,"CompactRevision":8,"FileCount":5,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":7112,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":5,"DiskId":0,"CompactRevision":7,"FileCount":7,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":9144,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":6,"DiskId":0,"CompactRevision":7,"FileCount":9,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216068,"Id":7,"DiskId":0,"CompactRevision":1,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":8,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":9,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216593,"Id":10,"DiskId":0,"CompactRevision":2,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216045,"Id":11,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false},{"Collection":"","DiskType":"","RemoteStorageName":"","ReplicaPlacement":{"node":1},"Ttl":{"Count":0,"Unit":0},"Size":0,"DeletedByteCount":0,"ModifiedAtSecond":1796216046,"Id":12,"DiskId":0,"CompactRevision":0,"FileCount":0,"DeleteCount":0,"Version":3,"ReadOnly":false,"ReadOnlyCanDelete":false}]}

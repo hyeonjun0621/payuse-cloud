@@ -103,6 +103,8 @@
 | 기존 시험 | 앱, 배포 통합(95개), 템플릿 다시 통과 | evidence/W11-W17 |
 | 시작 전 확인 | v0.1.4 클라우드에서 4번 통과(내 서버, 디스크, 4.5 GB, 복제, 알림) | evidence/superseded/v0.1.4 |
 | v0.1.4 1차 측정 | T8·T7·T1 1회 후 T1 2번째 준비에서 401로 중단. web 사이 시계 차이로 JWT `iat` 거절(앱 버그). v0.1.5에서 고치고 처음부터 다시 잼 | ISSUES L11, evidence/superseded/v0.1.4 |
+| v0.1.6 기준 측정 | T8·T7·T1(4회)·PC 비교·T2·T3 완료. T2 미달(503 25건, p95 6.52초). 원인과 병목은 docs/bottleneck.md | docs/measurements.md |
+| 개선 | assign 재시도(ISSUES L13), v0.1.7에서 T2 재측정 예정 | docs/bottleneck.md |
 | 배포 변경 | nginx `CACHE_OFF`(기본 0), 대시보드 현재 값, 안티 어피니티 기본 끔. 새 태그 배포 전 | ISSUES L3, L10 |
 
 ### W6 세부

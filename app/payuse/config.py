@@ -21,6 +21,8 @@ WEED_MASTERS = [m.strip() for m in os.environ["WEED_MASTERS"].split(",")]
 WEED_REPLICATION = os.environ.get("WEED_REPLICATION", "001")
 WEED_TIMEOUT = float(os.environ.get("WEED_TIMEOUT", 5))
 WEED_UPLOAD_TIMEOUT = float(os.environ.get("WEED_UPLOAD_TIMEOUT", 30))
+WEED_ASSIGN_RETRIES = 3  # 새 volume을 만드는 동안 거절되면 다시 묻는 횟수
+WEED_ASSIGN_RETRY_SECONDS = 1.0
 
 JWT_SECRET = os.environ["JWT_SECRET"]
 INTERNAL_KEY = os.environ["INTERNAL_KEY"]

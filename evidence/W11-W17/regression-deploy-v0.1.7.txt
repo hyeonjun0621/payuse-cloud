@@ -1,0 +1,133 @@
+== prepare
+== standby starts first, primary later
+ok: standby waits for primary
+ok: primary ready (1s)
+ok: standby streaming (1s)
+ok: ops receives WAL (1s)
+ok: migration done (1s)
+ok: slots = ops_wal,standby_data_2
+ok: WAL receiver flushes promptly = t
+ok: slot limit = 1GB
+ok: app has no DDL = f
+ok: app is superuser or replication = f
+ok: web has no owner/repl password
+ok: HAProxy serves readyz (1s)
+ok: storage ready (1s)
+== smoke through HAProxy
+ok   upload 1 MB 
+ok   stored checksum 
+ok   download by owner 
+ok   other team gets 404 
+ok   no token gets 401 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   cache MISS then HIT 
+ok   revoke link 
+ok   revoked link denied even when cached 
+ok   one-time link 
+ok   unknown link gets 404 
+ok   internal path hidden 
+ok   internal path hidden 
+ok   usage shows stored bytes 
+passed=21 failed=0
+ok   saved
+ok: replicas = 3
+ok: volume 1 copies = 2
+ok: volume 5 copies = 2
+ok: volume 6 copies = 2
+ok: access log masks tokens
+ok: no token in nginx log
+ok: no token in HAProxy output
+ok: both collectors metered downloads (1s)
+ok: collector nodes = web-1,web-2
+ok: meter metrics from ops
+== monitoring
+ok: probe through HTTPS path (1s)
+ok: db metrics (1s)
+ok: replica metric (1s)
+ok: volume server metric (1s)
+ok: wal receiver metric (1s)
+ok: meter age for both nodes
+ok: app metrics scraped (1s)
+ok: latency histogram
+ok: no link label
+ok: grafana dashboard provisioned (1s)
+ok: grafana reads prometheus
+ok: grafana admin closed to anonymous
+ok: monitoring ports are local only
+== log rotation signal
+ok: nginx reopened log
+== 2 parallel 100 MB uploads
+codes {'503': 1, '201': 1} seconds=29.4
+ok   big uploads accepted or refused cleanly 
+passed=1 failed=0
+ok: pd-data-1-volume-1 restarts = 0 false
+pd-data-1-volume-1 VmHWM MiB 745
+ok: pd-data-2-volume-1 restarts = 0 false
+pd-data-2-volume-1 VmHWM MiB 655
+ok: pd-web-1-api-1 restarts = 0 false
+pd-web-1-api-1 VmHWM MiB 129
+ok: pd-web-2-api-1 restarts = 0 false
+pd-web-2-api-1 VmHWM MiB 130
+== backends removed and restored
+ok   saved file readable 
+passed=1 failed=0
+ok   saved file readable 
+passed=1 failed=0
+== one volume server down
+ok   saved file readable 
+passed=1 failed=0
+upload while one volume is down: write 503
+ok: VolumeServers alert fires (15s)
+ok: upload works again (1s)
+== replica lost, fix.replication
+ok: copies after loss = 1
+ok: fix.replication restored 2 copies (1s)
+== base backup and restart safety
+payuse-backup: 2026-12-02T13:28:17+00:00 base backup 20261202T132811Z done, size 4.3M, oldest WAL 000000010000000000000004
+ok: base backup stored
+ok: both restart (1s)
+ok: same database after restart = 7714696619367702570
+== point-in-time recovery
+ok: recovery reached target (6s)
+ok: row kept = 1
+ok: damage not replayed = 0
+ok: audit rows restored = yes
+ok: table restored with grants = 1|t|f
+ok: missing target fails loudly
+== primary lost, manual promotion
+ok   saved file readable 
+passed=1 failed=0
+upload without primary: write register 503
+ok: upload after promotion (1s)
+ok: WAL receiver follows new primary (1s)
+ok: PrimaryCount alert fired during outage or cleared (3s)
+== old primary comes back
+ok: old primary is fenced (1s)
+ok: old primary does not accept connections
+== rejoin as standby (runbook)
+ok: data-1 rejoined as standby (2s)
+ok: data matches
+ok: old data kept
+payuse-backup: 2026-12-02T13:31:12+00:00 base backup 20261202T133109Z done, size 4.3M, oldest WAL 000000010000000000000004
+== data-1 rebuilt from empty disk
+ok: empty data-1 clones instead of initializing (2s)
+== data-1 empty while only a standby is reachable
+ok: data-2 as standby (1s)
+ok: refuses to initialize when peer has data (1s)
+ok: nothing initialized
+== WAL size limit
+ok: pruned under limit
+ok: prune marker left
+== memory (VmHWM MiB)
+pd-data-1-volume-1 745
+pd-data-2-volume-1 182
+pd-data-1-master-1 139
+pd-ops-master-1 136
+ALL DEPLOY TESTS PASSED

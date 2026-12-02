@@ -57,6 +57,8 @@ done
 phase base "평상시"
 echo "== 체크섬 불일치"
 dc run --rm -T --no-deps -v "$(host "$PWD/../app"):/t:ro" -e PYTHONPATH=/srv api1 python /t/inproc_checksum.py || fail=1
+echo "== 저장 위치 재시도"
+dc run --rm -T --no-deps -v "$(host "$PWD/../app"):/t:ro" -e PYTHONPATH=/srv api1 python /t/inproc_assign.py || fail=1
 echo "== web 사이 시계 차이"
 dc run --rm -T --no-deps -v "$(host "$PWD/../app"):/t:ro" -e PYTHONPATH=/srv api1 python /t/inproc_clock.py || fail=1
 echo "== 정리 작업"

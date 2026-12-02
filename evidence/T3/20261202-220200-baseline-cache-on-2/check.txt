@@ -1,0 +1,8 @@
+web-1 v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a 16353345536  17% /var/lib/payuse/ready 
+web-2 v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a 16522592256  16% /var/lib/payuse/ready 
+data-1 v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a 15110070272  24% /var/lib/payuse/ready 
+data-2 v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a 15371902976  22% /var/lib/payuse/ready 
+ops v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a 12588654592  36% /var/lib/payuse/ready 
+VIP certificate matches my web server
+primary=data-1 test_data=1050000 planned=50000000 limit=4500000000
+CHECK OK

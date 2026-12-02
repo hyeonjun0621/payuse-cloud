@@ -53,11 +53,16 @@ async def _master(path: str, params: dict) -> dict:
 
 
 async def assign() -> tuple[str, str]:
-    b = await _master("/dir/assign", {"replication": config.WEED_REPLICATION})
-    try:
-        return b["fid"], b["url"]
-    except KeyError as e:
-        raise StorageError("assign failed") from e
+    """쓸 수 있는 volume이 모두 차면 SeaweedFS가 새 volume을 만드는 동안(T2에서 약 1.2초) 거절한다.
+    그 사이의 업로드가 바로 503이 되지 않도록 잠깐 기다렸다가 다시 묻는다 (ISSUES L13)."""
+    for attempt in range(config.WEED_ASSIGN_RETRIES + 1):
+        try:
+            b = await _master("/dir/assign", {"replication": config.WEED_REPLICATION})
+            return b["fid"], b["url"]
+        except (StorageError, KeyError) as e:
+            if attempt == config.WEED_ASSIGN_RETRIES:
+                raise StorageError("assign failed") from e
+            await asyncio.sleep(config.WEED_ASSIGN_RETRY_SECONDS)
 
 
 async def _lookup(fid: str) -> list[str]:

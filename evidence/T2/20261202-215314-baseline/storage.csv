@@ -1,0 +1,9 @@
+point,node,volume_bytes,disk_used_bytes
+before,data-1,1130496,4555300864
+before,data-2,1130496,4293500928
+uploaded,data-1,1751216128,6305546240
+uploaded,data-2,1751216128,6043717632
+purged,data-1,1179648,4555657216
+purged,data-2,1179648,4293824512
+vacuumed,data-1,1179648,4555669504
+vacuumed,data-2,1179648,4293836800
