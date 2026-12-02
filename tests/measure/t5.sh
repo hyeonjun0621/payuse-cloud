@@ -6,6 +6,12 @@
 # 원격 명령이 응답 없이 걸려도 끝없이 기다리지 않도록 시간 제한을 둔다(클라우드 T5 1차에서 멈춤).
 pit() { o "sudo timeout 60 docker exec -u postgres payuse-pitr psql -d payuse -Atqc \"$1\""; }
 trap 'o "touch $R/out/stop; sudo docker rm -fv payuse-pitr >/dev/null 2>&1" || true' EXIT
+# 목표 시각보다 먼저 시작한 base 백업 중 가장 늦은 것. 매일 03:00 백업이 훼손 뒤에 생기면 그것을 고르면 안 된다(클라우드 T5에서 확인).
+base_before() { # 시각
+  local t
+  t="$(date -u -d "$1" +%Y%m%dT%H%M%SZ)" || return 1
+  o 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base"' | tr -d '' | awk -v t="$t" '$0 < t' | tail -n1
+}
 restore_to() { # 시각: 복구용 인스턴스를 그 시각까지 되돌린다
   local i
   o "sudo docker rm -fv payuse-pitr >/dev/null 2>&1 || true"
@@ -39,11 +45,19 @@ if [ -n "${REPAIR:-}" ]; then
   P="$(primary)" || stop "no primary"
   o "touch $R/out/stop" || true
   if [ "$(pgq "$P" "select to_regclass('public.share_links') is null")" = t ]; then
-    B="$(o 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base | tail -n1"')"
-    [ -n "$B" ] || stop "no base backup"
-    say "훼손 직전($D)으로 복구용 인스턴스를 다시 만듭니다"
-    restore_to "$D" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
-    open_pit || stop "recovery instance did not open. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+    B="$(base_before "${REPAIR_TARGET:-$D}")"
+    [ -n "$B" ] || stop "no base backup before the target"
+    echo "repair_base=$B" | tee -a "$RUN/repair.txt"
+    # REPAIR_TARGET: 훼손 전의 다른 시각. 그 시각에는 DROP이 아직 없어 승격하지 않고 멈춘 상태로 읽는다.
+    if [ -n "${REPAIR_TARGET:-}" ]; then
+      say "훼손 전 시각($REPAIR_TARGET)으로 복구용 인스턴스를 만듭니다(훼손 시각 $D)"
+      echo "repair_target=$REPAIR_TARGET" | tee -a "$RUN/repair.txt"
+      restore_to "$REPAIR_TARGET" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+    else
+      say "훼손 직전($D)으로 복구용 인스턴스를 다시 만듭니다"
+      restore_to "$D" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+      open_pit || stop "recovery instance did not open. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+    fi
     rows="$(pit "select count(*), max(created_at) from share_links")" || stop "cannot read recovered table"
     echo "repair_recovered_rows_and_last=$rows" | tee -a "$RUN/repair.txt"
     o 'sudo timeout 300 docker exec -u postgres payuse-pitr pg_dump -d payuse -t share_links' | vm "$P" 'sudo timeout 300 docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction' >"$RUN/repair-restore.log" 2>&1 || stop "restore failed. $RUN/repair-restore.log 를 전달하세요"
@@ -61,6 +75,7 @@ fi
 
 precheck 1000000
 P="$(primary)"
+[ "$(pgq "$P" "select to_regclass('public.share_links') is not null")" = t ] || stop "share_links 표가 없습니다. 먼저 REPAIR=<멈춘 T5 폴더> bash tests/measure/t5.sh 로 되살리세요"
 SETTINGS="{\"case\":\"pitr\",\"damage\":\"drop table share_links\",\"write\":\"link create 1/s\",\"primary\":\"$P\"}"
 begin T5 pitr
 prep --files 5 --links 2

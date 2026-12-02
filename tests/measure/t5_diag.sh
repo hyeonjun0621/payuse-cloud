@@ -6,14 +6,15 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 . tests/cloud/env.sh
 d="$1"; shift
-out="$d/diag.txt"
+out="$d/diag${OPEN:+-open}.txt"
 o() { ops "$@" </dev/null; }
 {
   B="$(o 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base"' | tr -d '\r')"
   echo "== base backups"; echo "$B"
-  B="$(echo "$B" | tail -n1)"
+  all="$B"
   echo "== wal files (last 6)"; o 'sudo docker exec payuse-ops-wal-1 sh -c "ls -l /backup/wal | tail -n 6"'
   for t in "$@"; do
+    B="$(echo "$all" | awk -v t="$(date -u -d "$t" +%Y%m%dT%H%M%SZ)" '$0 < t' | tail -n1)"
     echo "######## target=$t base=$B"
     o "sudo docker rm -fv payuse-pitr >/dev/null 2>&1 || true"
     o "cd /opt/payuse/src/deploy && sudo BASE='$B' TARGET='$t' bash dc.sh run -d --name payuse-pitr pitr >/dev/null 2>&1"
@@ -30,6 +31,15 @@ o() { ops "$@" </dev/null; }
     o "sudo timeout 30 docker exec -u postgres payuse-pitr psql -d payuse -Atc \"select to_regclass('public.share_links'), pg_last_xact_replay_timestamp(), pg_last_wal_replay_lsn()\"" 2>&1
     echo "== pitr log (last 25)"
     o "sudo docker logs --tail 25 payuse-pitr" 2>&1
+    if [ "${OPEN:-0}" = 1 ]; then
+      echo "== resume (복구용 인스턴스만 승격)"
+      o "sudo timeout 30 docker exec -u postgres payuse-pitr psql -d payuse -Atc 'select pg_wal_replay_resume()'" 2>&1
+      sleep 8
+      o "sudo timeout 30 docker exec -u postgres payuse-pitr psql -d payuse -Atc \"select pg_is_in_recovery(), to_regclass('public.share_links')\"" 2>&1
+      o "sudo timeout 30 docker exec -u postgres payuse-pitr psql -d payuse -Atc 'select count(*), max(created_at) from share_links'" 2>&1
+      echo "== pitr log after resume (last 15)"
+      o "sudo docker logs --tail 15 payuse-pitr" 2>&1
+    fi
   done
   o "sudo docker rm -fv payuse-pitr >/dev/null 2>&1 || true"
 } 2>&1 | tr -d '\r' | sed -E "s/${PUB//./\\.}/x.x.x.x/g" >"$out"

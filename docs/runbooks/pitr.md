@@ -26,6 +26,8 @@ vm ops 'sudo bash /opt/payuse/src/deploy/dc.sh run --rm -T base'
 BASE="$(vm ops 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base | tail -n1"')"; echo "$BASE"
 ```
 
+실제 장애에서는 **훼손 시각보다 먼저 시작한 백업**을 고른다. 매일 03:00 백업이 훼손 뒤에 생겼으면 그 백업에는 이미 훼손이 들어 있다(2026-12-03 T5에서 겪음). 이름이 UTC 시작 시각(`YYYYMMDDTHHMMSSZ`)이므로 목표 시각보다 이른 것 중 가장 늦은 것을 쓴다.
+
 **2. 기준 행**
 
 ```bash
@@ -49,7 +51,7 @@ sleep 20; vm ops 'sudo docker logs --tail 5 payuse-pitr; sudo docker exec -u pos
 
 `paused`와 행 수가 나와야 한다. `recovery ended before configured recovery target was reached`면 목표 시각까지의 WAL이 없는 것이다.
 
-훼손(예: `DROP TABLE`) 직전 시각으로 멈추면 복구가 그 트랜잭션의 커밋 직전에서 멈춰, 다시 실행된 배타 잠금 때문에 표 조회가 끝나지 않는다(2026-12-02 T5에서 확인). 이때는 **복구용 인스턴스만** 승격해 커밋되지 않은 훼손을 되돌린다. 네트워크가 없는 인스턴스라 운영 DB와 백업에는 영향이 없다.
+훼손(예: `DROP TABLE`) 직전 시각으로 멈추면 복구가 그 트랜잭션의 커밋 직전에서 멈춰, 다시 실행된 배타 잠금 때문에 표 조회가 끝나지 않는다(2026-12-02 T5에서 확인). 이때는 **복구용 인스턴스만** 승격해 커밋되지 않은 훼손을 되돌린다(2026-12-03 진단에서 확인: 승격 뒤 바로 1,025행을 읽음, `evidence/T5/20261203-013657-pitr-stopped/diag-open.txt`). 훼손보다 조금 이른 시각(DROP의 잠금보다 앞)으로 멈추는 방법도 된다(같은 날 REPAIR에서 1,024행). 네트워크가 없는 인스턴스라 운영 DB와 백업에는 영향이 없다.
 
 ```bash
 vm ops 'sudo docker exec -u postgres payuse-pitr psql -d payuse -Atc "select pg_wal_replay_resume()"'; sleep 5
