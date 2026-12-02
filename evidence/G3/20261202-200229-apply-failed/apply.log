@@ -1,0 +1,55 @@
+module.network.cloudstack_network.this: Creating...
+module.network.cloudstack_network.this: Creation complete after 0s [id=58a4ec02-dfbd-483d-ba4b-e7bd45d4db13]
+module.network.cloudstack_egress_firewall.this: Creating...
+module.compute.cloudstack_instance.node["web-1"]: Creating...
+module.compute.cloudstack_instance.node["web-2"]: Creating...
+module.compute.cloudstack_instance.node["ops"]: Creating...
+module.compute.cloudstack_instance.node["data-2"]: Creating...
+module.compute.cloudstack_instance.node["data-1"]: Creating...
+module.compute.cloudstack_instance.node["web-1"]: Still creating... [00m10s elapsed]
+module.compute.cloudstack_instance.node["web-2"]: Still creating... [00m10s elapsed]
+module.compute.cloudstack_instance.node["data-2"]: Still creating... [00m10s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Still creating... [00m10s elapsed]
+module.compute.cloudstack_instance.node["data-1"]: Still creating... [00m10s elapsed]
+module.compute.cloudstack_instance.node["web-1"]: Still creating... [00m20s elapsed]
+module.compute.cloudstack_instance.node["web-2"]: Still creating... [00m20s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Still creating... [00m20s elapsed]
+module.compute.cloudstack_instance.node["data-2"]: Still creating... [00m20s elapsed]
+module.compute.cloudstack_instance.node["data-1"]: Still creating... [00m20s elapsed]
+module.compute.cloudstack_instance.node["web-1"]: Still creating... [00m30s elapsed]
+module.compute.cloudstack_instance.node["web-2"]: Still creating... [00m30s elapsed]
+module.compute.cloudstack_instance.node["data-2"]: Still creating... [00m30s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Still creating... [00m30s elapsed]
+module.compute.cloudstack_instance.node["data-1"]: Still creating... [00m30s elapsed]
+module.compute.cloudstack_instance.node["web-1"]: Still creating... [00m40s elapsed]
+module.compute.cloudstack_instance.node["web-2"]: Still creating... [00m40s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Still creating... [00m40s elapsed]
+module.compute.cloudstack_instance.node["data-2"]: Still creating... [00m40s elapsed]
+module.compute.cloudstack_instance.node["data-1"]: Still creating... [00m40s elapsed]
+module.compute.cloudstack_instance.node["web-2"]: Creation complete after 47s [id=3d287c41-04e5-4eb7-bc57-21da97d1ebe3]
+module.compute.cloudstack_instance.node["web-1"]: Still creating... [00m50s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Still creating... [00m50s elapsed]
+module.compute.cloudstack_instance.node["data-2"]: Still creating... [00m50s elapsed]
+module.compute.cloudstack_instance.node["data-1"]: Still creating... [00m50s elapsed]
+module.compute.cloudstack_instance.node["ops"]: Creation complete after 57s [id=22909686-51fd-4634-85f0-5714510362d0]
+module.compute.cloudstack_instance.node["web-1"]: Creation complete after 57s [id=e2efda85-7c5a-47c5-87b4-7f395089731b]
+module.compute.cloudstack_secondary_ipaddress.vip: Creating...
+module.compute.cloudstack_instance.node["data-2"]: Creation complete after 57s [id=bcee285f-66e2-4505-aab8-a5eb426f83db]
+module.compute.cloudstack_instance.node["data-1"]: Creation complete after 57s [id=247c8e1b-a408-49b0-b5e7-838286aa453b]
+module.compute.cloudstack_secondary_ipaddress.vip: Creation complete after 0s [id=d0c39de6-c6b1-4263-bc4d-d9b7c80dc72e]
+module.access.cloudstack_ipaddress.service: Creating...
+module.access.cloudstack_ipaddress.service: Creation complete after 2s [id=da9a495c-7cd7-48c0-8644-d71ad73d4948]
+module.access.cloudstack_firewall.ingress: Creating...
+module.access.cloudstack_port_forward.this: Creating...
+module.access.cloudstack_firewall.ingress: Creation complete after 5s [id=da9a495c-7cd7-48c0-8644-d71ad73d4948]
+module.access.cloudstack_port_forward.this: Creation complete after 9s [id=da9a495c-7cd7-48c0-8644-d71ad73d4948]
+
+Error: 1 error occurred:
+	* Undefined error: {"errorcode":530,"errortext":"Failed to create firewall rule"}
+
+
+
+  with module.network.cloudstack_egress_firewall.this,
+  on modules\network\main.tf line 16, in resource "cloudstack_egress_firewall" "this":
+  16: resource "cloudstack_egress_firewall" "this" {
+

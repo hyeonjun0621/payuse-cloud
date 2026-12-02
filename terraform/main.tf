@@ -58,6 +58,7 @@ module "access" {
   source = "./modules/access"
 
   network_id     = module.network.id
+  network_cidr   = var.network_cidr
   project        = local.project
   vpn_cidr       = var.vpn_cidr
   vip            = module.compute.vip
@@ -65,6 +66,6 @@ module "access" {
   ops_id         = module.compute.ids["ops"]
   ssh_public_tcp = 2201
 
-  # 격리망은 첫 VM이 생길 때 구현되므로 공용 IP를 VM 다음에 받는다.
+  # 격리망은 첫 VM이 생길 때 구현되므로 공용 IP와 나가는 규칙을 VM 다음에 만든다.
   depends_on = [module.compute]
 }

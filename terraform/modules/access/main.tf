@@ -39,3 +39,23 @@ resource "cloudstack_port_forward" "this" {
     virtual_machine_id = var.ops_id
   }
 }
+
+# 격리망은 나가는 통신이 기본 차단이다. 필요한 포트만 연다 (DESIGN 3.3).
+# 네트워크만 만든 직후(가상 라우터 없음)에는 CloudStack이 530 "Failed to create firewall rule"로 거절해(2026-12-02, 두 번 연속)
+# 공용 IP처럼 VM 다음에 만든다. 그 사이 패키지 설치는 apt.sh가 다시 시도한다 (ISSUES L12).
+# cidr_list는 출발지다. VM 사이의 통신과 VRRP는 라우터를 지나지 않아 이 규칙과 무관하다.
+resource "cloudstack_egress_firewall" "this" {
+  network_id = var.network_id
+
+  rule {
+    cidr_list = [var.network_cidr]
+    protocol  = "tcp"
+    ports     = ["80", "443"]
+  }
+
+  rule {
+    cidr_list = [var.network_cidr]
+    protocol  = "udp"
+    ports     = ["53", "123"]
+  }
+}

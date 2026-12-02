@@ -3,6 +3,11 @@ variable "network_id" {
   type        = string
 }
 
+variable "network_cidr" {
+  description = "격리망 대역 (나가는 규칙의 출발지)"
+  type        = string
+}
+
 variable "project" {
   description = "project 태그 값"
   type        = string

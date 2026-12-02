@@ -268,8 +268,8 @@ Terraform 변수에 `sensitive`를 붙여도 값은 state와 user_data에 남는
 
 | 모듈 | 자원 (provider 0.5.0 스키마에서 존재 확인) |
 | --- | --- |
-| network | `cloudstack_network`, `cloudstack_egress_firewall` |
-| access | `cloudstack_ipaddress`, `cloudstack_firewall`, `cloudstack_port_forward` |
+| network | `cloudstack_network` |
+| access | `cloudstack_ipaddress`, `cloudstack_firewall`, `cloudstack_port_forward`, `cloudstack_egress_firewall` (VM 다음에 생성, ISSUES L12) |
 | compute | `cloudstack_instance`, `cloudstack_affinity_group`, `cloudstack_secondary_ipaddress` |
 | 조회 | `cloudstack_zone`, `cloudstack_template`, `cloudstack_service_offering` (data) |
 
