@@ -4,7 +4,72 @@
 
 ## T1. 목록 API 부하
 
-측정하지 않음.
+목표: 150 RPS에서 p95 300 ms 이하. p95는 실패한 요청의 시간도 포함한다. CPU는 그 단계의 최대(1분 평균).
+
+| 조건 | web | 회차 | 목표 RPS | 요청 | 실제 RPS | 실패 | 못 보냄 | p50 ms | p95 ms | p99 ms | 150 RPS 판정 | web-1 | web-2 | data-1 | data-2 | ops | 원본 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 2 | 1 | 50 | 3001 | 50.0 | 0 | 0 | 12.4 | 14.2 | 15.3 | - | 12% | 9% | 12% | 6% | 14% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | 100 | 6001 | 100.0 | 0 | 0 | 11.1 | 13.6 | 44.2 | - | 19% | 15% | 16% | 6% | 17% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | 150 | 9001 | 150.0 | 0 | 0 | 9.0 | 11.0 | 14.8 | 달성 | 23% | 18% | 16% | 6% | 18% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | 200 | 12001 | 200.1 | 0 | 0 | 8.5 | 10.2 | 14.6 | - | 26% | 20% | 23% | 6% | 18% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | 250 | 15001 | 250.1 | 0 | 0 | 6.7 | 8.9 | 12.5 | - | 26% | 20% | 15% | 6% | 15% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | 300 | 18001 | 300.1 | 0 | 0 | 6.7 | 9.3 | 12.3 | - | 28% | 25% | 21% | 6% | 13% | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 2 | 50 | 3001 | 50.0 | 0 | 0 | 12.3 | 14.1 | 16.6 | - | 11% | 9% | 13% | 9% | 14% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | 100 | 6001 | 100.0 | 0 | 0 | 11.3 | 13.5 | 15.6 | - | 18% | 15% | 17% | 9% | 16% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | 150 | 9001 | 150.1 | 0 | 0 | 9.5 | 11.5 | 14.8 | 달성 | 22% | 20% | 20% | 6% | 16% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | 200 | 12001 | 200.1 | 0 | 0 | 8.3 | 10.2 | 14.3 | - | 25% | 19% | 19% | 6% | 16% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | 250 | 15001 | 250.2 | 0 | 0 | 7.2 | 9.3 | 14.4 | - | 28% | 23% | 20% | 6% | 15% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | 300 | 18001 | 300.1 | 0 | 0 | 7.1 | 10.0 | 13.9 | - | 32% | 26% | 21% | 6% | 19% | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 1 | 1 | 50 | 3001 | 50.0 | 0 | 0 | 11.5 | 13.2 | 14.6 | - | 17% | 2% | 12% | 6% | 12% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | 100 | 6001 | 100.0 | 0 | 0 | 8.2 | 9.8 | 13.4 | - | 21% | 1% | 14% | 5% | 14% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | 150 | 9001 | 150.0 | 0 | 0 | 7.8 | 10.0 | 13.5 | 달성 | 28% | 2% | 17% | 6% | 16% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | 200 | 12001 | 200.1 | 0 | 0 | 8.2 | 10.6 | 16.8 | - | 36% | 2% | 18% | 5% | 16% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | 250 | 15001 | 250.1 | 0 | 0 | 7.1 | 11.4 | 21.8 | - | 40% | 2% | 17% | 6% | 16% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | 300 | 18001 | 300.1 | 0 | 0 | 5.9 | 11.9 | 24.2 | - | 39% | 1% | 19% | 5% | 16% | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 2 | 50 | 3001 | 50.0 | 0 | 0 | 10.9 | 12.4 | 15.1 | - | 17% | 2% | 11% | 6% | 14% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | 100 | 6001 | 100.0 | 0 | 0 | 8.0 | 10.3 | 12.8 | - | 19% | 2% | 15% | 6% | 15% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | 150 | 9001 | 150.0 | 0 | 0 | 7.3 | 10.1 | 12.3 | 달성 | 26% | 2% | 16% | 5% | 15% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | 200 | 12001 | 200.1 | 0 | 0 | 7.4 | 10.1 | 15.9 | - | 30% | 2% | 16% | 5% | 14% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | 250 | 15001 | 250.1 | 0 | 0 | 7.2 | 9.4 | 16.7 | - | 40% | 2% | 13% | 4% | 14% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | 300 | 18001 | 300.1 | 0 | 0 | 6.2 | 11.3 | 17.4 | - | 37% | 2% | 17% | 5% | 16% | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+
+컨테이너별 평균 CPU(코어 수, 시험 전체 평균, 위 6개):
+
+| 조건 | web | 회차 | VM | 프로세스 | 코어 | 원본 |
+|---|---|---|---|---|---|---|
+| baseline | 2 | 1 | web-1 | payuse-web-api-1 | 0.20 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | web-2 | payuse-web-api-1 | 0.19 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | data-1 | payuse-data-pg-1 | 0.10 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | data-2 | payuse-data-pg-1 | 0.04 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | web-1 | haproxy | 0.04 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 1 | web-2 | payuse-web-nginx-1 | 0.02 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| baseline | 2 | 2 | web-1 | payuse-web-api-1 | 0.20 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | web-2 | payuse-web-api-1 | 0.20 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | data-1 | payuse-data-pg-1 | 0.10 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | data-2 | payuse-data-pg-1 | 0.04 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | web-1 | haproxy | 0.04 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 2 | 2 | web-2 | payuse-web-nginx-1 | 0.02 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| baseline | 1 | 1 | web-1 | payuse-web-api-1 | 0.31 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | data-1 | payuse-data-pg-1 | 0.09 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | data-2 | payuse-data-pg-1 | 0.03 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | web-1 | haproxy | 0.03 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | web-1 | payuse-web-nginx-1 | 0.02 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 1 | web-2 | payuse-web-meter-1 | 0.01 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| baseline | 1 | 2 | web-1 | payuse-web-api-1 | 0.30 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | data-1 | payuse-data-pg-1 | 0.08 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | data-2 | payuse-data-pg-1 | 0.03 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | web-1 | haproxy | 0.03 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | web-1 | payuse-web-nginx-1 | 0.02 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| baseline | 1 | 2 | web-2 | payuse-web-meter-1 | 0.01 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+
+실행 조건:
+
+| 원본 | 시작 | 끝 | 도구 커밋 | 배포 버전 | VIP | Primary | 시계 차이 최대(ms, PC 기준) |
+|---|---|---|---|---|---|---|---|
+| [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) | 2026-12-02T20:53:12+09:00 | 2026-12-02T21:01:30+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 819 |
+| [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) | 2026-12-02T21:03:32+09:00 | 2026-12-02T21:11:39+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 942 |
+| [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) | 2026-12-02T21:14:06+09:00 | 2026-12-02T21:22:09+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 928 |
+| [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) | 2026-12-02T21:24:11+09:00 | 2026-12-02T21:32:14+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 1011 |
 
 ## T2. 10 MB 업로드
 
@@ -28,8 +93,51 @@
 
 ## T7. 청구 정확도
 
-측정하지 않음.
+목표: 오차 1% 이하(끝까지 받은 다운로드). 본문 바이트만 비교한다. 중간에 끊으면 서버가 이미 보낸 양과 받은 양이 다르다.
+
+| 경우 | 받은 바이트 | 청구 바이트 | 청구 GB | 오차 | 판정 | 원본 |
+|---|---|---|---|---|---|---|
+| 끝까지 받음 | 244,222,000 | 244,222,000 | 0.244222 | 0.0% | 달성 | [20261202-204652-bytes](../evidence/T7/20261202-204652-bytes) |
+| 중간에 끊음(참고) | 10,485,760 | 69,297,020 | 0.069297 | 560.867882% | - | [20261202-204652-bytes](../evidence/T7/20261202-204652-bytes) |
+
+실행 조건:
+
+| 원본 | 시작 | 끝 | 도구 커밋 | 배포 버전 | VIP | Primary | 시계 차이 최대(ms, PC 기준) |
+|---|---|---|---|---|---|---|---|
+| [20261202-204652-bytes](../evidence/T7/20261202-204652-bytes) | 2026-12-02T20:47:01+09:00 | 2026-12-02T20:52:00+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 760 |
 
 ## T8. 자원 사용량
 
-측정하지 않음.
+| 구간 | 조건 | VM | CPU 평균/최대 | steal 평균/최대 | 메모리 평균/최대 | 디스크 평균/최대 | 받음 최대 MB/s | 보냄 최대 MB/s | 디스크 쓰기 최대 MB/s | 원본 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 평시 |  | web-1 | 3 / 4% | 0 / 0% | 15 / 15% | 16 / 16% | 0.0 | 0.0 | 0.1 | [20261202-203532-idle](../evidence/T8/20261202-203532-idle) |
+| 평시 |  | web-2 | 3 / 4% | 0 / 0% | 15 / 16% | 16 / 16% | 0.0 | 0.0 | 0.1 | [20261202-203532-idle](../evidence/T8/20261202-203532-idle) |
+| 평시 |  | data-1 | 7 / 14% | 0 / 0% | 28 / 29% | 23 / 23% | 0.0 | 0.0 | 0.1 | [20261202-203532-idle](../evidence/T8/20261202-203532-idle) |
+| 평시 |  | data-2 | 6 / 9% | 0 / 0% | 27 / 27% | 22 / 22% | 0.0 | 0.0 | 0.1 | [20261202-203532-idle](../evidence/T8/20261202-203532-idle) |
+| 평시 |  | ops | 5 / 14% | 0 / 0% | 40 / 41% | 35 / 35% | 0.0 | 0.0 | 0.1 | [20261202-203532-idle](../evidence/T8/20261202-203532-idle) |
+| T1 | baseline | web-1 | 15 / 28% | 0 / 0% | 15 / 16% | 16 / 16% | 3.1 | 3.2 | 0.6 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| T1 | baseline | web-2 | 12 / 25% | 0 / 0% | 15 / 16% | 16 / 16% | 1.5 | 1.6 | 0.1 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| T1 | baseline | data-1 | 13 / 23% | 0 / 0% | 29 / 31% | 23 / 23% | 0.2 | 2.9 | 0.1 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| T1 | baseline | data-2 | 6 / 12% | 0 / 0% | 27 / 29% | 22 / 22% | 0.0 | 0.0 | 0.1 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| T1 | baseline | ops | 14 / 26% | 0 / 0% | 44 / 45% | 36 / 36% | 3.1 | 0.1 | 2.8 | [20261202-205303-baseline-web2-run1](../evidence/T1/20261202-205303-baseline-web2-run1) |
+| T1 | baseline | web-1 | 16 / 32% | 0 / 0% | 15 / 16% | 16 / 16% | 3.1 | 3.2 | 0.8 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| T1 | baseline | web-2 | 13 / 26% | 0 / 0% | 16 / 16% | 16 / 16% | 1.5 | 1.6 | 0.5 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| T1 | baseline | data-1 | 14 / 21% | 0 / 0% | 29 / 30% | 23 / 23% | 0.2 | 2.9 | 0.1 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| T1 | baseline | data-2 | 7 / 10% | 0 / 0% | 27 / 28% | 22 / 22% | 0.0 | 0.0 | 0.1 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| T1 | baseline | ops | 14 / 19% | 0 / 0% | 43 / 45% | 36 / 36% | 3.1 | 0.1 | 0.2 | [20261202-210320-baseline-web2-run2](../evidence/T1/20261202-210320-baseline-web2-run2) |
+| T1 | baseline | web-1 | 20 / 40% | 0 / 0% | 15 / 16% | 16 / 17% | 3.0 | 3.3 | 1.1 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| T1 | baseline | web-2 | 2 / 5% | 0 / 0% | 14 / 16% | 16 / 16% | 0.0 | 0.0 | 0.1 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| T1 | baseline | data-1 | 13 / 19% | 0 / 0% | 29 / 30% | 23 / 23% | 0.2 | 2.9 | 0.1 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| T1 | baseline | data-2 | 6 / 10% | 0 / 0% | 27 / 28% | 22 / 22% | 0.0 | 0.0 | 0.1 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| T1 | baseline | ops | 13 / 16% | 0 / 0% | 43 / 45% | 36 / 36% | 3.1 | 0.1 | 0.2 | [20261202-211356-baseline-web1-run1](../evidence/T1/20261202-211356-baseline-web1-run1) |
+| T1 | baseline | web-1 | 19 / 40% | 0 / 0% | 15 / 16% | 17 / 17% | 3.0 | 3.3 | 0.6 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| T1 | baseline | web-2 | 2 / 3% | 0 / 0% | 14 / 14% | 16 / 16% | 0.0 | 0.0 | 0.1 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| T1 | baseline | data-1 | 12 / 17% | 0 / 0% | 30 / 30% | 23 / 23% | 0.2 | 2.9 | 0.1 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| T1 | baseline | data-2 | 6 / 10% | 0 / 0% | 27 / 28% | 22 / 22% | 0.0 | 0.0 | 0.1 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+| T1 | baseline | ops | 13 / 19% | 0 / 0% | 43 / 45% | 36 / 36% | 3.1 | 0.1 | 0.2 | [20261202-212359-baseline-web1-run2](../evidence/T1/20261202-212359-baseline-web1-run2) |
+
+실행 조건:
+
+| 원본 | 시작 | 끝 | 도구 커밋 | 배포 버전 | VIP | Primary | 시계 차이 최대(ms, PC 기준) |
+|---|---|---|---|---|---|---|---|
+| [20261202-203532-idle](../evidence/T8/20261202-203532-idle) | 2026-12-02T20:35:44+09:00 | 2026-12-02T20:45:46+09:00 | 9133680 | v0.1.6 9133680312c1f1e89e53c2fb225bc0031181df3a | web-1 | data-1 | 931 |

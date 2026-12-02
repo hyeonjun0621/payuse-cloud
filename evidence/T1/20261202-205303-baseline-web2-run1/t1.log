@@ -1,0 +1,18 @@
+Unable to find image 'grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276' locally
+docker.io/grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276: Pulling from grafana/k6
+4f4fb700ef54: Pulling fs layer
+e2de96513ba9: Pulling fs layer
+b46f6d67c0bc: Pulling fs layer
+2fdc73d4d0db: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+e2de96513ba9: Download complete
+e2de96513ba9: Pull complete
+598ab8121a35: Download complete
+b46f6d67c0bc: Download complete
+b46f6d67c0bc: Pull complete
+2fdc73d4d0db: Download complete
+2fdc73d4d0db: Pull complete
+Digest: sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276
+Status: Downloaded newer image for grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276

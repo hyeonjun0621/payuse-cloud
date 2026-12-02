@@ -14,17 +14,22 @@ trap restore EXIT
 if [ "${1:-}" = pc ]; then
   # PC(VPN)와 ops를 같은 시각에 초당 5회로 비교한다. 한 번만 잰다.
   precheck 0
+  # 앞서 멈춘 회차가 ops에 남긴 시험 팀이 있으면 먼저 지운다.
+  # PC 쪽 대상 정보(토큰 포함)는 evidence가 아닌 ~/.payuse에 둔다.
+  pt="$HOME/.payuse/t1pc-target.json"
+  mkdir -p -m 700 "$HOME/.payuse"
+  if [ -f "$pt" ]; then python tests/measure/ops/trash.py "https://$PUB" "$(cygpath -m "$pt")" || true; rm -f "$pt"; fi
+  if o "test -f $R/target.json"; then say "앞 회차의 시험 파일을 지웁니다"; purge; fi
   SETTINGS='{"case":"pc-compare","rps":5,"seconds":120}'
   begin T1 pc-compare
-  t="$(mktemp -d)"
-  trap 'rm -rf "$t"' EXIT
-  python tests/measure/ops/prep.py "https://$PUB" "$(cygpath -m "$t")/target.json" --files 50 --links 1
+  python tests/measure/ops/prep.py "https://$PUB" "$(cygpath -m "$pt")" --files 50 --links 1
   prep --files 50 --links 1
   echo "python3 probe.py $BASE target.json out/probe-ops.csv --cycle list --rps 5 --seconds 120" | rrun t1pc
-  python tests/measure/ops/probe.py "https://$PUB" "$(cygpath -m "$t")/target.json" "$RUN/probe-pc.csv" --cycle list --rps 5 --seconds 120
+  python tests/measure/ops/probe.py "https://$PUB" "$(cygpath -m "$pt")" "$RUN/probe-pc.csv" --cycle list --rps 5 --seconds 120 --max-disk 100 # 디스크 검사는 서버용. PC 기록은 약 40 KB
   rwait t1pc 300
   fetch probe-ops.csv
-  python tests/measure/ops/trash.py "https://$PUB" "$(cygpath -m "$t")/target.json"
+  python tests/measure/ops/trash.py "https://$PUB" "$(cygpath -m "$pt")"
+  rm -f "$pt"
   finish
   purge
   echo "T1 PC OK: $RUN"
