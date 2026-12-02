@@ -49,6 +49,13 @@ sleep 20; vm ops 'sudo docker logs --tail 5 payuse-pitr; sudo docker exec -u pos
 
 `paused`와 행 수가 나와야 한다. `recovery ended before configured recovery target was reached`면 목표 시각까지의 WAL이 없는 것이다.
 
+훼손(예: `DROP TABLE`) 직전 시각으로 멈추면 복구가 그 트랜잭션의 커밋 직전에서 멈춰, 다시 실행된 배타 잠금 때문에 표 조회가 끝나지 않는다(2026-12-02 T5에서 확인). 이때는 **복구용 인스턴스만** 승격해 커밋되지 않은 훼손을 되돌린다. 네트워크가 없는 인스턴스라 운영 DB와 백업에는 영향이 없다.
+
+```bash
+vm ops 'sudo docker exec -u postgres payuse-pitr psql -d payuse -Atc "select pg_wal_replay_resume()"'; sleep 5
+vm ops 'sudo docker exec -u postgres payuse-pitr psql -d payuse -Atc "select pg_is_in_recovery()"'   # f 가 나와야 함
+```
+
 **5. 되살리기**
 
 ```bash

@@ -17,6 +17,18 @@ restore_to() { # 시각: 복구용 인스턴스를 그 시각까지 되돌린다
   o "sudo docker logs --tail 20 payuse-pitr" >"$RUN/pitr-failed.log" 2>&1 || true
   return 1
 }
+# 훼손 시각에서 멈추면 DROP의 커밋 직전이라, 다시 실행된 DROP의 배타 잠금이 남아 표를 읽을 수 없다(클라우드 T5에서 확인).
+# 네트워크 없는 복구용 인스턴스만 승격해 커밋되지 않은 DROP을 되돌리고 잠금을 푼다. 운영 DB와는 무관하다.
+open_pit() {
+  local i
+  pit "select pg_wal_replay_resume()" >/dev/null || return 1
+  for i in $(seq 1 60); do
+    [ "$(pit "select pg_is_in_recovery()" 2>/dev/null || true)" = f ] && return 0
+    sleep 1
+  done
+  o "sudo docker logs --tail 20 payuse-pitr" >"$RUN/pitr-failed.log" 2>&1 || true
+  return 1
+}
 
 # 훼손 뒤 멈췄을 때 표를 되살리고 정리만 한다(측정값은 남기지 않음): REPAIR=evidence/T5/…-pitr bash tests/measure/t5.sh
 # 복구용 인스턴스는 멈출 때 지워지므로 base 백업과 WAL로 다시 만든다. RPO·RTO는 깨끗한 새 실행으로 잰다.
@@ -31,6 +43,7 @@ if [ -n "${REPAIR:-}" ]; then
     [ -n "$B" ] || stop "no base backup"
     say "훼손 직전($D)으로 복구용 인스턴스를 다시 만듭니다"
     restore_to "$D" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+    open_pit || stop "recovery instance did not open. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
     rows="$(pit "select count(*), max(created_at) from share_links")" || stop "cannot read recovered table"
     echo "repair_recovered_rows_and_last=$rows" | tee -a "$RUN/repair.txt"
     o 'sudo timeout 300 docker exec -u postgres payuse-pitr pg_dump -d payuse -t share_links' | vm "$P" 'sudo timeout 300 docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction' >"$RUN/repair-restore.log" 2>&1 || stop "restore failed. $RUN/repair-restore.log 를 전달하세요"
@@ -81,8 +94,9 @@ echo "damage=$D" | tee "$RUN/damage.txt"
 
 say "3) 훼손 직전으로 복구"
 restore_to "$D" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+open_pit || stop "recovery instance did not open. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
 mark recovered_instance
-rows="$(pit "select count(*), max(created_at) from share_links")"
+rows="$(pit "select count(*), max(created_at) from share_links")" || stop "cannot read recovered table. 전달하세요(표가 아직 없음)"
 echo "recovered_rows_and_last=$rows" | tee -a "$RUN/damage.txt"
 
 say "4) 운영에 되살림"

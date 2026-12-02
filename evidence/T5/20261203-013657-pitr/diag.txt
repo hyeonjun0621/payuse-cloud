@@ -1,0 +1,63 @@
+== base backups
+20261202T152944Z
+20261202T162056Z
+20261202T163710Z
+== wal files (last 6)
+-rw------- 1 postgres postgres 16777216 Dec  2 16:20 000000020000000000000009
+-rw------- 1 postgres postgres 16777216 Dec  2 16:20 00000002000000000000000A
+-rw------- 1 postgres postgres 16777216 Dec  2 16:37 00000002000000000000000B
+-rw------- 1 postgres postgres 16777216 Dec  2 16:37 00000002000000000000000C
+-rw------- 1 postgres postgres 16777216 Dec  2 17:55 00000002000000000000000D.partial
+-rw------- 1 postgres postgres       41 Dec  2 15:29 00000002.history
+######## target=2026-12-02 16:38:27.972301+00 base=20261202T163710Z
+pause_state=paused after 6s
+== query share_links
+== to_regclass, last replay
+share_links|2026-12-02 16:38:27.601597+00|0/D073280
+== pitr log (last 25)
+2026-12-02 17:55:31.052 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-02 17:55:31.069 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02 17:55:31.091 UTC [30] LOG:  database system was interrupted; last known up at 2026-12-02 16:37:10 UTC
+2026-12-02 17:55:32.697 UTC [37] FATAL:  the database system is starting up
+2026-12-02 17:55:34.346 UTC [44] FATAL:  the database system is starting up
+2026-12-02 17:55:35.977 UTC [51] FATAL:  the database system is starting up
+2026-12-02 17:55:37.593 UTC [58] FATAL:  the database system is starting up
+2026-12-02 17:55:38.842 UTC [30] LOG:  starting point-in-time recovery to 2026-12-02 16:38:27.972301+00
+2026-12-02 17:55:38.843 UTC [30] LOG:  starting backup recovery with redo LSN 0/C000028, checkpoint LSN 0/C0077C8, on timeline ID 2
+2026-12-02 17:55:38.845 UTC [30] LOG:  restored log file "00000002.history" from archive
+2026-12-02 17:55:38.872 UTC [30] LOG:  restored log file "00000002000000000000000C" from archive
+2026-12-02 17:55:39.047 UTC [30] LOG:  redo starts at 0/C000028
+2026-12-02 17:55:39.064 UTC [30] LOG:  restored log file "00000002000000000000000D" from archive
+2026-12-02 17:55:39.275 UTC [30] LOG:  completed backup recovery with redo LSN 0/C000028 and end LSN 0/C00A428
+2026-12-02 17:55:39.275 UTC [30] LOG:  consistent recovery state reached at 0/C00A428
+2026-12-02 17:55:39.275 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-02 17:55:39.277 UTC [30] LOG:  recovery stopping before commit of transaction 56441, time 2026-12-02 16:38:27.975282+00
+2026-12-02 17:55:39.277 UTC [30] LOG:  pausing at the end of recovery
+2026-12-02 17:55:39.277 UTC [30] HINT:  Execute pg_wal_replay_resume() to promote.
+######## target=2026-12-02 16:38:20+00 base=20261202T163710Z
+pause_state=paused after 6s
+== query share_links
+1017|2026-12-02 16:38:19.596031+00
+== to_regclass, last replay
+share_links|2026-12-02 16:38:19.599008+00|0/D05D630
+== pitr log (last 25)
+2026-12-02 17:56:13.339 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-02 17:56:13.355 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02 17:56:13.376 UTC [30] LOG:  database system was interrupted; last known up at 2026-12-02 16:37:10 UTC
+2026-12-02 17:56:13.377 UTC [31] FATAL:  the database system is starting up
+2026-12-02 17:56:15.050 UTC [38] FATAL:  the database system is starting up
+2026-12-02 17:56:16.658 UTC [45] FATAL:  the database system is starting up
+2026-12-02 17:56:18.437 UTC [52] FATAL:  the database system is starting up
+2026-12-02 17:56:20.259 UTC [59] FATAL:  the database system is starting up
+2026-12-02 17:56:20.886 UTC [30] LOG:  starting point-in-time recovery to 2026-12-02 16:38:20+00
+2026-12-02 17:56:20.886 UTC [30] LOG:  starting backup recovery with redo LSN 0/C000028, checkpoint LSN 0/C0077C8, on timeline ID 2
+2026-12-02 17:56:20.888 UTC [30] LOG:  restored log file "00000002.history" from archive
+2026-12-02 17:56:20.917 UTC [30] LOG:  restored log file "00000002000000000000000C" from archive
+2026-12-02 17:56:21.092 UTC [30] LOG:  redo starts at 0/C000028
+2026-12-02 17:56:21.113 UTC [30] LOG:  restored log file "00000002000000000000000D" from archive
+2026-12-02 17:56:21.276 UTC [30] LOG:  completed backup recovery with redo LSN 0/C000028 and end LSN 0/C00A428
+2026-12-02 17:56:21.276 UTC [30] LOG:  consistent recovery state reached at 0/C00A428
+2026-12-02 17:56:21.276 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-02 17:56:21.278 UTC [30] LOG:  recovery stopping before commit of transaction 56433, time 2026-12-02 16:38:20.594843+00
+2026-12-02 17:56:21.278 UTC [30] LOG:  pausing at the end of recovery
+2026-12-02 17:56:21.278 UTC [30] HINT:  Execute pg_wal_replay_resume() to promote.
