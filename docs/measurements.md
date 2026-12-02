@@ -147,16 +147,31 @@ PC와 VM의 시계 차이는 실행 조건 표에 있다. 목표: 로드밸런�
 | web-1 | ops | link | 1761 | 0 | 없음 | - | [20261202-233918-web-1](../evidence/T4/20261202-233918-web-1) |
 | web-1 | ops | upload | 1761 | 0 | 없음 | - | [20261202-233918-web-1](../evidence/T4/20261202-233918-web-1) |
 | web-1 | PC | ready | 1 | 0 | 없음 | - | [20261202-233918-web-1](../evidence/T4/20261202-233918-web-1) |
+| web-1 | ops | ready | 1676 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| web-1 | ops | list | 1676 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| web-1 | ops | share | 1676 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| web-1 | ops | link | 1676 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| web-1 | ops | upload | 1675 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| web-1 | PC | ready | 1733 | 0 | 없음 | - | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| data-2 | ops | ready | 1734 | 0 | 없음 | - | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
+| data-2 | ops | list | 1734 | 0 | 없음 | - | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
+| data-2 | ops | share | 1734 | 0 | 없음 | - | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
+| data-2 | ops | link | 1734 | 0 | 없음 | - | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
+| data-2 | ops | upload | 1734 | 796 | 1번째: -0.2s부터 | 159.4 | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
 
 | 정지한 VM | 진행 | 원본 |
 |---|---|---|
 | web-1 | stop_pressed +0.0s → stopped_seen +40.3s → start_pressed +198.7s → running_seen +209.7s → recovered +214.1s | [20261202-233918-web-1](../evidence/T4/20261202-233918-web-1) |
+| web-1 | stop_pressed +0.0s → stopped_seen +84.6s → start_pressed +204.7s → running_seen +212.4s → recovered +216.1s | [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) |
+| data-2 | stop_pressed +0.0s → stopped_seen +56.6s → start_pressed +130.9s → running_seen +144.3s → recovered +170.5s | [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) |
 
 실행 조건:
 
 | 원본 | 시작 | 끝 | 도구 커밋 | 배포 버전 | VIP | Primary | 시계 차이 최대(ms, PC 기준) |
 |---|---|---|---|---|---|---|---|
 | [20261202-233918-web-1](../evidence/T4/20261202-233918-web-1) | 2026-12-02T23:39:30+09:00 | 2026-12-02T23:45:36+09:00 | 7bef7ea | v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71 | web-1 | data-1 | 880 |
+| [20261203-000124-web-1](../evidence/T4/20261203-000124-web-1) | 2026-12-03T00:01:38+09:00 | 2026-12-03T00:07:36+09:00 | 9b95c64 | v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71 | web-1 | data-1 | 984 |
+| [20261203-001611-data-2](../evidence/T4/20261203-001611-data-2) | 2026-12-03T00:16:23+09:00 | 2026-12-03T00:22:23+09:00 | 9b95c64 | v0.1.7 f0a69d1b211630ccf6feab946e2db5cb5238fd71 | web-1 | data-1 | 709 |
 
 ## T5. 시점 복구
 

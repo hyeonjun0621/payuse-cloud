@@ -26,6 +26,59 @@ wait_ok() { # 초, 종류...
   done
 }
 
+rejoin() {
+  if [ "$CASE" = data-1 ]; then
+    for i in $(seq 1 60); do
+      s="$(v data-1 'sudo docker exec payuse-data-pg-1 cat /var/lib/postgresql/data/status' 2>/dev/null || true)"
+      case "$s" in fenced*) break ;; esac
+      sleep 5
+    done
+    echo "data-1 status: $s" | tee -a "$RUN/rejoin.txt"
+    case "$s" in fenced*) ;; *) stop "data-1 is not fenced. 고치지 말고 전달하세요" ;; esac # 상태 파일은 "fenced 시각"
+    confirm "data-1의 옛 데이터 이름을 바꾸고 새 Standby로 다시 복제합니다(옛 데이터는 남음)." REJOIN
+    v data-1 'cd /opt/payuse/src/deploy && sudo bash dc.sh stop pg && sudo bash dc.sh run --rm -T --no-deps --entrypoint bash pg -c "mv /var/lib/postgresql/data/main /var/lib/postgresql/data/old-primary.$(date +%s)" && sudo bash dc.sh up -d pg' >>"$RUN/rejoin.txt" 2>&1
+    for i in $(seq 1 60); do
+      [ "$(pgq data-2 "select count(*) from pg_stat_replication where state='streaming'" || true)" = 2 ] && break
+      sleep 5
+    done
+    pgq data-2 "select application_name, state from pg_stat_replication" | tee -a "$RUN/rejoin.txt"
+    mark rejoined
+  fi
+}
+finish_t4() {
+  if [ -z "${RESUME:-}" ]; then # 이어서 할 때는 요청 기록이 이미 끝나 회복을 기다릴 수 없다
+    wait_ok 600 ready list share link upload || true
+    mark recovered
+  fi
+  sleep 30
+  o "touch $R/out/stop"
+  rwait t4 120 || true
+  touch "$RUN/pc.stop"
+  sleep 8
+  rm -f "$RUN/pc.stop"
+  pc=""
+  fetch probe.csv
+  finish
+  purge
+  bash tests/cloud/health.sh | tee "$RUN/health.txt" || say "health failed. 전달하세요"
+  echo "T4 DONE: $RUN"
+}
+
+# data-1 시험이 상태 확인 단계에서 멈췄을 때 이어서 한다: RESUME=evidence/T4/…-data-1 bash tests/measure/t4.sh data-1
+# 요청 기록(probe)은 멈출 때 끝났으므로 다시 시작하지 않는다. 재합류와 마무리만 한다.
+if [ -n "${RESUME:-}" ]; then
+  [ "$CASE" = data-1 ] && [ -f "$RESUME/facts-before.txt" ] || stop "RESUME needs an existing data-1 folder"
+  [ "$(primary)" = data-2 ] || stop "primary is not data-2. 전달하세요"
+  RUN="$RESUME"
+  d="$(basename "$RUN")"
+  START="$(date -d "${d:0:4}-${d:4:2}-${d:6:2} ${d:9:2}:${d:11:2}:${d:13:2}" +%s)"
+  SETTINGS='{"case":"data-1","interval_seconds":0.2,"timeout_seconds":5,"kinds":["ready","list","share","link","upload"],"stop":"console stop (not forced)","primary_before":"data-1","resumed":"fence status check stopped the script; probe ended at that point"}'
+  echo "resumed,$(o 'date +%s%3N')" | tee -a "$RUN/marks.csv"
+  rejoin
+  finish_t4
+  exit 0
+fi
+
 precheck 20000000
 p="$(primary)"
 if [ "$CASE" = data-1 ] && [ "$p" != data-1 ]; then stop "data-1 is not primary (primary=$p)"; fi
@@ -66,34 +119,5 @@ read -rp "콘솔에서 $CASE 를 Start하고, 누른 순간 Enter: " _
 mark start_pressed
 read -rp "콘솔에 Running이 보이면 Enter: " _
 mark running_seen
-if [ "$CASE" = data-1 ]; then
-  for i in $(seq 1 60); do
-    s="$(v data-1 'sudo docker exec payuse-data-pg-1 cat /var/lib/postgresql/data/status' 2>/dev/null || true)"
-    [ "$s" = fenced ] && break
-    sleep 5
-  done
-  echo "data-1 status: $s" | tee -a "$RUN/rejoin.txt"
-  [ "$s" = fenced ] || stop "data-1 is not fenced. 고치지 말고 전달하세요"
-  confirm "data-1의 옛 데이터 이름을 바꾸고 새 Standby로 다시 복제합니다(옛 데이터는 남음)." REJOIN
-  v data-1 'cd /opt/payuse/src/deploy && sudo bash dc.sh stop pg && sudo bash dc.sh run --rm -T --no-deps --entrypoint bash pg -c "mv /var/lib/postgresql/data/main /var/lib/postgresql/data/old-primary.$(date +%s)" && sudo bash dc.sh up -d pg' >>"$RUN/rejoin.txt" 2>&1
-  for i in $(seq 1 60); do
-    [ "$(pgq data-2 "select count(*) from pg_stat_replication where state='streaming'" || true)" = 2 ] && break
-    sleep 5
-  done
-  pgq data-2 "select application_name, state from pg_stat_replication" | tee -a "$RUN/rejoin.txt"
-  mark rejoined
-fi
-wait_ok 600 ready list share link upload || true
-mark recovered
-sleep 30
-o "touch $R/out/stop"
-rwait t4 120 || true
-touch "$RUN/pc.stop"
-sleep 8
-rm -f "$RUN/pc.stop"
-pc=""
-fetch probe.csv
-finish
-purge
-bash tests/cloud/health.sh | tee "$RUN/health.txt" || say "health failed. 전달하세요"
-echo "T4 DONE: $RUN"
+if [ "$CASE" = data-1 ]; then rejoin; fi
+finish_t4
