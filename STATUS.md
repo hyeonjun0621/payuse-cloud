@@ -22,7 +22,7 @@
 | 2. 파일 API (W6) | **로컬 시험 통과** (계량 포함 61개, 건너뜀 없음) | evidence/W8/local-test.txt, `bash tests/local/run.sh` |
 | 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | **G2, G3 통과** | evidence/G2, G3, W4-W7 |
 | 4. 계량, 모니터링, 정책 (W8, W9, W13, G4) | **로컬 시험 통과** (계량, 알림 규칙, 알림 1건, 정책 11개). **G4 통과** (2026-12-02) | evidence/G4, W8, W13, docs/security-scan.md |
-| 5. 측정 (W11, W12, W17, G5) | **진행 중**. T1·T2(개선 전후)·T3·T7·T8 완료. T4·T5·T6 남음 | docs/measurements.md, docs/bottleneck.md |
+| 5. 측정 (W11, W12, W17, G5) | **진행 중**. T1~T5, T7, T8 완료. T6(24시간) 남음 | docs/measurements.md, docs/bottleneck.md |
 | 6. 시나리오 (W14, W15, G6) | 시작 전 | - |
 | 7. 리포트, 제출 (W16, G7) | 시작 전 | - |
 
