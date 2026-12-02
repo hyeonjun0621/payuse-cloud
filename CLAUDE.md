@@ -51,6 +51,8 @@ Solid Cloud(Apache CloudStack)에 Terraform으로 구축한다.
 | 템플릿·VIP | `bash tests/templates/run.sh` (Docker) | templates, bootstrap 수정 후 |
 | G1 도구 | `python tests/g1/test_tools.py` | tests/g1 수정 후 |
 | 앱 시험 | `bash tests/local/run.sh` (Docker, 약 4분). 월이 바뀌는 시각에는 다시 실행 | app, config/nginx, tests 수정 후 |
+| 측정 도구 | `python tests/unit/test_report.py`, `bash tests/measure/test_local.sh` (Docker, 약 6분) | tests/measure 수정 후 |
+| 공개 전 IP·토큰 | `python tests/measure/mask_check.py` | evidence 추가 후 |
 | 시크릿 | `bash tests/secret-scan.sh` (Docker). 커밋 대상 파일과 이력 전체 | 커밋과 공개 전 |
 
 ## 완료 기준

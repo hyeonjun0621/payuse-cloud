@@ -1,0 +1,102 @@
+ok: standby waits for primary
+ok: primary ready (1s)
+ok: standby streaming (1s)
+ok: ops receives WAL (1s)
+ok: migration done (1s)
+ok: slots = ops_wal,standby_data_2
+ok: WAL receiver flushes promptly = t
+ok: slot limit = 1GB
+ok: app has no DDL = f
+ok: app is superuser or replication = f
+ok: web has no owner/repl password
+ok: HAProxy serves readyz (1s)
+ok: storage ready (1s)
+ok   upload 1 MB 
+ok   stored checksum 
+ok   download by owner 
+ok   other team gets 404 
+ok   no token gets 401 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   cache MISS then HIT 
+ok   revoke link 
+ok   revoked link denied even when cached 
+ok   one-time link 
+ok   unknown link gets 404 
+ok   internal path hidden 
+ok   internal path hidden 
+ok   usage shows stored bytes 
+passed=21 failed=0
+ok   saved
+ok: replicas = 3
+ok: volume 3 copies = 2
+ok: volume 4 copies = 2
+ok: volume 5 copies = 2
+ok: access log masks tokens
+ok: no token in nginx log
+ok: no token in HAProxy output
+ok: both collectors metered downloads (19s)
+ok: collector nodes = web-1,web-2
+ok: meter metrics from ops
+ok: probe through HTTPS path (1s)
+ok: db metrics (1s)
+ok: replica metric (1s)
+ok: volume server metric (1s)
+ok: wal receiver metric (1s)
+ok: meter age for both nodes
+ok: app metrics scraped (1s)
+ok: latency histogram
+ok: no link label
+ok: grafana dashboard provisioned (1s)
+ok: grafana reads prometheus
+ok: grafana admin closed to anonymous
+ok: monitoring ports are local only
+ok: nginx reopened log
+ok   big uploads accepted or refused cleanly 
+passed=1 failed=0
+ok: pd-data-1-volume-1 restarts = 0 false
+ok: pd-data-2-volume-1 restarts = 0 false
+ok: pd-web-1-api-1 restarts = 0 false
+ok: pd-web-2-api-1 restarts = 0 false
+ok   saved file readable 
+passed=1 failed=0
+ok   saved file readable 
+passed=1 failed=0
+ok   saved file readable 
+passed=1 failed=0
+ok: VolumeServers alert fires (20s)
+ok: upload works again (1s)
+ok: copies after loss = 1
+ok: fix.replication restored 2 copies (1s)
+ok: base backup stored
+ok: both restart (1s)
+ok: same database after restart = 7714443765023891498
+ok: recovery reached target (7s)
+ok: row kept = 1
+ok: damage not replayed = 0
+ok: audit rows restored = yes
+ok: table restored with grants = 1|t|f
+ok: missing target fails loudly
+ok   saved file readable 
+passed=1 failed=0
+ok: upload after promotion (1s)
+ok: WAL receiver follows new primary (1s)
+ok: PrimaryCount alert fired during outage or cleared (1s)
+ok: old primary is fenced (1s)
+ok: old primary does not accept connections
+ok: data-1 rejoined as standby (4s)
+ok: data matches
+ok: old data kept
+ok: empty data-1 clones instead of initializing (2s)
+ok: data-2 as standby (1s)
+ok: refuses to initialize when peer has data (1s)
+ok: nothing initialized
+ok: pruned under limit
+ok: prune marker left
+ALL DEPLOY TESTS PASSED

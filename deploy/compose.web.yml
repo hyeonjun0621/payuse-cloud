@@ -52,6 +52,7 @@ services:
       INTERNAL_KEY: ${INTERNAL_KEY}
       CACHE_MAX: 1g
       SHARE_LIMIT: ${SHARE_LIMIT:-0}
+      CACHE_OFF: ${CACHE_OFF:-0}
       SHARE_RATE: 5r/s
       SHARE_BURST: "5"
     volumes:

@@ -1,0 +1,15 @@
+38 passed, 23 deselected in 83.64s (0:01:23)
+ok: checksum mismatch -> 503, reservation and content removed
+ok: 평상시: 20 tokens, 0 found in logs and cache
+12 passed, 49 deselected in 43.84s
+ok: totals unchanged 44|11129927707
+2 passed, 59 deselected in 11.60s
+1 passed, 60 deselected in 1.11s
+1 passed, 60 deselected in 6.23s
+1 passed, 60 deselected in 0.83s
+1 passed, 60 deselected in 8.64s
+2 passed, 59 deselected in 4.48s
+ok: 장애 시험 후: 25 tokens, 0 found in logs and cache
+3 passed, 58 deselected in 9.54s
+ok: S4 개선 설정 후: 27 tokens, 0 found in logs and cache
+ALL PHASES PASSED

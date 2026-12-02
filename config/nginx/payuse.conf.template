@@ -11,6 +11,11 @@ map "${SHARE_LIMIT}" $share_limit_key {
     "1"     $uri;
     default "";
 }
+# T3에서 캐시를 켠 경우와 끈 경우를 비교한다. 평소에는 CACHE_OFF=0.
+map "${CACHE_OFF}" $cache_off {
+    "1"     1;
+    default 0;
+}
 limit_req_zone $share_limit_key zone=share:2m rate=${SHARE_RATE};
 limit_req_status 429;
 
@@ -91,6 +96,8 @@ server {
         proxy_cache blob;
         proxy_cache_key "$share_file:$share_sha";
         proxy_cache_valid 200 1h;
+        proxy_cache_bypass $cache_off;
+        proxy_no_cache $cache_off;
         proxy_cache_lock on;
         proxy_cache_lock_timeout 30s;
         proxy_ignore_headers Cache-Control Expires Set-Cookie Vary X-Accel-Expires;

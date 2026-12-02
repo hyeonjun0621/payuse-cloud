@@ -32,3 +32,4 @@
 | Conftest | 정책 시험 | v0.71.1 (Docker openpolicyagent/conftest) | 미확인 (GitHub API가 판별하지 못함) | https://github.com/open-policy-agent/conftest | 일부 |
 | Trivy | 이미지·Dockerfile 검사 | 0.76.2 (Docker aquasec/trivy) | Apache-2.0 (GitHub 표기) | https://github.com/aquasecurity/trivy | 확인 |
 | gitleaks | 시크릿 검사 | 8.30.1 (Docker zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f) | MIT (GitHub 표기) | https://github.com/gitleaks/gitleaks | 확인 |
+| k6 | 부하 시험 (T1) | 2.4.0 (sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276) | AGPL-3.0 (GitHub 표기). 고치지 않고 사용 | https://github.com/grafana/k6 | 확인 |

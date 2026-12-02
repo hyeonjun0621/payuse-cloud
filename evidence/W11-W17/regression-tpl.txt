@@ -1,0 +1,9 @@
+render checks passed
+ok: start -> web-1 (3s)
+ok: only web-1 holds VIP
+ok: web-1 HAProxy stopped -> web-2 (4s)
+ok: web-1 HAProxy restored -> web-1 (5s)
+ok: web-1 killed -> web-2 (2s)
+ok: 443 blocked for unlisted source
+ok: port 80 blocked for ops
+ALL TEMPLATE TESTS PASSED

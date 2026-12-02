@@ -1,0 +1,26 @@
+2026-12-02 로컬 Docker, 작은 크기. 측정값이 아님
+ok: k6 exit = 0
+ok: k6 requests 523
+ok: t1 exit = 0
+ok: t2 exit = 0
+ok: vacuum request
+ok: space returned 6044 -> 76 KiB
+ok: t3 exit = 0
+ok: t6start exit = 0
+ok: t6collect exit = 0
+ok: t4 exit = 0
+ok: t4 marks = stop_pressed stopped_seen start_pressed running_seen recovered 
+ok: t7 exit = 0
+ok: report exit = 0
+ok: damage time
+ok: rows restored = 68
+ok: grants and owner = t|f|payuse_owner
+ok: constraints = 5
+ok: link works after restore
+ok: result json
+ok: cache off = BYPASS BYPASS BYPASS BYPASS 
+ok: cache on = MISS HIT HIT HIT 
+ok: no metrics failure
+ok: billing matches
+MEASURE TOOLS PASSED
+ok: report calculations

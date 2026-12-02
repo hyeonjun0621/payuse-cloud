@@ -12,4 +12,4 @@ repo_ref       = "REPLACE_ME"
 
 # vpn_cidr             = "10.0.0.10/32"
 # data_count           = 2
-# enable_anti_affinity = true
+# enable_anti_affinity = false # 계정 권한이 없어 끔 (ISSUES F3)

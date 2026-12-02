@@ -83,9 +83,9 @@ variable "data_count" {
 }
 
 variable "enable_anti_affinity" {
-  description = "web끼리, data끼리 다른 물리 호스트에 두도록 요청한다"
+  description = "web끼리, data끼리 다른 물리 호스트에 두도록 요청한다. 계정에 listAffinityGroups 권한이 있어야 한다"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "ssh_public_key" {

@@ -45,7 +45,7 @@ nginx부터 node-exporter까지는 PC 메모리가 부족해 GitHub Actions(v0.1
 | libxml2 CVE-2026-6653 (CRITICAL, postgres) | 미조치. 수정 보류됨(fix_deferred). 앱은 PostgreSQL의 XML 기능을 쓰지 않고, 앱 계정은 DDL을 할 수 없음 |
 | gosu의 Go 표준 라이브러리 CVE-2025-68121 등 (CRITICAL 1, HIGH 25) | 미조치. 공식 이미지에 들어 있는 프로그램. 컨테이너 시작 때 root에서 postgres로 바꾸는 데만 쓰고 네트워크를 다루지 않음. 공식 이미지가 갱신되면 다이제스트를 바꿈 |
 | nginx의 libxml2 CVE-2026-6653 (CRITICAL) | 미조치. 검사 결과에 수정판 없음. 설정에서 XML·XSLT 모듈을 불러오지 않음 |
-| nginx의 libzstd1, seaweedfs·grafana의 openssl, Go 모듈 (수정판 있음) | **미조치. 사용자 결정 전.** 공식 이미지를 그대로 써서, 고친 공식 이미지가 나오면 다이제스트를 바꾸는 방식을 제안. 모니터링 도구는 127.0.0.1에서만 열림 |
+| nginx의 libzstd1, seaweedfs·grafana의 openssl, Go 모듈 (수정판 있음) | 미조치(2026-12-02 사용자 결정). Docker Hub에서 확인한 최신 태그가 이미 쓰는 것과 같음. SeaweedFS만 4.56이 있으나 측정 직전이라 4.54 유지(weed 프로그램은 0건). 모니터링 도구는 127.0.0.1에서만 열림 |
 | 나머지 수정판 없는 HIGH | 미조치. 수정판이 나오면 다이제스트를 갱신. PostgreSQL은 ufw와 pg_hba로 정해진 VM만 접속 |
 
 ## 4. 시크릿
