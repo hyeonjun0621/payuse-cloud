@@ -3,7 +3,8 @@
 # 1) 운영 DB를 건드리지 않고 복구용 인스턴스에서 먼저 확인 2) 훼손 3) 복구 4) 운영에 되살림
 # RPO = 훼손 시각 - 마지막으로 복구된 쓰기, RTO = 훼손 시각부터 서비스 쓰기 성공까지 (설계서 10장). 모두 DB 시계로 잰다.
 . "$(dirname "$0")/lib.sh"
-pit() { o "sudo docker exec -u postgres payuse-pitr psql -d payuse -Atqc \"$1\""; }
+# 원격 명령이 응답 없이 걸려도 끝없이 기다리지 않도록 시간 제한을 둔다(클라우드 T5 1차에서 멈춤).
+pit() { o "sudo timeout 60 docker exec -u postgres payuse-pitr psql -d payuse -Atqc \"$1\""; }
 trap 'o "touch $R/out/stop; sudo docker rm -fv payuse-pitr >/dev/null 2>&1" || true' EXIT
 restore_to() { # 시각: 복구용 인스턴스를 그 시각까지 되돌린다
   local i
@@ -16,6 +17,34 @@ restore_to() { # 시각: 복구용 인스턴스를 그 시각까지 되돌린다
   o "sudo docker logs --tail 20 payuse-pitr" >"$RUN/pitr-failed.log" 2>&1 || true
   return 1
 }
+
+# 훼손 뒤 멈췄을 때 표를 되살리고 정리만 한다(측정값은 남기지 않음): REPAIR=evidence/T5/…-pitr bash tests/measure/t5.sh
+# 복구용 인스턴스는 멈출 때 지워지므로 base 백업과 WAL로 다시 만든다. RPO·RTO는 깨끗한 새 실행으로 잰다.
+if [ -n "${REPAIR:-}" ]; then
+  RUN="$REPAIR"
+  D="$(sed -n 's/^damage=//p' "$RUN/damage.txt" 2>/dev/null | head -n1)"
+  [ -n "$D" ] || stop "no damage time in $RUN/damage.txt"
+  P="$(primary)" || stop "no primary"
+  o "touch $R/out/stop" || true
+  if [ "$(pgq "$P" "select to_regclass('public.share_links') is null")" = t ]; then
+    B="$(o 'sudo docker exec payuse-ops-wal-1 sh -c "ls /backup/base | tail -n1"')"
+    [ -n "$B" ] || stop "no base backup"
+    say "훼손 직전($D)으로 복구용 인스턴스를 다시 만듭니다"
+    restore_to "$D" || stop "recovery failed. $RUN/pitr-failed.log 를 전달하세요(표가 아직 없음)"
+    rows="$(pit "select count(*), max(created_at) from share_links")" || stop "cannot read recovered table"
+    echo "repair_recovered_rows_and_last=$rows" | tee -a "$RUN/repair.txt"
+    o 'sudo timeout 300 docker exec -u postgres payuse-pitr pg_dump -d payuse -t share_links' | vm "$P" 'sudo timeout 300 docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction' >"$RUN/repair-restore.log" 2>&1 || stop "restore failed. $RUN/repair-restore.log 를 전달하세요"
+  else
+    say "share_links 표가 이미 있습니다. 되살리기는 건너뜁니다"
+  fi
+  pgq "$P" "select 'rows', count(*) from share_links" | tee -a "$RUN/repair.txt"
+  pgq "$P" "select 'grants', has_table_privilege('payuse_app','share_links','SELECT,INSERT,UPDATE,DELETE'), tableowner from pg_tables where tablename='share_links'" | tee -a "$RUN/repair.txt"
+  python tests/cloud/smoke.py "$PUB" | tee "$RUN/repair-smoke.txt" || stop "smoke failed. 전달하세요"
+  purge
+  mv "$RUN" "$RUN-stopped"
+  echo "T5 REPAIRED: $RUN-stopped (측정값 아님). 이제 bash tests/measure/t5.sh 로 처음부터 다시 잽니다"
+  exit 0
+fi
 
 precheck 1000000
 P="$(primary)"
@@ -57,7 +86,7 @@ rows="$(pit "select count(*), max(created_at) from share_links")"
 echo "recovered_rows_and_last=$rows" | tee -a "$RUN/damage.txt"
 
 say "4) 운영에 되살림"
-o 'sudo docker exec -u postgres payuse-pitr pg_dump -d payuse -t share_links' | vm "$P" 'sudo docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction' >"$RUN/restore.log" 2>&1 || stop "restore failed. $RUN/restore.log 를 전달하세요"
+o 'sudo timeout 300 docker exec -u postgres payuse-pitr pg_dump -d payuse -t share_links' | vm "$P" 'sudo timeout 300 docker exec -i -u postgres payuse-data-pg-1 psql -d payuse -q -v ON_ERROR_STOP=1 --single-transaction' >"$RUN/restore.log" 2>&1 || stop "restore failed. $RUN/restore.log 를 전달하세요"
 mark restored
 W=""
 for i in $(seq 1 120); do
