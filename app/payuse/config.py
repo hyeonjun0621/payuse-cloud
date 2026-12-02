@@ -27,6 +27,7 @@ INTERNAL_KEY = os.environ["INTERNAL_KEY"]
 if len(JWT_SECRET) < 32 or len(INTERNAL_KEY) < 32:
     raise RuntimeError("JWT_SECRET and INTERNAL_KEY must be at least 32 characters")
 JWT_SECONDS = 3600
+JWT_LEEWAY_SECONDS = 5  # 서버 사이 시계 차이 허용. 만료도 이만큼 늦게 판정한다
 
 MAX_FILE = _int("MAX_FILE", 100_000_000)
 UPLOAD_CONCURRENCY = _int("UPLOAD_CONCURRENCY", 10)

@@ -1,0 +1,90 @@
+{
+ "start": "2026-12-02T15:53:08+09:00",
+ "end": "2026-12-02T15:58:06+09:00",
+ "start_epoch": 1796194388,
+ "end_epoch": 1796194686,
+ "tool_commit": "295a619fffb8445f05f11f1301246684738c545f",
+ "settings": {
+  "case": "billing",
+  "sizes": [
+   1000,
+   100000,
+   1000000,
+   10000000
+  ],
+  "aborted": "10 x 1 MB of 10 MB"
+ },
+ "nodes": {
+  "web-1": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.4 295a619fffb8445f05f11f1301246684738c545f",
+   "vcpu": 2,
+   "memory_kb": 4008976,
+   "vip": true,
+   "clock_minus_pc_ms": 630,
+   "clock_error_ms": 770
+  },
+  "web-2": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.4 295a619fffb8445f05f11f1301246684738c545f",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "clock_minus_pc_ms": 748,
+   "clock_error_ms": 887
+  },
+  "data-1": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.4 295a619fffb8445f05f11f1301246684738c545f",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "primary",
+   "clock_minus_pc_ms": 498,
+   "clock_error_ms": 679
+  },
+  "data-2": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.4 295a619fffb8445f05f11f1301246684738c545f",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "standby",
+   "clock_minus_pc_ms": 590,
+   "clock_error_ms": 782
+  },
+  "ops": {
+   "containers": [
+    "payuse-ops-blackbox-1",
+    "payuse-ops-exporter-1",
+    "payuse-ops-grafana-1",
+    "payuse-ops-master-1",
+    "payuse-ops-node-1",
+    "payuse-ops-prometheus-1",
+    "payuse-ops-wal-1"
+   ],
+   "version": "v0.1.4 295a619fffb8445f05f11f1301246684738c545f",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "clock_minus_pc_ms": 328,
+   "clock_error_ms": 477
+  }
+ }
+}

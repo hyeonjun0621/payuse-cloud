@@ -101,7 +101,8 @@
 | T1~T8 스크립트 | 작성. T1·T2·T3(부하)·T6·T7과 표 만들기는 SSH·systemd를 흉내 낸 로컬 Docker에서 통과 | evidence/W11-W17/measure-test.txt |
 | T4, T5 | T4 data-2 순서(VM은 멈추지 않음), 중단 시간 계산, 표 삭제·복원 SQL은 로컬에서 통과. **실제 VM 정지, 승격·재합류, T5 전체 순서는 실행하지 않음** | 같음 |
 | 기존 시험 | 앱, 배포 통합(95개), 템플릿 다시 통과 | evidence/W11-W17 |
-| 시작 전 확인 | 문법만 확인. 실제 VM에서 실행 전 | tests/measure/lib.sh |
+| 시작 전 확인 | v0.1.4 클라우드에서 4번 통과(내 서버, 디스크, 4.5 GB, 복제, 알림) | evidence/superseded/v0.1.4 |
+| v0.1.4 1차 측정 | T8·T7·T1 1회 후 T1 2번째 준비에서 401로 중단. web 사이 시계 차이로 JWT `iat` 거절(앱 버그). v0.1.5에서 고치고 처음부터 다시 잼 | ISSUES L11, evidence/superseded/v0.1.4 |
 | 배포 변경 | nginx `CACHE_OFF`(기본 0), 대시보드 현재 값, 안티 어피니티 기본 끔. 새 태그 배포 전 | ISSUES L3, L10 |
 
 ### W6 세부

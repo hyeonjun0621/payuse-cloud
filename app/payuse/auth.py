@@ -72,7 +72,9 @@ async def principal(request: Request) -> Principal:
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(401, "authentication required")
     try:
-        claims = jwt.decode(token, config.JWT_SECRET, algorithms=["HS256"], options={"require": ["exp", "sub"]})
+        # web 두 대가 번갈아 받으므로 서버 시계가 조금 달라도 방금 발급한 토큰을 받는다(iat가 미래라는 오류 방지).
+        claims = jwt.decode(token, config.JWT_SECRET, algorithms=["HS256"], options={"require": ["exp", "sub"]},
+                            leeway=config.JWT_LEEWAY_SECONDS)
         user_id = uuid.UUID(claims["sub"])
         team_id = uuid.UUID(claims["team"]) if claims.get("team") else None
     except (jwt.PyJWTError, ValueError):
