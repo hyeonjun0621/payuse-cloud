@@ -1,0 +1,24 @@
+ok   ops setup: ready textfile version versions.txt v0.1.7 f0a69d1b21163 
+ok   ops containers: 7
+ok   data-1 setup: ready textfile version versions.txt v0.1.7 f0a69d1b21163 
+ok   data-1 containers: 4
+ok   data-2 setup: ready textfile version versions.txt v0.1.7 f0a69d1b21163 
+ok   data-2 containers: 4
+ok   web-1 setup: ready textfile version versions.txt v0.1.7 f0a69d1b21163 
+ok   web-1 containers: 4
+ok   web-2 setup: ready textfile version versions.txt v0.1.7 f0a69d1b21163 
+ok   web-2 containers: 4
+     web-1 haproxy keepalived vip: active active 1 
+     web-2 haproxy keepalived vip: active active 0 
+     data-1 in_recovery=t
+     data-2 in_recovery=f
+ok   one primary: data-2
+     pg_receivewal streaming lag_bytes=0 lag=00:00:00.009335
+     walreceiver streaming lag_bytes=0 lag=00:00:00.003555
+ok   standby and WAL receiver streaming
+ok   slots healthy
+ok   schema 0002
+     volume 2 copies=2
+ok   every volume has 2 copies
+ok   readyz from outside
+HEALTH OK

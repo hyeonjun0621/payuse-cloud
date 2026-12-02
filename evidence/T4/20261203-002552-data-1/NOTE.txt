@@ -1,0 +1,10 @@
+진행 기록 (marks.csv 기준, stop_pressed = 0초)
+
+- +572.4s start_pressed: 콘솔에서 Start를 눌렀으나 data-1이 Destroyed 상태라 시작 실패
+  ("Cannot start VM instance ... in Destroyed state"). 사용자가 Recover한 뒤 다시 Start했다.
+  실제로 Start가 성공한 시각은 기록되지 않았고, running_seen(+805.4s)은 그 뒤 Running을 본 시각이다.
+- data-1이 Destroyed가 된 경위는 사용자 확인 대기.
+- +805.4s 이후: data-1 DB는 상대가 Primary인 것을 보고 격리(fenced)됨. t4.sh가 상태 파일의
+  "fenced 시각" 형식을 실패로 잘못 판정해 멈췄고(ai-log 45), 요청 기록(probe)도 이때 끝났다(+1186s).
+- resumed가 두 번인 것은 RESUME 실행 기록이다. 이어서 REJOIN으로 data-1을 새 Standby로 다시 복제했다(+2311.6s).
+- 중단 시간은 요청 기록으로만 계산하므로 위 일로 바뀌지 않는다. 업로드 중단 820.6초에는 Destroyed 처리로 늦어진 시간이 들어 있다.
