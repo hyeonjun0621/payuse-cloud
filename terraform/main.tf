@@ -34,6 +34,8 @@ module "bootstrap" {
   jwt_secret     = var.jwt_secret
   repo_url       = var.repo_url
   repo_ref       = var.repo_ref
+  meter_to_ops   = var.meter_to_ops
+  s4_hardening   = var.s4_hardening
 }
 
 module "compute" {

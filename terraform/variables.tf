@@ -82,6 +82,18 @@ variable "data_count" {
   }
 }
 
+variable "meter_to_ops" {
+  description = "S1 개선: nginx 계량 로그를 ops에도 실시간으로 보내 ops에서 한 번 더 수집한다 (같은 request_id라 중복 과금 없음)"
+  type        = bool
+  default     = false
+}
+
+variable "s4_hardening" {
+  description = "S4 개선: 링크 기본 만료 7일, 링크 속도 제한, 새 팀 다운로드 상한, ufw 나가는 허용 목록 차단. false면 허용 목록 밖은 허용하고 기록만 한다"
+  type        = bool
+  default     = false
+}
+
 variable "enable_anti_affinity" {
   description = "web끼리, data끼리 다른 물리 호스트에 두도록 요청한다. 계정에 listAffinityGroups 권한이 있어야 한다"
   type        = bool

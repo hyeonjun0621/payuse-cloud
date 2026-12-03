@@ -33,8 +33,7 @@
      },
      "expr": "avg_over_time(probe_success{job=\"vip\"}[24h])",
      "legendFormat": "",
-     "instant": true,
-     "range": false
+     "instant": true
     }
    ],
    "fieldConfig": {
@@ -86,8 +85,7 @@
      },
      "expr": "payuse:list_p95_seconds:5m",
      "legendFormat": "",
-     "instant": true,
-     "range": false
+     "instant": true
     }
    ],
    "fieldConfig": {
@@ -135,8 +133,7 @@
      },
      "expr": "payuse_db_replication_lag_seconds",
      "legendFormat": "",
-     "instant": true,
-     "range": false
+     "instant": true
     }
    ],
    "fieldConfig": {
@@ -183,8 +180,7 @@
      },
      "expr": "payuse_volume_servers",
      "legendFormat": "",
-     "instant": true,
-     "range": false
+     "instant": true
     }
    ],
    "fieldConfig": {
@@ -610,7 +606,27 @@
       "uid": "prometheus"
      },
      "expr": "increase(payuse_ufw_block_total[5m])",
-     "legendFormat": "{{node}}",
+     "legendFormat": "{{node}} 전체",
+     "instant": false
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "increase(payuse_ufw_out_block_total[5m])",
+     "legendFormat": "{{node}} 나감 차단",
+     "instant": false
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "increase(payuse_ufw_out_unlisted_total[5m])",
+     "legendFormat": "{{node}} 나감 목록 밖(기록만)",
      "instant": false
     }
    ],

@@ -63,6 +63,63 @@ services:
       PG_MONITOR_PASSWORD: ${PG_MONITOR_PASSWORD}
     mem_limit: 96m
 
+  # S1 개선 (meter_to_ops, COMPOSE_PROFILES=relay): web의 nginx가 UDP로 보낸 계량 로그를 web별 파일로 받고,
+  # web마다 수집기를 하나씩 더 돌린다. request_id 기본키라 web의 수집기와 겹쳐도 한 번만 과금된다.
+  relay:
+    <<: *common
+    restart: always
+    build: ../app
+    image: payuse-app
+    profiles: [relay]
+    command: ["python", "-m", "payuse.relay"]
+    environment:
+      RELAY_LISTEN: ${NODE_IP}:5140
+      RELAY_SOURCES: ${WEB_IPS}
+    volumes: ["ship:/ship"]
+    mem_limit: 64m
+
+  meter-web-1:
+    <<: *common
+    restart: always
+    image: payuse-app
+    pull_policy: never
+    profiles: [relay]
+    command: ["python", "-m", "payuse.meter"]
+    environment:
+      DB_HOSTS: ${DATA_DB_CSV}
+      DB_PASSWORD: ${PG_APP_PASSWORD:-}
+      WEED_MASTERS: ${MASTERS}
+      # 수집기는 토큰을 만들거나 검사하지 않는다. 설정 모듈이 값을 요구해서 넣는 자리 값이다.
+      JWT_SECRET: unused-by-the-meter-on-ops-placeholder
+      INTERNAL_KEY: unused-by-the-meter-on-ops-placeholder
+      METER_NODE: ops-web-1
+      METER_LISTEN: 127.0.0.1:9104
+      METER_LOG_DIR: /ship/${WEB_1_IP}
+    volumes: ["ship:/ship:ro"]
+    depends_on: [relay]
+    mem_limit: 128m
+
+  meter-web-2:
+    <<: *common
+    restart: always
+    image: payuse-app
+    pull_policy: never
+    profiles: [relay]
+    command: ["python", "-m", "payuse.meter"]
+    environment:
+      DB_HOSTS: ${DATA_DB_CSV}
+      DB_PASSWORD: ${PG_APP_PASSWORD:-}
+      WEED_MASTERS: ${MASTERS}
+      # 수집기는 토큰을 만들거나 검사하지 않는다. 설정 모듈이 값을 요구해서 넣는 자리 값이다.
+      JWT_SECRET: unused-by-the-meter-on-ops-placeholder
+      INTERNAL_KEY: unused-by-the-meter-on-ops-placeholder
+      METER_NODE: ops-web-2
+      METER_LISTEN: 127.0.0.1:9105
+      METER_LOG_DIR: /ship/${WEB_2_IP}
+    volumes: ["ship:/ship:ro"]
+    depends_on: [relay]
+    mem_limit: 128m
+
   blackbox:
     <<: *common
     restart: always
@@ -120,6 +177,7 @@ services:
     mem_limit: 64m
 
 volumes:
+  ship:
   master:
   backup:
   prometheus:

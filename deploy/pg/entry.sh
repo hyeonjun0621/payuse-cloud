@@ -31,6 +31,8 @@ write_hba() {
     echo "local all postgres peer"
     for h in 127.0.0.1 $DATA_IPS; do echo "host payuse payuse_owner $h/32 scram-sha-256"; done
     for h in $WEB_IPS; do echo "host payuse payuse_app $h/32 scram-sha-256"; done
+    # S1 개선: ops의 계량 수집기 (meter_to_ops)
+    if [ "${METER_RELAY:-0}" = 1 ]; then echo "host payuse payuse_app $OPS_IP/32 scram-sha-256"; fi
     echo "host payuse payuse_monitor $OPS_IP/32 scram-sha-256"
     for h in $DATA_IPS $OPS_IP; do
       echo "host payuse payuse_repl $h/32 scram-sha-256"

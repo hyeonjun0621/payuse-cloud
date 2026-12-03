@@ -16,6 +16,7 @@ tests:
       - { series: 'payuse_list_seconds_bucket{le="0.3"}', values: "0+100x40" }
       - { series: 'payuse_list_seconds_bucket{le="+Inf"}', values: "0+100x40" }
       - { series: 'payuse_ufw_block_total{node="web-1"}', values: "5x40" }
+      - { series: 'payuse_ufw_out_block_total{node="web-1"}', values: "0x40" }
       - { series: 'up{job="node"}', values: "1x40" }
     alert_rule_test:
       - { eval_time: 10m, alertname: Availability, exp_alerts: [] }
@@ -28,6 +29,7 @@ tests:
       - { eval_time: 10m, alertname: MeterDelay, exp_alerts: [] }
       - { eval_time: 10m, alertname: LinkAbuse, exp_alerts: [] }
       - { eval_time: 10m, alertname: UfwBlocks, exp_alerts: [] }
+      - { eval_time: 10m, alertname: UfwOutBlocks, exp_alerts: [] }
       - { eval_time: 10m, alertname: TargetDown, exp_alerts: [] }
   - name: 장애
     interval: 15s
@@ -44,6 +46,7 @@ tests:
       - { series: 'payuse_list_seconds_bucket{le="0.5"}', values: "0+100x41" }
       - { series: 'payuse_list_seconds_bucket{le="+Inf"}', values: "0+100x41" }
       - { series: 'payuse_ufw_block_total{node="web-1"}', values: "0+5x41" }
+      - { series: 'payuse_ufw_out_block_total{node="web-1"}', values: "0x20 1x21" }
       - { series: 'up{job="node",node="ops"}', values: "0x41" }
       - { series: 'node_filesystem_avail_bytes{mountpoint="/",fstype="ext4",node="ops"}', values: "19x41" }
       - { series: 'node_filesystem_size_bytes{mountpoint="/",fstype="ext4",node="ops"}', values: "100x41" }
@@ -75,6 +78,9 @@ tests:
       - eval_time: 6m
         alertname: UfwBlocks
         exp_alerts: [{ exp_labels: { severity: warning, node: web-1 }, exp_annotations: { summary: "ufw 차단이 5분에 20건 초과 (임시 기준)" } }]
+      - eval_time: 6m
+        alertname: UfwOutBlocks
+        exp_alerts: [{ exp_labels: { severity: warning, node: web-1 }, exp_annotations: { summary: "나가는 허용 목록 밖으로의 연결이 막힘" } }]
       - eval_time: 6m
         alertname: TargetDown
         exp_alerts: [{ exp_labels: { severity: warning, job: node, node: ops }, exp_annotations: { summary: "지표를 받을 수 없음" } }]

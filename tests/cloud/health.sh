@@ -6,8 +6,12 @@ cd "$(dirname "$0")/../.." || exit 1
 fail=0
 ok() { echo "ok   $*"; }
 bad() { echo "FAIL $*"; fail=1; }
-declare -A WANT=([web-1]=4 [web-2]=4 [data-1]=4 [data-2]=4 [ops]=7)
-for n in ops data-1 data-2 web-1 web-2; do
+declare -A WANT=([web-1]=4 [web-2]=4 [data-1]=4 [data-2]=4 [data-3]=2 [ops]=7)
+nodes="ops data-1 data-2 web-1 web-2"
+# S1 개선 뒤: data-3(volume, node exporter), ops 계량 중계(relay와 수집기 2개)
+if terraform -chdir=terraform output -json private_ips 2>/dev/null | grep -q '"data-3"'; then nodes="$nodes data-3"; fi
+if [ "$(ops 'grep -c relay /etc/payuse/node.env' </dev/null 2>/dev/null | tr -d '\r')" = 1 ]; then WANT[ops]=10; fi
+for n in $nodes; do
   # 설치가 끝날 때까지 30초마다 짧게 확인한다. 오래 조용히 기다리는 연결을 만들지 않는다.
   st=""
   for i in $(seq 1 "${WAIT_TRIES:-60}"); do

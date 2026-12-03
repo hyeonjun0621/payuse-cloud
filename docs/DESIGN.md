@@ -110,13 +110,13 @@ web과 data의 SSH는 ops를 거친다. Grafana와 DB는 공용 포트를 열지
 | ops | 22 | 라우터에서 들어온 VPN 요청 |
 | web | 9102 (계량 수집기 지표) [B5][K6] | ops |
 | ops | Prometheus 9090, Grafana 3000, blackbox 9115, exporter 9103은 127.0.0.1에만 엶 [K7] | - |
-| ops | 계량 로그 수신. 방법과 포트는 S1 개선 때 설계 [B6] | web |
+| ops | UDP 5140 계량 로그 수신 (S1 개선 `meter_to_ops`, scenarios/S1 5.2) [B6] | web |
 
 PC는 10.8.0.x를 받지만 Solid Cloud에는 VPN 사용자가 모두 10.0.0.10으로 보인다고 안내받았다. VPN 사용자끼리는 IP로 구분할 수 없다 [F1]. 포워딩 후 출발지 IP는 보존된다(G1에서 443과 2201 확인). 따라서 라우터 방화벽과 ufw가 모두 이 주소만 허용한다. Docker가 공개한 포트는 ufw를 우회할 수 있으므로 host 네트워크나 내부 IP 바인딩을 쓰고, 다른 VM에서 포트 검사로 확인한다.
 
 ### 3.3 나가는 경로
 
-UDP 53, TCP 80, TCP 443만 허용한다. NTP는 UDP 123을 추가한다. 이 규칙은 라우터를 지나는 통신에만 적용되며, VM 사이 통신은 ufw로만 막을 수 있다.
+UDP 53, TCP 80, TCP 443만 허용한다. NTP는 UDP 123을 추가한다. 이 규칙은 라우터를 지나는 통신에만 적용되며, VM 사이 통신은 ufw로만 막을 수 있다. VM별 ufw 나가는 허용 목록은 S4 개선(`s4_hardening`)에서 차단으로 바꾸며, 그 전에는 목록 밖 연결을 허용하고 기록만 한다(scenarios/S4 5장).
 
 ## 4. 구성 요소
 

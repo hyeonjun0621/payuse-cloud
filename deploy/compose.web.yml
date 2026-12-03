@@ -59,6 +59,7 @@ services:
       - ../config/nginx/payuse.conf.template:/etc/nginx/templates/default.conf.template:ro
       - log:/var/log/payuse
       - cache:/var/cache/nginx
+      - ${PAYUSE_ETC:-/etc/payuse}/nginx-ship:/etc/nginx/payuse-ship:ro
     mem_limit: 512m
 
   # CPU, 메모리, 디스크와 ufw 차단 건수. 로컬 시험에서는 켜지 않는다 (COMPOSE_PROFILES).

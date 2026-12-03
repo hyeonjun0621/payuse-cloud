@@ -4,6 +4,7 @@
 terraform console만 쓰며 plan/apply와 자격증명이 필요 없다.
 """
 import base64
+import os
 import hashlib
 import json
 import pathlib
@@ -39,7 +40,9 @@ def main():
 
     # 값이 필요한 VM에만 있어야 하고, 계산의 원래 값은 어디에도 없어야 한다.
     web, db = {"web-1", "web-2"}, {"data-1", "data-2"}
-    where = {"TESTonly": web, secret("owner"): {"data-1"}, secret("app"): web | {"data-1"}, secret("repl"): db | {"ops"}, secret("monitor"): {"data-1", "ops"},
+    relay = os.environ.get("TF_VAR_meter_to_ops") == "true"
+    hard = os.environ.get("TF_VAR_s4_hardening") == "true"
+    where = {"TESTonly": web, secret("owner"): {"data-1"}, secret("app"): web | {"data-1"} | ({"ops"} if relay else set()), secret("repl"): db | {"ops"}, secret("monitor"): {"data-1", "ops"},
              secret("jwt", "TEST-jwt-not-real"): web, secret("internal", "TEST-jwt-not-real"): web,
              "TEST-db-not-real": set(), "TEST-jwt-not-real": set()}
     for value, expected in where.items():
@@ -48,6 +51,14 @@ def main():
     assert 'COMPOSE_PROFILES="node"' in decoded["data-3"] and "PG_ROLE" not in decoded["data-3"]
     assert 'COMPOSE_PROFILES="db,migrate,node"' in decoded["data-1"]
     assert all("\r" not in d for d in decoded.values()), "CRLF in embedded file"
+    # 개선 단계 설정 (S1 meter_to_ops, S4 s4_hardening)
+    profiles = re.search(r'COMPOSE_PROFILES="([^"]*)"', decoded["ops"]).group(1)
+    assert ("relay" in profiles.split(",")) == relay, profiles
+    assert all(("syslog:server=192.168.10.31:5140" in decoded[n]) == relay for n in web)
+    assert ("5140/udp 192.168.10.11" in decoded["ops"]) == relay
+    assert all(("mode deny" if hard else "mode log") in decoded[n] for n in data)
+    assert all(('LINK_DEFAULT_DAYS="7"' in decoded[n]) == hard for n in web)
+    assert "LINK_DEFAULT_DAYS" not in decoded["data-1"] + decoded["ops"]
     print("render checks passed")
 
 

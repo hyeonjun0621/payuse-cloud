@@ -12,4 +12,6 @@ repo_ref       = "REPLACE_ME"
 
 # vpn_cidr             = "10.0.0.10/32"
 # data_count           = 2
+# meter_to_ops         = false # S1 개선 때 true
+# s4_hardening         = false # S4 개선 때 true
 # enable_anti_affinity = false # 계정 권한이 없어 끔 (ISSUES F3)

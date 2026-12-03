@@ -49,6 +49,8 @@ server {
     # 오류 로그에는 요청 주소가 그대로 남으므로 공유 경로에서는 끈다(아래).
     error_log /dev/stderr error;
     access_log ${ACCESS_LOG} payuse;
+    # S1 개선: 같은 줄을 ops로도 보낸다 (meter_to_ops). 파일이 없거나 주석뿐이면 아무 일도 하지 않는다.
+    include /etc/nginx/payuse-ship/*.conf;
 
     set $share_team "";
     set $share_link "";

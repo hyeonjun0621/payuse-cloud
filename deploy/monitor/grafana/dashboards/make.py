@@ -35,7 +35,7 @@ add("응답 코드별 요청", [("sum by (class) (rate(payuse_responses_total[5m
 add("Primary 수와 Standby 수", [("payuse_db_primaries", "primary"), ("payuse_db_replicas", "standby"), ("payuse_db_wal_receivers", "WAL 수신")])
 add("계량 수집 후 경과 시간", [("payuse_meter_age_seconds", "{{node}}")], unit="s")
 add("링크별 분당 다운로드 상위 5개", [("payuse_link_downloads_per_minute", "{{rank}}위")])
-add("ufw 차단 (5분)", [("increase(payuse_ufw_block_total[5m])", "{{node}}")])
+add("ufw 차단 (5분)", [("increase(payuse_ufw_block_total[5m])", "{{node}} 전체"), ("increase(payuse_ufw_out_block_total[5m])", "{{node}} 나감 차단"), ("increase(payuse_ufw_out_unlisted_total[5m])", "{{node}} 나감 목록 밖(기록만)")])
 add("CPU 사용률", [('1 - avg by (node) (rate(node_cpu_seconds_total{mode="idle"}[2m]))', "{{node}}")], unit="percentunit")
 add("메모리 사용률", [("1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes", "{{node}}")], unit="percentunit")
 add("디스크 사용률", [('1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}', "{{node}}")], unit="percentunit")

@@ -3,6 +3,17 @@ locals {
   cidr = "192.168.10.0/24"
 }
 
+# 개선 단계 설정은 TF_VAR_meter_to_ops, TF_VAR_s4_hardening 환경 변수로 켠다.
+variable "meter_to_ops" {
+  type    = bool
+  default = false
+}
+
+variable "s4_hardening" {
+  type    = bool
+  default = false
+}
+
 module "bootstrap" {
   source = "../../../terraform/modules/bootstrap"
 
@@ -17,4 +28,6 @@ module "bootstrap" {
   jwt_secret     = format("TEST-%s-not-real", "jwt")
   repo_url       = "https://github.com/example/example"
   repo_ref       = "v0.0.1"
+  meter_to_ops   = var.meter_to_ops
+  s4_hardening   = var.s4_hardening
 }

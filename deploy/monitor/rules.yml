@@ -54,6 +54,11 @@ groups:
         expr: increase(payuse_ufw_block_total[5m]) > 20
         labels: { severity: warning }
         annotations: { summary: "ufw 차단이 5분에 20건 초과 (임시 기준)" }
+      # S4 개선: 나가는 허용 목록 밖은 평소 0건이어야 하므로 1건이라도 막히면 알린다.
+      - alert: UfwOutBlocks
+        expr: increase(payuse_ufw_out_block_total[5m]) > 0
+        labels: { severity: warning }
+        annotations: { summary: "나가는 허용 목록 밖으로의 연결이 막힘" }
       - alert: DiskUsage
         expr: 1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} > 0.8
         for: 2m

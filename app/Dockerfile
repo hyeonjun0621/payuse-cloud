@@ -11,7 +11,9 @@ RUN timeout 400 pip install --no-cache-dir --timeout 20 --retries 5 -r requireme
 COPY alembic.ini .
 COPY migrations migrations
 COPY payuse payuse
-RUN useradd --system --uid 10001 --no-create-home payuse
+RUN useradd --system --uid 10001 --no-create-home payuse \
+    # ops의 계량 중계(S1 개선)가 쓰는 폴더. 이름 있는 볼륨은 처음 붙을 때 이 소유자를 물려받는다.
+    && install -d -o payuse -g payuse -m 0755 /ship
 USER payuse
 
 # 접근 로그를 끈다. 공유 토큰과 요청 주소가 로그에 남지 않게 하고, 계량은 nginx 로그로 한다.

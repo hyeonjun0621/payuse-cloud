@@ -22,8 +22,8 @@
 | 2. 파일 API (W6) | **로컬 시험 통과** (계량 포함 61개, 건너뜀 없음) | evidence/W8/local-test.txt, `bash tests/local/run.sh` |
 | 3. 이중화, 배포 (W4, W5, W7, W10, G2, G3) | **G2, G3 통과** | evidence/G2, G3, W4-W7 |
 | 4. 계량, 모니터링, 정책 (W8, W9, W13, G4) | **로컬 시험 통과** (계량, 알림 규칙, 알림 1건, 정책 11개). **G4 통과** (2026-12-02) | evidence/G4, W8, W13, docs/security-scan.md |
-| 5. 측정 (W11, W12, W17, G5) | **진행 중**. T1~T5, T7, T8 완료. T6(24시간) 남음 | docs/measurements.md, docs/bottleneck.md |
-| 6. 시나리오 (W14, W15, G6) | 시작 전 | - |
+| 5. 측정 (W11, W12, W17, G5) | **진행 중**. T1~T5, T7, T8 완료. T6(24시간) 2026-12-03 03:32 시작, 12-04 03:32쯤 끝남 | docs/measurements.md, docs/bottleneck.md |
+| 6. 시나리오 (W14, W15, G6) | **설계 확정** (2026-12-03, 추천안대로). 개선 코드와 실행 스크립트 작성, 로컬 시험 통과(템플릿, 배포 통합 RELAY=1, 알림 규칙, 단위, Trivy 설정, 시크릿). 클라우드 실행은 T6 뒤. 결정(2026-12-03, 추천안): S4 대량 다운로드 상한 1,200회·12 GB·10분, 계량 수신은 앱 수신기(relay.py). 확인 대기: 계정 한도(8 vCPU, 16 GiB, 120 GiB) | scenarios/S1, scenarios/S4, evidence/S4/leak-test-local |
 | 7. 리포트, 제출 (W16, G7) | 시작 전 | - |
 
 ### W1 세부

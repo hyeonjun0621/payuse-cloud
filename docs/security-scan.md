@@ -18,7 +18,7 @@
 
 | 파일 | 항목 | 조치 |
 |---|---|---|
-| app/Dockerfile | DS-0026 HEALTHCHECK 없음 (LOW) | 미조치. 하나의 이미지를 API, 수집기, exporter가 함께 써 공통 검사가 없다. API는 HAProxy의 `/readyz`, 나머지는 지표로 확인 |
+| app/Dockerfile | DS-0026 HEALTHCHECK 없음 (LOW). S1 개선으로 `/ship` 폴더를 추가한 뒤 다시 검사해도 같은 1건 (2026-12-03, evidence/S1/trivy-config-app.txt) | 미조치. 하나의 이미지를 API, 수집기, exporter가 함께 써 공통 검사가 없다. API는 HAProxy의 `/readyz`, 나머지는 지표로 확인 |
 | tests/*/Dockerfile | DS-0002 root 사용 (HIGH), DS-0026 (LOW) | 미조치. 배포하지 않는 시험 전용 이미지. 템플릿 시험은 ufw와 VRRP에 root가 필요 |
 
 ## 3. 이미지 (HIGH, CRITICAL)

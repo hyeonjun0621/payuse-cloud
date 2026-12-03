@@ -12,7 +12,7 @@ jobs:
           git clone -q "https://github.com/$GITHUB_REPOSITORY" src
           git -C src checkout -q "$GITHUB_SHA"
       - name: unit tests
-        run: python3 src/tests/unit/test_metering.py && python3 src/tests/unit/test_report.py && python3 src/tests/measure/mask_check.py
+        run: python3 src/tests/unit/test_metering.py && python3 src/tests/unit/test_relay.py && python3 src/tests/unit/test_report.py && python3 src/tests/measure/mask_check.py
       - name: policy examples
         run: bash src/policy/run.sh
       - name: alert rules

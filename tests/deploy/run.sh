@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 배포 파일 통합 시험. Git Bash: bash tests/deploy/run.sh
 # VM마다 같은 IP를 가진 컨테이너를 두고, 실제 deploy/compose.*.yml을 그 네트워크에서 실행한다.
-# KEEP=1이면 끝난 뒤 남긴다. CloudStack, systemd, VIP는 시험하지 않는다 (tests/templates, G2-G3 절차서).
+# KEEP=1이면 끝난 뒤 남긴다. RELAY=1이면 S1 개선(meter_to_ops)을 켜고 ops 중계까지 시험한다. CloudStack, systemd, VIP는 시험하지 않는다 (tests/templates, G2-G3 절차서).
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
@@ -34,10 +34,12 @@ smoke() { d run --rm --network "$net" -v "$(host "$root/tests/cloud"):/t:ro" -v 
 
 docker version >/dev/null 2>&1 || { echo "Docker is not answering"; trap - EXIT; exit 1; }
 echo "== prepare"
+[ "${RELAY:-0}" = 1 ] && export TF_VAR_meter_to_ops=true
 python "$(host "$root/tests/templates/render.py")" "$(host "$out/ud")" >/dev/null || exit 1
 python "$(host "$here/prepare.py")" "$(host "$out/ud")" "$(host "$out/etc")" || exit 1
 # 시험하는 PC의 루트를 마운트하지 않도록 node exporter만 끈다.
 sed -i 's/,node"/"/; s/COMPOSE_PROFILES="node"/COMPOSE_PROFILES=""/' "$out"/etc/*/node.env
+[ "${RELAY:-0}" = 1 ] && sed -i 's/METER_RELAY="0"/METER_RELAY="1"/' "$out"/etc/*/node.env # render가 이미 1로 만든다(확인용)
 PAYUSE_ETC="$out/etc/ops" bash "$root/deploy/ops.sh" render || exit 1
 docker build -q -t payuse-template-test "$(host "$root/tests/templates")" >/dev/null || exit 1
 docker network create --subnet 192.168.10.0/24 --gateway 192.168.10.1 "$net" >/dev/null || exit 1
@@ -85,7 +87,21 @@ d exec pd-web-1-nginx-1 grep -qE '/s/[A-Za-z0-9_-]{20,}' /var/log/payuse/access.
 docker logs payuse-d-ha-web-1 2>&1 | grep -qE '/s/[A-Za-z0-9_-]{20,}' && bad "token in HAProxy output" || ok "no token in HAProxy output"
 metered() { [ "$(pg data-1 "select count(*) from usage_download where bytes > 0")" -ge 20 ]; }
 try 90 "both collectors metered downloads" metered
-eq "collector nodes" "$(pg data-1 "select string_agg(node, ',' order by node) from meter_positions where log_id='heartbeat'")" "web-1,web-2"
+if [ "${RELAY:-0}" = 1 ]; then
+  nodes_ok() { [ "$(pg data-1 "select string_agg(node, ',' order by node) from meter_positions where log_id='heartbeat'")" = "ops-web-1,ops-web-2,web-1,web-2" ]; }
+  try 90 "collector nodes with ops relay" nodes_ok
+  echo "== meter relay: web 로그가 사라져도 ops에서 계량 (S1 개선)"
+  dc web-1 stop meter >/dev/null 2>&1; dc web-2 stop meter >/dev/null 2>&1
+  before="$(pg data-1 "select count(*) from usage_download")"
+  smoke get /state/f.json >/dev/null || bad "relay downloads" # 공유 링크 다운로드 6회
+  for n in web-1 web-2; do d exec "pd-$n-nginx-1" sh -c ': >/var/log/payuse/access.log'; done # web 재생성으로 로그가 사라진 상황
+  relayed() { [ "$(pg data-1 "select count(*) from usage_download")" -ge $((before + 6)) ]; }
+  try 150 "downloads metered through ops relay after web logs were lost" relayed || { pg data-1 "select count(*) from usage_download"; docker logs --tail 10 pd-ops-relay-1; }
+  eq "no double billing" "$(pg data-1 "select count(*) - count(distinct request_id) from usage_download")" 0
+  dc web-1 start meter >/dev/null 2>&1; dc web-2 start meter >/dev/null 2>&1
+else
+  eq "collector nodes" "$(pg data-1 "select string_agg(node, ',' order by node) from meter_positions where log_id='heartbeat'")" "web-1,web-2"
+fi
 d run --rm --network container:payuse-d-ops payuse-template-test curl -sf --max-time 3 http://192.168.10.11:9102/metrics | grep -q payuse_meter_last_success && ok "meter metrics from ops" || bad "meter metrics"
 echo "== monitoring"
 prom() { d exec pd-ops-prometheus-1 wget -qO- "http://127.0.0.1:9090/api/v1/query?query=$1"; }
@@ -95,7 +111,8 @@ try 60 "db metrics" has payuse_db_primaries 1
 try 60 "replica metric" has payuse_db_replicas 1
 try 60 "volume server metric" has payuse_volume_servers 2
 try 60 "wal receiver metric" has payuse_db_wal_receivers 1
-prom 'count(payuse_meter_age_seconds)' | grep -q ',"2"' && ok "meter age for both nodes" || bad "meter age"
+meters=2; [ "${RELAY:-0}" = 1 ] && meters=4 # 중계를 켜면 ops의 수집기 2개가 더 있다
+prom 'count(payuse_meter_age_seconds)' | grep -q ",\"$meters\"" && ok "meter age for all $meters collectors" || bad "meter age"
 try 90 "app metrics scraped" has 'sum(up{job="app"})' 2
 d exec pd-ops-prometheus-1 wget -qO- http://127.0.0.1:9090/api/v1/label/__name__/values | grep -q payuse_list_seconds_bucket && ok "latency histogram" || bad "latency histogram"
 d exec pd-ops-prometheus-1 wget -qO- http://127.0.0.1:9090/api/v1/labels | grep -qi '"link' && bad "link label exists" || ok "no link label"

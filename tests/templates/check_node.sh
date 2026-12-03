@@ -18,9 +18,18 @@ a="$(/usr/sbin/ufw show added | sort | md5sum)"; va="$(grep -c 'p 112' /etc/ufw/
 b="$(/usr/sbin/ufw show added | sort | md5sum)"; vb="$(grep -c 'p 112' /etc/ufw/before.rules || true)"
 [ "$a" = "$b" ] && [ "$va" = "$vb" ]
 case "$name" in
-  web-*) iptables -S ufw-before-input | grep -q -- '-p vrrp\|-p 112'; [ "$vb" = 1 ] ;;
+  web-*) iptables -S ufw-before-input | grep -q -- '-p vrrp\|-p 112'; iptables -S ufw-before-output | grep -q -- '-p vrrp\|-p 112'; [ "$vb" = 2 ] ;;
   *) [ "$vb" = 0 ] ;;
 esac
+# 나가는 쪽: log는 목록 밖도 허용하고 기록, deny는 목록 밖을 막고 기록 (S4)
+added="$(/usr/sbin/ufw show added)"
+case "$(head -n1 /etc/payuse/firewall.out)" in
+  "mode log") grep -q 'allow (outgoing)' /tmp/ufw.txt; grep -q 'ufw allow out log to any' <<<"$added" ;;
+  "mode deny") grep -q 'deny (outgoing)' /tmp/ufw.txt; grep -q 'ufw deny out log to any' <<<"$added" ;;
+  *) echo "bad firewall.out"; exit 1 ;;
+esac
+[ "$(tail -n1 <<<"$added" | grep -c 'out log to any')" = 1 ] || { echo "catch-all is not last"; exit 1; }
+echo "outbound $(head -n1 /etc/payuse/firewall.out), $(grep -c 'allow out' <<<"$added") rules"
 # SSH가 첫 규칙이 아니면 바꾸지 않고 멈춰야 한다.
 cp /etc/payuse/firewall.rules /tmp/rules.bak
 printf '443 10.0.0.0/8\n' >/etc/payuse/firewall.rules

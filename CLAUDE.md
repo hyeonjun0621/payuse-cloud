@@ -45,7 +45,8 @@ Solid Cloud(Apache CloudStack)에 Terraform으로 구축한다.
 | Terraform 문법 | `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` | 같음 |
 | 정적 분석 | Trivy 0.76.2 (Docker). 결과와 조치는 docs/security-scan.md | 이미지·Dockerfile 수정 후 |
 | 정책 | `bash policy/run.sh` (Docker) | policy 수정 후 |
-| 계량 단위 | `python tests/unit/test_metering.py` | accesslog, billing 수정 후 |
+| 계량 단위 | `python tests/unit/test_metering.py`, `python tests/unit/test_relay.py` | accesslog, billing, relay 수정 후 |
+| 계량 중계 통합 | `RELAY=1 bash tests/deploy/run.sh` (Docker, 약 10분) | relay, meter_to_ops 수정 후 |
 | 배포 통합 | `bash tests/deploy/run.sh` (Docker, 약 9분) | deploy, app 수정 후 |
 | 알림 규칙 | promtool test rules (`.github/workflows/check.yml` 참고) | deploy/monitor 수정 후 |
 | 템플릿·VIP | `bash tests/templates/run.sh` (Docker) | templates, bootstrap 수정 후 |

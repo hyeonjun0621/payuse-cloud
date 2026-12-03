@@ -56,3 +56,15 @@ variable "repo_ref" {
   description = "받을 태그"
   type        = string
 }
+
+variable "meter_to_ops" {
+  description = "nginx 계량 로그를 ops의 UDP 5140으로도 보내고 ops에서 수집한다"
+  type        = bool
+  default     = false
+}
+
+variable "s4_hardening" {
+  description = "링크·팀 제한을 켜고 ufw 나가는 허용 목록 밖을 막는다. false면 허용하고 기록만 한다"
+  type        = bool
+  default     = false
+}

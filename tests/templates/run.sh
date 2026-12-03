@@ -61,4 +61,20 @@ echo "== unlisted source and port"
 docker rm -f payuse-t-client >/dev/null
 docker run --rm --network "$net" --ip 192.168.10.99 "$img" bash -c '! curl -sk --max-time 3 -o /dev/null https://192.168.10.12/lb-healthz && echo "ok: 443 blocked for unlisted source"'
 docker run --rm --network "$net" --ip 192.168.10.31 "$img" bash -c '! nc -z -w 3 192.168.10.12 80 && echo "ok: port 80 blocked for ops"'
+
+echo "== improvement settings (meter_to_ops, s4_hardening)"
+TF_VAR_meter_to_ops=true TF_VAR_s4_hardening=true python "$(host "$here")/render.py" "$(host "$out/h")" | tail -n 1
+volh=(-v "$(host "$out/h"):/rendered:ro" -v "$(host "$here"):/tests:ro" --cap-add NET_ADMIN --cap-add NET_RAW)
+for n in web-1 data-1 ops; do
+  docker run --rm --network none "${volh[@]}" "$img" bash /tests/check_node.sh "$n"
+done
+# web-1의 나가는 허용 목록: ops의 master 포트는 열리고, 목록 밖인 4444는 막혀야 한다(S4).
+docker rm -f payuse-t-web-1 payuse-t-web-2 >/dev/null 2>&1 || true
+docker run -d --name payuse-t-client --network "$net" --ip 192.168.10.31 "$img" bash -c 'nc -lk 9333 & nc -lk 4444 & wait' >/dev/null
+docker run --rm --network "$net" --ip 192.168.10.11 "${volh[@]}" "$img" bash -c '
+  python3 /tests/extract.py /rendered/web-1.yaml >/dev/null && /opt/payuse/firewall.sh >/dev/null
+  timeout 3 bash -c "</dev/tcp/192.168.10.31/9333" && echo "ok: listed port 9333 to ops open"
+  if timeout 3 bash -c "</dev/tcp/192.168.10.31/4444" 2>/dev/null; then echo "FAIL: 4444 reachable in deny mode"; exit 1; fi
+  echo "ok: unlisted port 4444 to ops blocked"' || exit 1
+docker rm -f payuse-t-client >/dev/null
 echo "ALL TEMPLATE TESTS PASSED"

@@ -1,0 +1,120 @@
+# RELAY=1 bash tests/deploy/run.sh (2026-12-03, local Docker, commit base 92ec35b + uncommitted S1/S4 changes)
+== prepare
+== standby starts first, primary later
+ok: standby waits for primary
+ok: primary ready (1s)
+ok: standby streaming (1s)
+ok: ops receives WAL (1s)
+ok: migration done (1s)
+ok: slots = ops_wal,standby_data_2
+ok: WAL receiver flushes promptly = t
+ok: slot limit = 1GB
+ok: app has no DDL = f
+ok: app is superuser or replication = f
+ok: web has no owner/repl password
+ok: HAProxy serves readyz (1s)
+ok: storage ready (1s)
+== smoke through HAProxy
+ok   upload 1 MB 
+ok   stored checksum 
+ok   download by owner 
+ok   other team gets 404 
+ok   no token gets 401 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   shared download 
+ok   cache MISS then HIT 
+ok   revoke link 
+ok   revoked link denied even when cached 
+ok   one-time link 
+ok   unknown link gets 404 
+ok   internal path hidden 
+ok   internal path hidden 
+ok   usage shows stored bytes 
+ok   saved
+ok: replicas = 3
+ok: volume 1 copies = 2
+ok: volume 2 copies = 2
+ok: volume 4 copies = 2
+ok: access log masks tokens
+ok: no token in nginx log
+ok: no token in HAProxy output
+ok: both collectors metered downloads (4s)
+ok: collector nodes with ops relay (1s)
+== meter relay: web 로그가 사라져도 ops에서 계량 (S1 개선)
+ok: downloads metered through ops relay after web logs were lost (31s)
+ok: no double billing = 0
+ok: meter metrics from ops
+== monitoring
+ok: probe through HTTPS path (1s)
+ok: db metrics (1s)
+ok: replica metric (1s)
+ok: volume server metric (1s)
+ok: wal receiver metric (1s)
+ok: meter age for all 4 collectors
+ok: app metrics scraped (6s)
+ok: latency histogram
+ok: no link label
+ok: grafana dashboard provisioned (1s)
+ok: grafana reads prometheus
+ok: grafana admin closed to anonymous
+ok: monitoring ports are local only
+== log rotation signal
+ok: nginx reopened log
+== 2 parallel 100 MB uploads
+codes {'201': 2} seconds=20.5
+ok   big uploads accepted or refused cleanly 
+ok: pd-data-1-volume-1 restarts = 0 false
+ok: pd-data-2-volume-1 restarts = 0 false
+ok: pd-web-1-api-1 restarts = 0 false
+ok: pd-web-2-api-1 restarts = 0 false
+== backends removed and restored
+ok   saved file readable 
+ok   saved file readable 
+== one volume server down
+ok   saved file readable 
+upload while one volume is down: write 503
+ok: VolumeServers alert fires (18s)
+ok: upload works again (1s)
+== replica lost, fix.replication
+ok: copies after loss = 1
+ok: fix.replication restored 2 copies (1s)
+== base backup and restart safety
+ok: base backup stored
+ok: both restart (1s)
+ok: same database after restart = 7714800211377668140
+== point-in-time recovery
+ok: recovery reached target (6s)
+ok: row kept = 1
+ok: damage not replayed = 0
+ok: audit rows restored = yes
+ok: table restored with grants = 1|t|f
+ok: missing target fails loudly
+== primary lost, manual promotion
+ok   saved file readable 
+ok: upload after promotion (1s)
+ok: WAL receiver follows new primary (1s)
+ok: PrimaryCount alert fired during outage or cleared (8s)
+== old primary comes back
+ok: old primary is fenced (1s)
+ok: old primary does not accept connections
+== rejoin as standby (runbook)
+ok: data-1 rejoined as standby (2s)
+ok: data matches
+ok: old data kept
+== data-1 rebuilt from empty disk
+ok: empty data-1 clones instead of initializing (2s)
+== data-1 empty while only a standby is reachable
+ok: data-2 as standby (1s)
+ok: refuses to initialize when peer has data (1s)
+ok: nothing initialized
+== WAL size limit
+ok: pruned under limit
+ok: prune marker left
+== memory (VmHWM MiB)
+ALL DEPLOY TESTS PASSED
