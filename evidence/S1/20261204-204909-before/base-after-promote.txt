@@ -1,0 +1,1 @@
+payuse-backup: 2026-12-04T12:01:42+00:00 base backup 20261204T120135Z done, size 4.5M, oldest WAL 000000020000000000000004

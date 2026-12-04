@@ -20,7 +20,8 @@ for path in probes:
             if r["kind"] == "share" and r["status"] == "200":
                 sent += int(r["bytes"])
                 ok_count += r["ok"] == "1"
-u = api(base, "GET", "/api/usage", None, {"X-Api-Key": t["key"]})
+# /api/usage는 로그인 사용자만 된다(API 키는 403). prep.py가 만든 토큰은 1시간 유효
+u = api(base, "GET", "/api/usage", None, {"Authorization": f"Bearer {t['token']}"})
 metered = u["download_bytes_month"]
 size = t["links"][0]["size"] if t.get("links") else 0
 print(json.dumps({"probe_share_bytes": sent, "probe_share_ok": ok_count, "metered_bytes": metered,

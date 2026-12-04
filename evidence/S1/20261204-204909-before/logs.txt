@@ -1,0 +1,610 @@
+== web-1 api (201·200 응답 줄 제외)
+WARNING psycopg.pool discarding closed connection: <psycopg.AsyncConnection [BAD] at 0x70422a428980>
+WARNING psycopg.pool discarding closed connection: <psycopg.AsyncConnection [BAD] at 0x70422a3786b0>
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'standby'}
+WARNING psycopg.pool error connecting in 'pool-5': connection failed: connection to server at "192.168.10.22", port 5432 failed: session is read-only
+Multiple connection attempts failed. All failures were:
+- host: '192.168.10.21', port: None, hostaddr: '192.168.10.21': connection failed: connection to server at "192.168.10.21", port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+- host: '192.168.10.22', port: None, hostaddr: '192.168.10.22': connection failed: connection to server at "192.168.10.22", port 5432 failed: session is read-only
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'primary'}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+== web-1 meter
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'standby'}
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'primary'}
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+== web-1 keepalived, haproxy
+2026-12-04T12:43:19+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:19+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 10 ----
+2026-12-04T12:43:21+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:23+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:24+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 7 ----
+2026-12-04T12:43:25+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:27+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:29+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:29+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 9 ----
+2026-12-04T12:43:31+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:33+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:34+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 12 ----
+2026-12-04T12:43:35+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:37+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:39+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:39+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 9 ----
+2026-12-04T12:43:41+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:43+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:44+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T12:43:45+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:47+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:49+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:49+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 8 ----
+2026-12-04T12:43:51+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:53+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:53+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 220 34 ----
+2026-12-04T12:43:54+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 8 ----
+2026-12-04T12:43:55+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:57+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:59+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:59+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T12:44:01+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:03+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:04+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 8 ----
+2026-12-04T12:44:05+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:07+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:09+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:09+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 4 ----
+2026-12-04T12:44:11+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:13+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:14+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 10 ----
+2026-12-04T12:44:15+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:17+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:19+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:19+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T12:44:21+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:23+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:24+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 11 ----
+2026-12-04T12:44:25+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:27+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:29+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:29+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 5 ----
+2026-12-04T12:44:31+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:33+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:34+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 10 ----
+2026-12-04T12:44:35+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:37+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:39+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:39+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 5 ----
+2026-12-04T12:44:41+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+== web-2 api (201·200 응답 줄 제외)
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'standby'}
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'primary'}
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+== web-2 meter
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'standby'}
+WARNING payuse.db db status {'192.168.10.21': 'down', '192.168.10.22': 'primary'}
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+== web-2 keepalived, haproxy
+2026-12-04T12:42:43+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:45+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:47+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:49+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:51+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:53+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:55+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:57+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:42:59+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:01+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:03+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:05+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:07+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:09+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:11+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:13+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:15+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:17+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:19+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:21+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:23+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:25+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:27+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:29+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:31+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:33+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:35+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:37+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:39+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:41+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:43+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:45+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:47+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:49+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:51+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:53+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:55+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:57+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:43:59+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:01+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:03+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:05+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:07+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:09+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:11+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:13+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:15+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:17+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:19+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:21+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:23+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:25+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:27+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:29+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:31+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:33+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:35+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:37+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:39+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T12:44:41+00:00 web-2-pu01 haproxy[11197]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+== data-1 master
+I1204 12:31:09.987712 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:09.987746 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:10.984015 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:11.988661 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:11.988702 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:12.984210 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:13.988511 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:13.988554 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:14.989252 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:15.986026 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:15.986579 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:16.985846 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:17.984936 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:17.985004 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:18.990099 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:18.990171 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:19.984896 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:20.986426 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:20.986494 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:21.987400 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:22.982821 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:22.982931 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:23.989187 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:23.989253 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:24.984569 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:25.987952 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:25.988021 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:26.984175 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:27.991234 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:27.991396 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:28.994585 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:28.994635 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:29.989600 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:30.984398 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:30.984435 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:31.988490 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:31.988543 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:32.986996 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:33.992193 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:33.992263 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:34.990721 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:35.986259 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:35.986327 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:36.987938 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:36.988108 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:37.984934 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:38.989423 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:38.989492 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:39.990180 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:40.987436 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:40.987503 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:41.989187 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:41.989248 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:42.986347 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:43.988088 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:43.988137 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:44.990671 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:44.990741 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:45.986877 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:46.988985 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:46.989089 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:47.984936 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:48.990545 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:48.990659 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:49.986010 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:50.986310 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:50.986381 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:51.986493 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:52.985090 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:52.985161 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:53.988976 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:53.989067 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:54.989322 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:55.983902 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:56068
+I1204 12:31:55.983970 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:56.989505 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:47648
+I1204 12:31:56.989549 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes and no free volumes left for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}"}
+I1204 12:31:57.987094 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:406 and JSON:{"error":"failed to find writable volumes for collection: replication:001 ttl: error: No writable volumes"}
+I1204 12:31:58.767712 master_server.go:317 leader change event:  => 192.168.10.31:9333.19333
+I1204 12:31:58.767751 master_server.go:320 [192.168.10.21:9333.19333] 192.168.10.31:9333.19333 becomes leader.
+== data-1 volume
+I1204 11:51:59.181112 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = error reading from server: EOF
+I1204 11:51:59.198812 volume.go:515 volume server has been killed
+I1204 11:51:59.198834 volume_server.go:202 Stopping volume server...
+I1204 11:51:59.256411 volume.go:520 stop send heartbeat and wait 10 seconds until shutdown ...
+I1204 12:30:11.363875 file_util.go:29 Folder /data Permission: -rwxr-xr-x
+I1204 12:30:11.382611 volume_grpc_client_to_master.go:145 checkWithMaster 192.168.10.21:9333: get master 192.168.10.21:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.21:0->192.168.10.21:19333: connect: connection refused"
+I1204 12:30:11.437323 volume_grpc_client_to_master.go:154 Volume server start with seed master nodes: [192.168.10.21:9333 192.168.10.22:9333 192.168.10.31:9333]
+I1204 12:30:11.437766 volume.go:702 Start Seaweed volume server 30GB 4.54 5ef99c1d8 at 192.168.10.21:8080
+I1204 12:30:11.438675 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.21:9333
+I1204 12:30:11.444282 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unknown desc = raft.Server: Not current leader
+I1204 12:30:15.449491 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+== data-1 pg
+2026-12-04 12:38:18.681 UTC [130] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:23.794 UTC [157] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:28.920 UTC [185] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:34.052 UTC [213] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:39.166 UTC [240] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:44.275 UTC [267] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:49.419 UTC [295] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:54.526 UTC [322] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:59.627 UTC [349] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:04.760 UTC [377] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:09.900 UTC [404] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:15.034 UTC [431] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:20.155 UTC [459] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:25.267 UTC [486] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:30.376 UTC [513] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:35.489 UTC [541] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:40.602 UTC [568] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:45.738 UTC [595] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:50.851 UTC [623] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:55.964 UTC [650] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:01.094 UTC [677] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:06.207 UTC [705] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:11.317 UTC [733] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:16.427 UTC [760] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:21.535 UTC [788] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:26.644 UTC [815] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:31.749 UTC [842] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:36.866 UTC [870] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:41.973 UTC [897] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:47.097 UTC [924] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:52.222 UTC [952] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:57.334 UTC [979] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:02.445 UTC [1006] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:07.576 UTC [1034] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:12.688 UTC [1061] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:17.796 UTC [1088] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:22.908 UTC [1116] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:28.020 UTC [1142] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:33.131 UTC [1169] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:38.242 UTC [1196] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:43.353 UTC [1223] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:48.466 UTC [1250] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:53.577 UTC [1278] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:58.699 UTC [1305] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:03.839 UTC [1333] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:08.961 UTC [1360] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:14.086 UTC [1386] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:19.206 UTC [1414] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:24.315 UTC [1441] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:29.426 UTC [1468] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:34.542 UTC [1496] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:39.664 UTC [1523] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:44.796 UTC [1550] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:49.923 UTC [1578] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:55.036 UTC [1605] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:00.146 UTC [1631] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:05.265 UTC [1658] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:10.375 UTC [1685] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:15.488 UTC [1712] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:16.502 UTC [29] LOG:  restartpoint starting: time
+2026-12-04 12:43:20.600 UTC [1740] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:25.730 UTC [1767] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:30.838 UTC [1794] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:31.148 UTC [29] LOG:  restartpoint complete: wrote 147 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=14.609 s, sync=0.015 s, total=14.647 s; sync files=31, longest=0.008 s, average=0.001 s; distance=17275 kB, estimate=17275 kB; lsn=0/70DED98, redo lsn=0/70DED28
+2026-12-04 12:43:31.148 UTC [29] LOG:  recovery restart point at 0/70DED28
+2026-12-04 12:43:31.148 UTC [29] DETAIL:  Last completed transaction was at log time 2026-12-04 12:42:53.483885+00.
+2026-12-04 12:43:35.950 UTC [1822] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:41.059 UTC [1849] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:46.170 UTC [1876] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:51.279 UTC [1904] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:56.395 UTC [1931] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:01.496 UTC [1958] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:06.626 UTC [1986] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:11.714 UTC [2010] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:16.803 UTC [2036] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:21.889 UTC [2064] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:26.979 UTC [2091] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:32.066 UTC [2118] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:37.165 UTC [2146] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:42.257 UTC [2180] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+== data-2 master
+I1204 11:51:59.161709 masterclient.go:442 .master masterClient failed to receive from 192.168.10.21:9333: rpc error: code = Unavailable desc = error reading from server: EOF
+I1204 11:52:00.169628 masterclient.go:791 .master masterClient reconnection attempt #42
+I1204 11:52:01.185786 masterclient.go:791 .master masterClient reconnection attempt #43
+I1204 11:52:02.196087 masterclient.go:791 .master masterClient reconnection attempt #44
+I1204 11:52:03.203204 masterclient.go:791 .master masterClient reconnection attempt #45
+2026/12/04 11:52:03 http: proxy error: dial tcp 192.168.10.22:0->192.168.10.21:9333: connect: connection refused
+I1204 11:52:04.212495 masterclient.go:791 .master masterClient reconnection attempt #46
+I1204 11:52:05.228561 masterclient.go:791 .master masterClient reconnection attempt #47
+I1204 11:52:06.236631 masterclient.go:791 .master masterClient reconnection attempt #48
+I1204 11:52:07.245194 masterclient.go:791 .master masterClient reconnection attempt #49
+I1204 11:52:08.256434 masterclient.go:791 .master masterClient reconnection attempt #50
+I1204 11:52:09.266857 masterclient.go:791 .master masterClient reconnection attempt #51
+I1204 11:52:09.919158 master_server.go:317 leader change event: 192.168.10.21:9333.19333 => 
+I1204 11:52:09.931722 master_server.go:317 leader change event:  => 192.168.10.31:9333.19333
+I1204 11:52:09.931910 master_server.go:320 [192.168.10.22:9333.19333] 192.168.10.31:9333.19333 becomes leader.
+I1204 11:52:10.278186 masterclient.go:791 .master masterClient reconnection attempt #52
+I1204 11:52:10.287482 masterclient.go:544 updateVidMap ignore short heartbeat: volume_location:{leader:"192.168.10.31:9333.19333"}
+I1204 11:52:10.287801 masterclient.go:465 + master@192.168.10.22:9333 noticed .master 192.168.10.22:9333.19333
+I1204 11:52:30.284243 masterclient.go:465 + master@192.168.10.22:9333 noticed .master 192.168.10.31:9333.19333
+I1204 12:30:11.563841 masterclient.go:465 + master@192.168.10.22:9333 noticed .master 192.168.10.21:9333.19333
+== data-2 volume
+I1204 11:51:59.162830 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = error reading from server: EOF
+I1204 11:52:00.169062 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:00.173253 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:00.175854 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:00.184303 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:00.186121 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:00.186433 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:01.188201 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:01.189630 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:01.193792 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:01.194688 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:01.196256 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:01.196434 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:02.198720 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:02.199816 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:02.201669 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:02.202666 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:02.204008 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:02.204172 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:03.206550 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:03.208108 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:03.210386 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:03.211874 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:03.213253 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:03.213400 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:04.216875 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:04.217392 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:04.219936 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:04.221627 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:04.225330 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:04.225393 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:05.230270 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:05.231676 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:05.233916 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:05.235172 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:05.236581 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:05.236764 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:06.239503 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:06.240279 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:06.242011 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:06.243107 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:06.244537 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:06.245040 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:07.248359 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:07.249354 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:07.253336 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:07.254638 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:07.256406 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:07.256580 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:08.259958 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:08.261815 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:08.264008 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:08.265463 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:08.266967 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:08.267151 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:09.270312 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:09.272568 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.22:9333
+I1204 11:52:09.275649 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+I1204 11:52:09.276818 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.21:9333 instead of 192.168.10.31:9333
+I1204 11:52:09.278964 volume_grpc_client_to_master.go:283 SendHeartbeat to 192.168.10.21:9333: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:09.279314 volume_grpc_client_to_master.go:219 heartbeat to 192.168.10.21:9333 error: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 192.168.10.22:0->192.168.10.21:19333: connect: connection refused"
+I1204 11:52:10.282241 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.22:9333
+I1204 11:52:10.283507 volume_grpc_client_to_master.go:321 Volume Server found a new master newLeader: 192.168.10.31:9333 instead of 192.168.10.22:9333
+I1204 11:52:10.285768 volume_grpc_client_to_master.go:286 Heartbeat to: 192.168.10.31:9333
+== data-2 pg
+2026-12-04 12:38:09.475 UTC [12224] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:14.587 UTC [12251] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:19.702 UTC [12281] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:24.819 UTC [12308] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:29.931 UTC [12335] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:35.055 UTC [12366] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:40.166 UTC [12393] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:45.286 UTC [12420] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:50.416 UTC [12450] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:38:55.531 UTC [12478] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:00.648 UTC [12504] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:05.763 UTC [12534] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:10.890 UTC [12562] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:15.992 UTC [12588] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:21.082 UTC [12614] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:26.172 UTC [12641] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:31.263 UTC [12668] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:36.353 UTC [12698] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:41.445 UTC [12725] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:46.534 UTC [12752] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:51.620 UTC [12782] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:39:56.708 UTC [12809] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:01.799 UTC [12836] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:06.888 UTC [12867] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:11.979 UTC [12894] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:17.068 UTC [12921] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:22.156 UTC [12951] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:27.263 UTC [12978] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:32.352 UTC [13005] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:37.440 UTC [13035] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:42.530 UTC [13062] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:47.618 UTC [13089] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:52.706 UTC [13119] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:40:57.795 UTC [13146] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:02.885 UTC [13173] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:07.973 UTC [13204] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:13.065 UTC [13231] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:18.153 UTC [13258] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:23.244 UTC [13289] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:28.334 UTC [13316] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:33.421 UTC [13343] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:38.508 UTC [13373] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:43.597 UTC [13400] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:48.700 UTC [13430] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:53.792 UTC [13457] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:41:58.885 UTC [13484] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:03.974 UTC [13514] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:09.062 UTC [13542] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:14.150 UTC [13569] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:19.245 UTC [13599] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:24.360 UTC [13626] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:29.477 UTC [13653] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:34.589 UTC [13683] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:39.698 UTC [13710] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:44.832 UTC [13736] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:49.957 UTC [13766] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:55.070 UTC [13793] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:42:58.990 UTC [150] LOG:  checkpoint starting: time
+2026-12-04 12:43:00.187 UTC [13820] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:05.302 UTC [13850] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:10.421 UTC [13878] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:13.615 UTC [150] LOG:  checkpoint complete: wrote 146 buffers (0.9%); 0 WAL file(s) added, 0 removed, 1 recycled; write=14.577 s, sync=0.008 s, total=14.625 s; sync files=29, longest=0.005 s, average=0.001 s; distance=17275 kB, estimate=17275 kB; lsn=0/70DED98, redo lsn=0/70DED28
+2026-12-04 12:43:15.538 UTC [13905] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:20.657 UTC [13935] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:25.771 UTC [13962] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:30.881 UTC [13989] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:35.997 UTC [14019] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:41.113 UTC [14046] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:46.228 UTC [14074] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:51.346 UTC [14104] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:43:56.455 UTC [14132] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:01.570 UTC [14159] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:06.681 UTC [14190] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:11.798 UTC [14217] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:16.907 UTC [14244] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:22.020 UTC [14274] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:27.135 UTC [14301] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:32.270 UTC [14328] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:37.379 UTC [14358] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 12:44:42.490 UTC [14392] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+== ops master, wal
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:14.244474 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.257645 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:40309
+I1204 12:30:14.257817 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:14.257974 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:14.413127 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.415114 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:50983
+I1204 12:30:14.415551 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:14.415677 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:14.458886 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.464080 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:46718
+I1204 12:30:14.464147 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:14.464185 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:14.615794 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.621235 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:42492
+I1204 12:30:14.621389 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:14.621481 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:14.664568 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.822349 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:14.846509 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:50983
+I1204 12:30:14.846562 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:14.846654 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.001660 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:40309
+I1204 12:30:15.001921 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.002345 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.046695 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:15.051960 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:46718
+I1204 12:30:15.052163 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.052281 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.202978 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:15.208583 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.12:46746
+I1204 12:30:15.208618 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.208667 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.252279 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:15.255857 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:40309
+I1204 12:30:15.255889 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.255937 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.409353 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:15.422128 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.22:50983
+I1204 12:30:15.422408 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.422722 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.456257 common.go:111 response method:GET URL:/dir/assign?replication=001 with httpStatus:503 and JSON:{"error":"no writable volumes for {\"replication\":{\"node\":1},\"ttl\":{\"Count\":0,\"Unit\":0},\"version\":3}, volume growth in progress"}
+I1204 12:30:15.461503 master_server_handlers.go:214 dirAssign volume growth {"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} from 192.168.10.11:42492
+I1204 12:30:15.461641 master_grpc_server_volume.go:168 volume grow &{Option:{"replication":{"node":1},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:http assign}
+I1204 12:30:15.461701 volume_growth.go:153 create 6 volume, created 0: No matching data node found! 
+DefaultDataCenter:Only has 0 racks with more than 2 free data nodes, not enough for 1.
+I1204 12:30:15.539872 node.go:539 topo:DefaultDataCenter:DefaultRack adds child 192.168.10.21:8080
+I1204 12:30:15.539897 node.go:539 topo:DefaultDataCenter:DefaultRack:192.168.10.21:8080 adds child 
+I1204 12:30:15.539905 master_grpc_server.go:269 added volume server 0: 192.168.10.21:8080 (id=192.168.10.21:8080, ip=192.168.10.21:8080) [ae387269-1a42-402b-97cc-c78125631f81]
+I1204 12:30:15.539919 master_grpc_server.go:77 found new uuid:192.168.10.21:8080 [ae387269-1a42-402b-97cc-c78125631f81] , map[192.168.10.21:8080:[ae387269-1a42-402b-97cc-c78125631f81] 192.168.10.22:8080:[14a6be9d-2fca-4ea3-b971-1f94a455143b]]
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: No route to host
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: No route to host
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: No route to host
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: No route to host
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: No route to host
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+pg_receivewal: error: connection to server at "192.168.10.21", port 5432 failed: timeout expired
+connection to server at "192.168.10.22", port 5432 failed: session is read-only
+payuse-backup: 2026-12-04T12:01:05+00:00 receiving
+pg_receivewal: not renaming "000000010000000000000003.partial", segment is not complete
+== 알림 상태 변화 (Prometheus ALERTS, 구간)
+MeterDelay web-1 first 11:56:54Z last 12:30:04Z
+MeterDelay web-2 first 11:56:54Z last 12:01:34Z
+PrimaryCount  first 11:52:39Z last 12:01:19Z
+ReplicaMissing  first 12:02:24Z last 12:38:04Z
+TargetDown web-1 first 11:53:09Z last 12:30:04Z
+TargetDown  first 11:53:39Z last 12:30:04Z
+TargetDown data-1 first 11:53:09Z last 12:30:19Z
+VolumeServers  first 11:53:09Z last 12:32:04Z
+== volume 상태 지금
+{"Topology":{"Max":48,"Free":36,"DataCenters":[{"Id":"DefaultDataCenter","Racks":[{"Id":"DefaultRack","DataNodes":[{"Url":"192.168.10.21:8080","PublicUrl":"192.168.10.21:8080","Volumes":6,"EcShards":0,"Max":24,"VolumeIds":" 1-6"},{"Url":"192.168.10.22:8080","PublicUrl":"192.168.10.22:8080","Volumes":6,"EcShards":0,"Max":24,"VolumeIds":" 1-6"}]}]}],"Layouts":[{"replication":"001","ttl":"","writables":[2,1,4,6,3,5],"collection":"","diskType":"hdd"}]},"TopologyId":"b7b71379-a358-48a3-8975-7fcbc8449246","Version":"30GB 4.54 5ef99c1d8"}
+== DB 상태 지금
+data-1 in_recovery=t
+data-2 in_recovery=f

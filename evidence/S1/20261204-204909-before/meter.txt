@@ -1,0 +1,1 @@
+{"probe_share_bytes": 2917000, "probe_share_ok": 2917, "metered_bytes": 2917000, "missing_bytes": 0, "missing_requests": 0.0}

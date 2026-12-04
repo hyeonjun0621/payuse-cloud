@@ -82,7 +82,12 @@ rejoin_data1() { # T4와 같은 재합류 절차 (docs/runbooks/G5.md)
 
 precheck 20000000
 p="$(primary)"
-[ "$p" = data-1 ] || stop "data-1 is not primary (primary=$p). README 6장 결정 1: 다시 배포해 data-1을 Primary로 만든 뒤 실행"
+# 본 실행은 data-1(Primary)을 멈추므로 data-1이 Primary여야 한다. web-2 실행은 DB를 건드리지 않으므로 Primary가 한 대이기만 하면 된다.
+if [ "$MODE" = run ]; then
+  [ "$p" = data-1 ] || stop "data-1 is not primary (primary=$p). README 6장 결정 1: 다시 배포해 data-1을 Primary로 만든 뒤 실행"
+else
+  case "$p" in data-1 | data-2) ;; *) stop "no single primary (primary=$p)" ;; esac
+fi
 
 if [ "$MODE" = run ]; then
   confirm "web-1과 data-1을 강제 정지하고 data-2를 승격하는 시나리오입니다. 다른 사용자가 없을 때만 실행하세요." YES

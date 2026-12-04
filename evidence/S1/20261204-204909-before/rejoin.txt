@@ -1,0 +1,7 @@
+data-1 status: fenced 2026-12-04T12:30:10+00:00
+ Container payuse-data-pg-1  Stopping
+ Container payuse-data-pg-1  Stopped
+ Container payuse-data-pg-1  Starting
+ Container payuse-data-pg-1  Started
+pg_receivewal|streaming
+walreceiver|streaming
