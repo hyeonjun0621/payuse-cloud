@@ -1,0 +1,39 @@
+web-1 insert to 192.168.10.10: Rule inserted
+web-1 insert to 192.168.10.11: Rule inserted
+web-2 insert to 192.168.10.10: Rule inserted
+web-2 insert to 192.168.10.12: Rule inserted
+== web-1
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 192.168.10.11 443/tcp      DENY IN     192.168.10.31             
+[ 2] 192.168.10.10 443/tcp      DENY IN     192.168.10.31             
+[ 3] 22/tcp                     ALLOW IN    192.168.10.31             
+[ 4] 443/tcp                    ALLOW IN    10.0.0.10                 
+-N ufw-user-input
+-A ufw-user-input -s 192.168.10.31/32 -d 192.168.10.11/32 -p tcp -m tcp --dport 443 -j DROP
+-A ufw-user-input -s 192.168.10.31/32 -d 192.168.10.10/32 -p tcp -m tcp --dport 443 -j DROP
+-A ufw-user-input -s 192.168.10.31/32 -p tcp -m tcp --dport 22 -j ACCEPT
+-A ufw-user-input -s 10.0.0.10/32 -p tcp -m tcp --dport 443 -j ACCEPT
+== web-2
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 192.168.10.12 443/tcp      DENY IN     192.168.10.31             
+[ 2] 192.168.10.10 443/tcp      DENY IN     192.168.10.31             
+[ 3] 22/tcp                     ALLOW IN    192.168.10.31             
+[ 4] 443/tcp                    ALLOW IN    10.0.0.10                 
+-N ufw-user-input
+-A ufw-user-input -s 192.168.10.31/32 -d 192.168.10.12/32 -p tcp -m tcp --dport 443 -j DROP
+-A ufw-user-input -s 192.168.10.31/32 -d 192.168.10.10/32 -p tcp -m tcp --dport 443 -j DROP
+-A ufw-user-input -s 192.168.10.31/32 -p tcp -m tcp --dport 22 -j ACCEPT
+-A ufw-user-input -s 10.0.0.10/32 -p tcp -m tcp --dport 443 -j ACCEPT
+192.168.10.10 000  exit=28
+192.168.10.11 000  exit=28
+192.168.10.12 000  exit=28
+web-1 delete to 192.168.10.10: Rule deleted
+web-1 delete to 192.168.10.11: Rule deleted
+web-2 delete to 192.168.10.10: Rule deleted
+web-2 delete to 192.168.10.12: Rule deleted
