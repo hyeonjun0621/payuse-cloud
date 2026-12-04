@@ -1,0 +1,308 @@
+== web-1 api (201·200 응답 줄 제외)
+== web-1 meter
+== web-1 keepalived, haproxy
+2026-12-04T13:53:39+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:39+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 12 ----
+2026-12-04T13:53:41+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:43+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:44+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 5 ----
+2026-12-04T13:53:45+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:47+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:49+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:49+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 12 ----
+2026-12-04T13:53:51+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:53+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:54+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:53:55+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:57+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:59+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:59+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 12 ----
+2026-12-04T13:54:01+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:03+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:04+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:54:05+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:07+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:09+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:09+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 11 ----
+2026-12-04T13:54:11+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:13+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:14+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:54:15+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 221 51 ----
+2026-12-04T13:54:15+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:17+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:19+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:19+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:54:21+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:23+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:24+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 12 ----
+2026-12-04T13:54:25+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:27+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:29+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:29+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 4 ----
+2026-12-04T13:54:31+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:33+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:34+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 13 ----
+2026-12-04T13:54:35+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:37+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:39+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:39+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:54:41+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:43+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:44+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 11 ----
+2026-12-04T13:54:45+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:47+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:49+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:49+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 6 ----
+2026-12-04T13:54:51+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:53+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:54+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-2 GET 200 149 11 ----
+2026-12-04T13:54:55+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:57+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:59+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:59+00:00 web-1-pu01 haproxy[1027]: 192.168.10.31 https~ nginx/web-1 GET 200 149 4 ----
+2026-12-04T13:55:01+00:00 web-1-pu01 haproxy[1027]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+== web-2 api (201·200 응답 줄 제외)
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+== web-2 meter
+WARNING payuse.db db status {'192.168.10.21': 'standby', '192.168.10.22': 'primary'}
+== web-2 keepalived, haproxy
+2026-12-04T13:53:02+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:04+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:06+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:08+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:10+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:12+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:14+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:16+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:18+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:20+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:22+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:24+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:26+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:28+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:30+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:32+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:34+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:36+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:38+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:40+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:42+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:44+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:46+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:48+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:50+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:52+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:54+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:56+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:53:58+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:00+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:02+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:04+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:06+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:08+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:10+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:12+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:14+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:16+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:18+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:20+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:22+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:24+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:26+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:28+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:30+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:32+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:34+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:36+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:38+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:40+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:42+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:44+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:46+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:48+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:50+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:52+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:54+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:56+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:54:58+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+2026-12-04T13:55:00+00:00 web-2-pu01 haproxy[11116]: 127.0.0.1 https~ https/<NOSRV> GET 200 83 0 LR--
+== data-1 master
+== data-1 volume
+== data-1 pg
+2026-12-04 13:48:52.061 UTC [21925] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:55.031 UTC [29] LOG:  restartpoint complete: wrote 229 buffers (1.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=22.872 s, sync=0.047 s, total=23.403 s; sync files=36, longest=0.025 s, average=0.002 s; distance=1927 kB, estimate=5275 kB; lsn=0/7D8EDE8, redo lsn=0/7D415B0
+2026-12-04 13:48:55.031 UTC [29] LOG:  recovery restart point at 0/7D415B0
+2026-12-04 13:48:55.031 UTC [29] DETAIL:  Last completed transaction was at log time 2026-12-04 13:48:54.948802+00.
+2026-12-04 13:48:57.151 UTC [21942] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:02.236 UTC [21959] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:07.345 UTC [21977] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:12.431 UTC [21994] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:17.518 UTC [22011] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:22.605 UTC [22029] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:27.693 UTC [22046] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:32.831 UTC [22063] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:37.920 UTC [22081] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:43.022 UTC [22098] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:48.116 UTC [22115] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:53.219 UTC [22133] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:58.325 UTC [22150] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:03.428 UTC [22167] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:08.534 UTC [22185] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:13.637 UTC [22202] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:18.741 UTC [22220] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:23.836 UTC [22237] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:28.926 UTC [22252] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:34.017 UTC [22270] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:39.104 UTC [22287] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:44.192 UTC [22304] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:49.281 UTC [22322] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:54.370 UTC [22346] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:59.457 UTC [22373] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:04.543 UTC [22401] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:09.632 UTC [22428] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:14.721 UTC [22455] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:19.810 UTC [22483] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:24.896 UTC [22510] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:29.983 UTC [22537] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:35.082 UTC [22565] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:40.180 UTC [22592] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:45.270 UTC [22619] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:50.359 UTC [22646] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:55.439 UTC [22673] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:00.519 UTC [22700] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:05.597 UTC [22728] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:10.679 UTC [22755] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:15.759 UTC [22782] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:20.844 UTC [22810] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:25.923 UTC [22835] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:31.007 UTC [22862] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:36.088 UTC [22890] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:41.169 UTC [22917] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:46.246 UTC [22944] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:51.328 UTC [22972] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:56.407 UTC [22999] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:01.486 UTC [23026] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:06.576 UTC [23054] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:11.663 UTC [23081] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:16.749 UTC [23108] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:21.839 UTC [23136] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:26.927 UTC [23163] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:31.080 UTC [29] LOG:  restartpoint starting: time
+2026-12-04 13:53:32.016 UTC [23190] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:37.110 UTC [23218] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:42.201 UTC [23245] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:47.288 UTC [23270] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:52.373 UTC [23298] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:54.551 UTC [29] LOG:  restartpoint complete: wrote 233 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=23.431 s, sync=0.018 s, total=23.472 s; sync files=36, longest=0.005 s, average=0.001 s; distance=1797 kB, estimate=4928 kB; lsn=0/7F02DE0, redo lsn=0/7F02D70
+2026-12-04 13:53:54.551 UTC [29] LOG:  recovery restart point at 0/7F02D70
+2026-12-04 13:53:54.551 UTC [29] DETAIL:  Last completed transaction was at log time 2026-12-04 13:53:53.607651+00.
+2026-12-04 13:53:57.462 UTC [23325] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:02.550 UTC [23352] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:07.637 UTC [23380] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:12.727 UTC [23407] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:17.829 UTC [23435] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:22.926 UTC [23463] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:28.026 UTC [23489] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:33.112 UTC [23516] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:38.200 UTC [23544] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:43.298 UTC [23571] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:48.398 UTC [23598] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:53.497 UTC [23626] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:58.597 UTC [23660] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+== data-2 master
+== data-2 volume
+== data-2 pg
+2026-12-04 13:48:27.191 UTC [34743] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:32.280 UTC [34760] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:37.369 UTC [34780] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:42.456 UTC [34797] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:47.546 UTC [34814] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:52.639 UTC [34834] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:48:57.764 UTC [34851] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:02.859 UTC [34868] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:07.946 UTC [34888] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:13.035 UTC [34906] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:18.122 UTC [34923] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:23.211 UTC [34943] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:28.297 UTC [34960] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:33.389 UTC [34977] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:38.476 UTC [34997] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:43.570 UTC [35014] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:48.684 UTC [35034] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:53.773 UTC [35051] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:49:58.869 UTC [35068] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:03.958 UTC [35088] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:09.046 UTC [35106] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:14.133 UTC [35123] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:19.226 UTC [35143] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:24.329 UTC [35160] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:29.422 UTC [35177] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:34.511 UTC [35197] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:39.598 UTC [35214] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:44.727 UTC [35231] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:49.819 UTC [35251] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:50:54.908 UTC [35278] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:00.016 UTC [35306] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:05.107 UTC [35336] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:10.193 UTC [35364] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:15.285 UTC [35392] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:20.380 UTC [35422] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:25.476 UTC [35449] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:30.568 UTC [35475] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:35.658 UTC [35505] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:40.750 UTC [35532] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:45.842 UTC [35560] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:50.937 UTC [35590] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:51:56.023 UTC [35617] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:01.104 UTC [35644] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:06.185 UTC [35674] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:11.265 UTC [35702] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:16.347 UTC [35729] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:21.434 UTC [35759] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:26.515 UTC [35786] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:31.597 UTC [35813] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:36.680 UTC [35843] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:41.762 UTC [35870] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:46.844 UTC [35897] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:51.933 UTC [35927] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:57.022 UTC [35953] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:52:58.433 UTC [150] LOG:  checkpoint starting: time
+2026-12-04 13:53:02.137 UTC [35980] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:07.237 UTC [36010] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:12.340 UTC [36038] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:17.442 UTC [36065] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:22.487 UTC [150] LOG:  checkpoint complete: wrote 241 buffers (1.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=24.010 s, sync=0.012 s, total=24.054 s; sync files=38, longest=0.008 s, average=0.001 s; distance=1797 kB, estimate=4928 kB; lsn=0/7F02DE0, redo lsn=0/7F02D70
+2026-12-04 13:53:22.547 UTC [36095] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:27.647 UTC [36122] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:32.748 UTC [36149] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:37.856 UTC [36179] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:42.966 UTC [36206] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:48.075 UTC [36233] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:53.182 UTC [36263] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:53:58.285 UTC [36289] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:03.391 UTC [36316] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:08.497 UTC [36346] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:13.591 UTC [36374] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:18.727 UTC [36405] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:23.828 UTC [36432] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:28.928 UTC [36459] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:34.019 UTC [36487] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:39.109 UTC [36514] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:44.201 UTC [36541] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:49.289 UTC [36571] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:54.380 UTC [36598] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+2026-12-04 13:54:59.599 UTC [36627] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "root", database "root", no encryption
+== ops master, wal
+== 알림 상태 변화 (Prometheus ALERTS, 구간)
+MeterDelay web-2 first 13:45:55Z last 13:51:05Z
+TargetDown web-2 first 13:42:10Z last 13:51:05Z
+TargetDown  first 13:42:40Z last 13:51:05Z
+== volume 상태 지금
+{"Topology":{"Max":48,"Free":36,"DataCenters":[{"Id":"DefaultDataCenter","Racks":[{"Id":"DefaultRack","DataNodes":[{"Url":"192.168.10.21:8080","PublicUrl":"192.168.10.21:8080","Volumes":6,"EcShards":0,"Max":24,"VolumeIds":" 1-6"},{"Url":"192.168.10.22:8080","PublicUrl":"192.168.10.22:8080","Volumes":6,"EcShards":0,"Max":24,"VolumeIds":" 1-6"}]}]}],"Layouts":[{"replication":"001","ttl":"","writables":[5,6,1,2,4,3],"collection":"","diskType":"hdd"}]},"TopologyId":"b7b71379-a358-48a3-8975-7fcbc8449246","Version":"30GB 4.54 5ef99c1d8"}
+== DB 상태 지금
+data-1 in_recovery=t
+data-2 in_recovery=f

@@ -1,0 +1,88 @@
+{
+ "start": "2026-12-04T22:14:35+09:00",
+ "end": "2026-12-04T22:54:17+09:00",
+ "start_epoch": 1796390075,
+ "end_epoch": 1796392457,
+ "tool_commit": "b687db1f4e9eea1e6803d004671b54fc8b3f8deb",
+ "settings": {
+  "scenario": "S1",
+  "phase": "before",
+  "case": "web-2 replace",
+  "rps": 5,
+  "cycle": "ready list share link upload",
+  "nodes": "web-1 web-2 data-1 data-2 ops"
+ },
+ "nodes": {
+  "web-1": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.8 bd72ffba5814e80eed13c11bea08ca93f6d4d174",
+   "vcpu": 2,
+   "memory_kb": 4008964,
+   "vip": true,
+   "clock_minus_pc_ms": 559,
+   "clock_error_ms": 916
+  },
+  "web-2": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.8 bd72ffba5814e80eed13c11bea08ca93f6d4d174",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "clock_minus_pc_ms": 540,
+   "clock_error_ms": 939
+  },
+  "data-1": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.8 bd72ffba5814e80eed13c11bea08ca93f6d4d174",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "standby",
+   "clock_minus_pc_ms": 455,
+   "clock_error_ms": 1004
+  },
+  "data-2": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.8 bd72ffba5814e80eed13c11bea08ca93f6d4d174",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "primary",
+   "clock_minus_pc_ms": 462,
+   "clock_error_ms": 1045
+  },
+  "ops": {
+   "containers": [
+    "payuse-ops-blackbox-1",
+    "payuse-ops-exporter-1",
+    "payuse-ops-grafana-1",
+    "payuse-ops-master-1",
+    "payuse-ops-node-1",
+    "payuse-ops-prometheus-1",
+    "payuse-ops-wal-1"
+   ],
+   "version": "v0.1.8 bd72ffba5814e80eed13c11bea08ca93f6d4d174",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "clock_minus_pc_ms": 51,
+   "clock_error_ms": 518
+  }
+ }
+}

@@ -4,6 +4,7 @@
 """
 import collections
 import json
+import os
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -18,10 +19,11 @@ disk = sum(v["root_disk_size"] for v in vms)
 bad = []
 if set(acts) - {"create", "no-op"}:
     bad.append("교체·삭제·변경이 있음")
-if len(vms) != 5:
-    bad.append(f"VM {len(vms)}대 (기대 5)")
-if disk != 100:
-    bad.append(f"디스크 {disk} GB (기대 100)")
+want = int(os.environ.get("EXPECT_VMS", "5"))  # S1 개선 후 data-3까지 6대
+if len(vms) != want:
+    bad.append(f"VM {len(vms)}대 (기대 {want})")
+if disk != 20 * want:
+    bad.append(f"디스크 {disk} GB (기대 {20 * want})")
 if not all(v["expunge"] and {"project", "role"} <= set(v["tags"] or {}) for v in vms):
     bad.append("expunge 또는 태그 누락")
 for c in ch:
