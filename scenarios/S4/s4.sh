@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # S4: 더미 키 유출, 공유 링크 대량 다운로드, web-1 → ops:4444 연결 시도 한 번. 사용자가 실행 (README 4장):
 #   bash scenarios/S4/s4.sh before|after
+#   bash scenarios/S4/s4.sh source     출발지 차단 단계만 (개선 후 상태에서)
 # 모든 요청은 ops에서 내 서비스(VIP)로만 보낸다. 키·링크 토큰은 ops의 시험 폴더와 PC 임시 파일에만 두고 기록하지 않는다.
 # 대량 다운로드 상한은 MAX_REQ, MAX_BYTES, ABUSE_SECONDS, RPS로 바꿀 수 있다 (README 7장).
 . "$(dirname "$0")/../../tests/measure/lib.sh"
 PHASE="${1:-}"
-case "$PHASE" in before | after) ;; *) stop "usage: s4.sh before|after" ;; esac
+case "$PHASE" in before | after | source) ;; *) stop "usage: s4.sh before|after|source" ;; esac
 MAX_REQ="${MAX_REQ:-1200}" MAX_BYTES="${MAX_BYTES:-12000000000}" ABUSE_SECONDS="${ABUSE_SECONDS:-600}" RPS="${RPS:-4}"
 TEAM_LIMIT=1000000000 # 개선 후 시험 팀 상한 1 GB
 OPS=192.168.10.31
@@ -26,6 +27,42 @@ wait_alert() { # 이름 최대초: firing이 되면 0
   done
   return 1
 }
+# 출발지 차단(README 4장 5번). web마다 이미 'ops → any 443 허용' 규칙이 있어, 같은 조건의 거부는
+# ufw가 "Skipping inserting existing rule"로 넣지 않는다(개선 전·후 실행에서 막히지 않은 원인, ai-log 57).
+# 그래서 목적지를 VIP와 그 web의 주소로 적어 다른 규칙으로 만들고 맨 앞에 넣는다.
+src_rules() { # web: 그 web에 넣을 목적지 주소
+  case "$1" in web-1) echo "192.168.10.10 192.168.10.11" ;; web-2) echo "192.168.10.10 192.168.10.12" ;; esac
+}
+source_block() {
+  local w d
+  confirm "출발지 차단: web 2대의 ufw 맨 앞에 'ops → VIP·자기 주소 443 거부'를 임시로 넣고, 막히는지 본 뒤 바로 뺍니다(그동안 Availability 알림이 뜰 수 있음)." SOURCE
+  for w in web-1 web-2; do
+    for d in $(src_rules "$w"); do echo "$w insert to $d: $(v "$w" "sudo ufw insert 1 deny proto tcp from $OPS to $d port 443" 2>&1)"; done
+  done | tee "$RUN/source-block.txt"
+  mark source_blocked
+  # 넣은 규칙과 연결 결과를 남긴다 (ai-log 56)
+  for w in web-1 web-2; do echo "== $w"; v "$w" "sudo ufw status numbered | head -n 8; sudo iptables -S ufw-user-input | head -n 5"; done >>"$RUN/source-block.txt" 2>&1 || true
+  for d in 192.168.10.10 192.168.10.11 192.168.10.12; do
+    echo "$d $(o "curl -sk -o /dev/null -m 5 -w '%{http_code} %{remote_ip}' https://$d/readyz; echo ' exit='\$?" 2>&1)"
+  done | tee -a "$RUN/source-block.txt"
+  if o "curl -sk -o /dev/null -m 5 https://192.168.10.10/readyz"; then say "still reachable from ops"; else mark source_block_verified; fi
+  for w in web-1 web-2; do
+    for d in $(src_rules "$w"); do echo "$w delete to $d: $(v "$w" "sudo ufw delete deny proto tcp from $OPS to $d port 443" 2>&1)"; done
+  done | tee -a "$RUN/source-block.txt"
+  mark source_unblocked
+  o "curl -skf -o /dev/null -m 5 https://192.168.10.10/readyz" && mark service_reachable_again || say "VIP not reachable after unblock. 전달하세요"
+}
+
+if [ "$PHASE" = source ]; then # 출발지 차단만 다시 확인한다 (ai-log 57). 시험 팀·파일은 만들지 않는다
+  precheck 0
+  SETTINGS="{\"scenario\":\"S4\",\"phase\":\"after\",\"step\":\"source block only\",\"nodes\":\"$NODES\"}"
+  begin S4 after-source
+  source_block
+  finish
+  bash tests/cloud/health.sh | tee "$RUN/health.txt" || say "health failed. 전달하세요"
+  echo "S4 SOURCE DONE: $RUN"
+  exit 0
+fi
 
 precheck 10000000
 confirm "S4 모의 사고 시험입니다(더미 키, 내 서비스로만 대량 다운로드, web-1 → ops:4444 한 번). 다른 사용자가 없을 때만 실행하세요." YES
@@ -66,18 +103,7 @@ for i in $(seq 1 30); do
 done
 grep -q '"status": 410' "$RUN/link-check.json" && mark link_blocked || say "revoked link still answers: $(cat "$RUN/link-check.json")"
 
-confirm "출발지 차단: web 2대의 ufw 맨 앞에 'ops → 443 거부'를 임시로 넣고, 막히는지 본 뒤 바로 뺍니다(그동안 Availability 알림이 뜰 수 있음)." SOURCE
-for w in web-1 web-2; do v "$w" "sudo ufw insert 1 deny proto tcp from $OPS to any port 443" >/dev/null; done
-mark source_blocked
-# 개선 전 실행에서 막히지 않았다(원인 미확인). 넣은 규칙과 연결 결과를 남긴다 (ai-log 56)
-for w in web-1 web-2; do echo "== $w"; v "$w" "sudo ufw status numbered | head -n 6; sudo iptables -S ufw-user-input | head -n 4"; done >"$RUN/source-block.txt" 2>&1 || true
-for dst in 192.168.10.10 192.168.10.11 192.168.10.12; do
-  echo "$dst $(o "curl -sk -o /dev/null -m 5 -w '%{http_code} %{remote_ip}' https://$dst/readyz; echo ' exit='\$?" 2>&1)"
-done | tee -a "$RUN/source-block.txt"
-if o "curl -sk -o /dev/null -m 5 https://192.168.10.10/readyz"; then say "still reachable from ops"; else mark source_block_verified; fi
-for w in web-1 web-2; do v "$w" "sudo ufw delete deny proto tcp from $OPS to any port 443" >/dev/null; done
-mark source_unblocked
-o "curl -skf -o /dev/null -m 5 https://192.168.10.10/readyz" && mark service_reachable_again || say "VIP not reachable after unblock. 전달하세요"
+source_block
 o "touch $R/out/stop"
 rwait s4a 700 || true
 mark abuse_stop

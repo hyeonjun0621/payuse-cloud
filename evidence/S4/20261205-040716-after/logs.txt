@@ -1,0 +1,21 @@
+== web-1 nginx 공유 경로 응답 코드별 건수 (구간)
+{200: 49, 429: 551}
+== web-1 api 오류 (2xx 제외)
+== web-2 nginx 공유 경로 응답 코드별 건수 (구간)
+{200: 51, 410: 1, 429: 549}
+== web-2 api 오류 (2xx 제외)
+== web-1 ufw 로그 (구간)
+2026-12-04T19:24:33+00:00 web-1-pu01 kernel: [UFW BLOCK] IN= OUT=ens3 SRC=192.168.10.11 DST=192.168.10.31 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=34572 DF PROTO=TCP SPT=47176 DPT=4444 WINDOW=64860 RES=0x00 SYN URGP=0 
+2026-12-04T19:24:34+00:00 web-1-pu01 kernel: [UFW BLOCK] IN= OUT=ens3 SRC=192.168.10.11 DST=192.168.10.31 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=34573 DF PROTO=TCP SPT=47176 DPT=4444 WINDOW=64860 RES=0x00 SYN URGP=0 
+2026-12-04T19:24:35+00:00 web-1-pu01 kernel: [UFW BLOCK] IN= OUT=ens3 SRC=192.168.10.11 DST=192.168.10.31 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=34574 DF PROTO=TCP SPT=47176 DPT=4444 WINDOW=64860 RES=0x00 SYN URGP=0 
+== ops ufw 로그 (구간)
+-- No entries --
+== 알림 상태 변화 (Prometheus ALERTS, 구간)
+UfwOutBlocks web-1 first 19:25:57Z last 19:29:57Z
+== 감사 기록 (구간, Primary=data-1)
+2026-12-04 19:08:12.024366+00|key.create|89dd725b-2848-4146-bd39-fa39875f9d4e
+2026-12-04 19:08:13.110176+00|team.limits|911efefa-8716-4787-aedf-217b072b082b
+2026-12-04 19:08:14.345905+00|key.create|de36b3f7-d320-472d-a1f3-c9e3591a44ad
+2026-12-04 19:08:21.175219+00|key.revoke|de36b3f7-d320-472d-a1f3-c9e3591a44ad
+2026-12-04 19:08:23.578353+00|link.create|83fb0c9d-1cfb-407a-b05b-13a6c08c23ce
+2026-12-04 19:23:59.161234+00|link.revoke|83fb0c9d-1cfb-407a-b05b-13a6c08c23ce

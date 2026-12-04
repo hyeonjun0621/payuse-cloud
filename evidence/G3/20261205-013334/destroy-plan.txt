@@ -1,0 +1,13 @@
+  # module.access.cloudstack_egress_firewall.this will be destroyed
+  # module.access.cloudstack_firewall.ingress will be destroyed
+  # module.access.cloudstack_ipaddress.service will be destroyed
+  # module.access.cloudstack_port_forward.this will be destroyed
+  # module.compute.cloudstack_instance.node["data-1"] will be destroyed
+  # module.compute.cloudstack_instance.node["data-2"] will be destroyed
+  # module.compute.cloudstack_instance.node["data-3"] will be destroyed
+  # module.compute.cloudstack_instance.node["ops"] will be destroyed
+  # module.compute.cloudstack_instance.node["web-1"] will be destroyed
+  # module.compute.cloudstack_instance.node["web-2"] will be destroyed
+  # module.compute.cloudstack_secondary_ipaddress.vip will be destroyed
+  # module.network.cloudstack_network.this will be destroyed
+Plan: 0 to add, 0 to change, 12 to destroy.

@@ -1,0 +1,1 @@
+{"usage": {"storage_bytes": 10000000, "download_bytes_month": 1000000000, "storage_limit": null, "download_limit": 1000000000}, "bill": {"month": "2026-12", "rates_are_examples": true, "corrected_hours": 0, "storage_gb_month": "0.000013", "download_gb": "1.000000", "storage_cost": "0.0013", "download_cost": "50.0000", "total": "50.0013"}}

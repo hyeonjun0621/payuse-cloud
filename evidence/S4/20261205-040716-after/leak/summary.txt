@@ -1,0 +1,2 @@
+rule=generic-api-key file=.env line=2 commit=c073d060 secret=REDACTED
+gitleaks exit=1 findings=1 detect_ms=1922
