@@ -74,7 +74,7 @@ web-1은 재생성하지 않는다(프롬프트 6). web-2로 따로 잰다.
 | 항목 | 값 |
 |---|---|
 | Terraform | `data_count = 3` (변수는 이미 2·3만 허용). data-3 IP 192.168.10.23은 이미 모든 VM의 설정에 들어 있어 **기존 VM의 user_data는 바뀌지 않는다** (terraform/main.tf 8, 29행) |
-| 자원 | data-3 small(1 vCPU, 2 GiB, 20 GiB) → 합계 **8 vCPU, 16 GiB, 120 GiB**. 계정 한도에 여유가 있는지 **미확인**이므로 콘솔에서 먼저 본다 |
+| 자원 | data-3 small(1 vCPU, 2 GiB, 20 GiB) → 합계 **8 vCPU, 16 GiB, 120 GiB**. 계정 한도(VM 8, vCPU 8, 16 GiB, 볼륨 8, 120 GiB)에 딱 맞는다(2026-12-03 확인, evidence/S1/quota-*.png). 여유가 없으므로 VM을 더 만들지 않는다 |
 | data-3 역할 | SeaweedFS volume 서버만. DB와 master는 그대로(master는 data-1, data-2, ops 3개, 1대가 멈춰도 과반 유지) |
 | 기대 | data-1이 멈춰도 volume 서버 2대(data-2, data-3)가 남아 복제값 001로 **새 volume을 만들 수 있다**. 이미 data-1에 복제본이 있는 volume의 쓰기는 여전히 실패할 수 있다(DESIGN 12.1) |
 | 확인 | 재실행 때 새 업로드가 실제로 되는지, 새 volume이 data-2·data-3에 만들어졌는지 `dir/status`로 본다. 안 되면 그대로 적고 원인을 찾는다 |
@@ -109,9 +109,9 @@ web-1은 재생성하지 않는다(프롬프트 6). web-2로 따로 잰다.
 
 | 항목 | 결정 |
 |---|---|
-| 현재 Primary가 data-2인 문제 | T6이 끝나면 **개선 전 태그로 전체를 다시 배포**해 data-1을 Primary로 되돌리고 시작한다. `s1.sh`는 data-1이 Primary가 아니면 멈춘다 |
+| 현재 Primary가 data-2인 문제 | T6이 끝나면 **개선 전 태그로 전체를 다시 배포**해 data-1을 Primary로 되돌리고 시작한다. (2026-12-04 추천안 적용) g3.sh는 태그가 현재 커밋과 같아야 하므로 v0.1.7로는 배포할 수 없다. 개선 코드가 들어 있지만 변수가 모두 기본값(data_count 2, meter_to_ops·s4_hardening false)인 새 태그 v0.1.8을 개선 전 상태로 쓴다. 이때 앱 이미지의 /ship 폴더, nginx의 빈 include, ufw 나가는 규칙(기록만 하는 log 모드), needrestart 설정이 v0.1.7과 다르지만 요청 처리와 장애 동작은 바뀌지 않는다. `s1.sh`는 data-1이 Primary가 아니면 멈춘다 |
 | 계량 이중 전송 | A (nginx syslog → ops → 기존 수집기) |
-| 계정 한도 | 사용자가 콘솔에서 확인한다 (**아직 미확인**). 모자라면 data-3을 만들지 않고 알린다 |
+| 계정 한도 | 확인함(2026-12-03): data-3까지 들어간다. web-2 교체는 지운 뒤 만들므로(create_before_destroy 없음) 한도를 넘지 않는다 |
 
 구현 중 바꾼 것 (2026-12-03 사용자 지시로 추천 방식 유지):
 

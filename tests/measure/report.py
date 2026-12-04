@@ -285,6 +285,9 @@ def t6(items):
                      [[link(d), want, total, missing, failed, f"{rate:.4f}%", f"{(last - first) / 3600000:.2f}시간", "달성" if rate >= 99.9 and (last - first) / 1000 >= m["settings"]["seconds"] - 10 else "미달"]])
         out += table(["종류", "요청", "실패", "p50 ms", "p95 ms"], [[k, n[k], bad[k], num(percentile(ms[k], 50)), num(percentile(ms[k], 95))] for k in sorted(n)])
         out += ["실패 이유: " + (", ".join(f"{k} {v}" for k, v in err.most_common()) or "없음"), ""]
+        note = d / "note.txt"  # 실행 중 생긴 일. 사람이 쓴 설명이며 숫자는 위 표가 원본에서 계산한다
+        if note.exists():
+            out += ["참고: " + " ".join(note.read_text(encoding="utf-8").split()), ""]
     return ["기록이 없는 요청도 실패로 센다. 24시간 결과이며 월 가용성이 아니다.", ""] + out if out else []
 
 

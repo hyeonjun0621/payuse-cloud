@@ -26,7 +26,8 @@ case "${1:-}" in
     ;;
   collect)
     . "$STATE"
-    [ -n "$(o "cat $R/t6.rc 2>/dev/null" || true)" ] || stop "still running"
+    rc="$(o "cat $R/t6.rc 2>/dev/null || echo running")" || stop "cannot reach ops (VPN, ssh-agent)"
+    [ "$rc" != running ] || stop "still running (bash tests/measure/t6.sh status)"
     mkdir -p "$RUN"
     o "gzip -nc $W/probe.csv" >"$RUN/probe.csv.gz"
     o "cat $R/t6.log" >"$RUN/t6.log"

@@ -115,6 +115,7 @@ locals {
   common_files = {
     for name, role in local.roles : name => [
       { path = "/etc/ssh/sshd_config.d/00-payuse.conf", mode = "0644", body = file("${path.module}/templates/sshd.conf") },
+      { path = "/etc/needrestart/conf.d/50-payuse.conf", mode = "0644", body = file("${path.module}/templates/needrestart.conf") },
       { path = "/opt/payuse/firewall.sh", mode = "0755", body = file("${path.module}/templates/firewall.sh") },
       { path = "/opt/payuse/apt.sh", mode = "0755", body = file("${path.module}/templates/apt.sh") },
       { path = "/opt/payuse/bootstrap.sh", mode = "0755", body = file("${path.module}/templates/bootstrap.sh") },

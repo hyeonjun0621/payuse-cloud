@@ -37,6 +37,11 @@ stop = threading.Event()
 for s in (signal.SIGTERM, signal.SIGINT):
     signal.signal(s, lambda *_: stop.set())
 lock, counts = threading.Lock(), {"total": 0, "fail": 0}
+# 작업이 다시 시작돼도(예: 자동 업데이트의 서비스 재시작) 앞 기록을 덮어쓰지 않는다 (ai-log 53)
+if os.path.exists(a.out) and os.path.getsize(a.out) > 0:
+    kept = f"{a.out}.restart-{int(time.time())}"
+    os.rename(a.out, kept)
+    print(f"WARN: {a.out} existed, kept as {kept}", flush=True)
 fh = open(a.out, "w", encoding="utf-8", newline="\n")
 fh.write("seq,sent_ms,kind,ok,status,bytes,ms,error\n")
 
