@@ -1,0 +1,10 @@
+actions: {'create': 12}
+  create cloudstack_egress_firewall: 1
+  create cloudstack_firewall: 1
+  create cloudstack_instance: 6
+  create cloudstack_ipaddress: 1
+  create cloudstack_network: 1
+  create cloudstack_port_forward: 1
+  create cloudstack_secondary_ipaddress: 1
+VM=6 disk=120GB
+OK

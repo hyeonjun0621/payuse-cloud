@@ -7,6 +7,7 @@
 """
 import csv
 import json
+import os
 import sys
 
 from common import api, load
@@ -21,8 +22,10 @@ for path in probes:
                 sent += int(r["bytes"])
                 ok_count += r["ok"] == "1"
 # /api/usage는 로그인 사용자만 된다(API 키는 403). prep.py가 만든 토큰은 1시간 유효
-u = api(base, "GET", "/api/usage", None, {"Authorization": f"Bearer {t['token']}"})
-metered = u["download_bytes_month"]
+if os.environ.get("METERED"):  # 토큰이 만료돼 API로 못 볼 때 DB에서 같은 계산식(quota.DOWNLOAD)으로 구한 값 (ai-log 55)
+    metered = int(os.environ["METERED"])
+else:
+    metered = api(base, "GET", "/api/usage", None, {"Authorization": f"Bearer {t['token']}"})["download_bytes_month"]
 size = t["links"][0]["size"] if t.get("links") else 0
 print(json.dumps({"probe_share_bytes": sent, "probe_share_ok": ok_count, "metered_bytes": metered,
                   "missing_bytes": sent - metered, "missing_requests": round((sent - metered) / size, 1) if size else None}))

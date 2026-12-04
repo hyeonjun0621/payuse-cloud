@@ -1,0 +1,47 @@
+== T6
+payuse-t6: inactive
+== 서버 시간 (NTP 동기화, 오차)
+web-1 synced/offset: yes +10.590ms
+web-2 synced/offset: yes -16.978ms
+data-1 synced/offset: yes -2.385ms
+data-2 synced/offset: yes -1.667ms
+ops synced/offset: yes +1.934ms
+data-3 synced/offset: yes +16.846ms
+pc-ops difference: 303 ms (round trip 588 ms)
+== 백업
+latest base:
+total 16384
+-rw------- 1 postgres postgres 16777216 2026-12-04_14:25:14 000000010000000000000003.partial
+payuse-ops-wal-1 Up 10 minutes
+== 복제, 파일 2벌, 컨테이너 (tests/cloud/health.sh)
+ok   ops setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   ops containers: 10
+ok   data-1 setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   data-1 containers: 4
+ok   data-2 setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   data-2 containers: 4
+ok   web-1 setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   web-1 containers: 4
+ok   web-2 setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   web-2 containers: 4
+ok   data-3 setup: ready textfile version versions.txt v0.1.9 a21c40a6a1022 
+ok   data-3 containers: 2
+     web-1 haproxy keepalived vip: active active 1 
+     web-2 haproxy keepalived vip: active active 0 
+     data-1 in_recovery=f
+     data-2 in_recovery=t
+ok   one primary: data-1
+     pg_receivewal streaming lag_bytes=0 lag=00:00:00.007136
+     walreceiver streaming lag_bytes=0 lag=00:00:00.002539
+ok   standby and WAL receiver streaming
+ok   slots healthy
+ok   schema 0002
+     volume 1 copies=2
+ok   every volume has 2 copies
+ok   readyz from outside
+HEALTH OK
+== volume 서버
+192.168.10.21:8080 volumes=4 max=24
+192.168.10.22:8080 volumes=5 max=24
+192.168.10.23:8080 volumes=3 max=24
+PRECHECK OK

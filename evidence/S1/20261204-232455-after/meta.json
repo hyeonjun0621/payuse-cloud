@@ -1,0 +1,104 @@
+{
+ "start": "2026-12-04T23:25:06+09:00",
+ "end": "2026-12-04T23:42:16+09:00",
+ "start_epoch": 1796394306,
+ "end_epoch": 1796395336,
+ "tool_commit": "a21c40a6a10224412ad1436525764c8f4b88c5da",
+ "settings": {
+  "scenario": "S1",
+  "phase": "after",
+  "rps": 5,
+  "cycle": "ready list share link upload",
+  "timeout_seconds": 5,
+  "stop": "console force stop",
+  "primary_before": "data-1",
+  "nodes": "web-1 web-2 data-1 data-2 data-3 ops"
+ },
+ "nodes": {
+  "web-1": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "vip": true,
+   "clock_minus_pc_ms": 370,
+   "clock_error_ms": 747
+  },
+  "web-2": {
+   "containers": [
+    "payuse-web-api-1",
+    "payuse-web-meter-1",
+    "payuse-web-nginx-1",
+    "payuse-web-node-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 2,
+   "memory_kb": 4008968,
+   "clock_minus_pc_ms": 412,
+   "clock_error_ms": 758
+  },
+  "data-1": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "pg": "primary",
+   "clock_minus_pc_ms": 195,
+   "clock_error_ms": 745
+  },
+  "data-2": {
+   "containers": [
+    "payuse-data-master-1",
+    "payuse-data-node-1",
+    "payuse-data-pg-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 1,
+   "memory_kb": 2014316,
+   "pg": "standby",
+   "clock_minus_pc_ms": 220,
+   "clock_error_ms": 890
+  },
+  "data-3": {
+   "containers": [
+    "payuse-data-node-1",
+    "payuse-data-volume-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "clock_minus_pc_ms": 443,
+   "clock_error_ms": 728
+  },
+  "ops": {
+   "containers": [
+    "payuse-ops-blackbox-1",
+    "payuse-ops-exporter-1",
+    "payuse-ops-grafana-1",
+    "payuse-ops-master-1",
+    "payuse-ops-meter-web-1-1",
+    "payuse-ops-meter-web-2-1",
+    "payuse-ops-node-1",
+    "payuse-ops-prometheus-1",
+    "payuse-ops-relay-1",
+    "payuse-ops-wal-1"
+   ],
+   "version": "v0.1.9 a21c40a6a10224412ad1436525764c8f4b88c5da",
+   "vcpu": 1,
+   "memory_kb": 2014320,
+   "clock_minus_pc_ms": -40,
+   "clock_error_ms": 592
+  }
+ }
+}
