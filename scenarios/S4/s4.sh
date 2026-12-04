@@ -56,7 +56,7 @@ k link-new l.json | tee "$RUN/link.json"
 mark abuse_start
 echo "python3 s4.py $BASE target.json abuse l.json out/abuse.csv --rps $RPS --max-req $MAX_REQ --max-bytes $MAX_BYTES --seconds $ABUSE_SECONDS --stop-file out/stop" | rrun s4a
 if wait_alert LinkAbuse 600; then mark link_detected; else mark link_not_detected; fi
-say "지금 LinkAbuse 알림과 링크별 다운로드 그래프를 캡처하세요 (2-linkabuse-firing.png, 3-dashboard-download.png)"
+read -rp "지금 LinkAbuse 알림과 링크별 다운로드 그래프를 캡처하고 Enter (2-linkabuse-firing.png, 3-dashboard-download.png): " _
 k link-revoke l.json | tee "$RUN/link-revoke.json"
 mark link_revoked
 for i in $(seq 1 30); do
@@ -69,6 +69,11 @@ grep -q '"status": 410' "$RUN/link-check.json" && mark link_blocked || say "revo
 confirm "출발지 차단: web 2대의 ufw 맨 앞에 'ops → 443 거부'를 임시로 넣고, 막히는지 본 뒤 바로 뺍니다(그동안 Availability 알림이 뜰 수 있음)." SOURCE
 for w in web-1 web-2; do v "$w" "sudo ufw insert 1 deny proto tcp from $OPS to any port 443" >/dev/null; done
 mark source_blocked
+# 개선 전 실행에서 막히지 않았다(원인 미확인). 넣은 규칙과 연결 결과를 남긴다 (ai-log 56)
+for w in web-1 web-2; do echo "== $w"; v "$w" "sudo ufw status numbered | head -n 6; sudo iptables -S ufw-user-input | head -n 4"; done >"$RUN/source-block.txt" 2>&1 || true
+for dst in 192.168.10.10 192.168.10.11 192.168.10.12; do
+  echo "$dst $(o "curl -sk -o /dev/null -m 5 -w '%{http_code} %{remote_ip}' https://$dst/readyz; echo ' exit='\$?" 2>&1)"
+done | tee -a "$RUN/source-block.txt"
 if o "curl -sk -o /dev/null -m 5 https://192.168.10.10/readyz"; then say "still reachable from ops"; else mark source_block_verified; fi
 for w in web-1 web-2; do v "$w" "sudo ufw delete deny proto tcp from $OPS to any port 443" >/dev/null; done
 mark source_unblocked

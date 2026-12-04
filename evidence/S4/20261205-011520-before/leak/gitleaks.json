@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 2,
+  "EndColumn": 59,
+  "Match": "PAYUSE_API_KEY=REDACTED",
+  "Secret": "REDACTED",
+  "File": ".env",
+  "SymlinkFile": "",
+  "Commit": "ef8b1b6e350f021d1721023697fa21425a14ff94",
+  "Entropy": 4.943593,
+  "Author": "s4-test",
+  "Email": "s4-test@example.invalid",
+  "Date": "2026-12-04T16:16:13Z",
+  "Message": "add settings",
+  "Tags": [],
+  "Fingerprint": "ef8b1b6e350f021d1721023697fa21425a14ff94:.env:generic-api-key:2"
+ }
+]
